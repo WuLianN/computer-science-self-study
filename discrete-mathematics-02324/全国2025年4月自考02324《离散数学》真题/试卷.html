@@ -30,10 +30,18 @@
   .lb-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .lightbox img{max-width:96%;max-height:92%;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5);transform-origin:center center;will-change:transform;cursor:grab;user-select:none;-webkit-user-drag:none}
   .lightbox img.grabbing{cursor:grabbing}
-  .lightbox .close{position:absolute;top:16px;right:20px;width:44px;height:44px;line-height:44px;text-align:center;color:#fff;font-size:30px;cursor:pointer;user-select:none;background:rgba(255,255,255,.14);border-radius:50%;z-index:6}
-  .lb-bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;z-index:6}
+  .lightbox .close{position:absolute;top:calc(16px + env(safe-area-inset-top));right:calc(20px + env(safe-area-inset-right));width:44px;height:44px;padding:0;border:0;display:grid;place-items:center;color:#fff;font:inherit;font-size:30px;line-height:1;cursor:pointer;background:rgba(255,255,255,.14);border-radius:50%;z-index:6}
+  .lb-bar{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:10px;z-index:6}
   .lb-bar button{width:46px;height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer;line-height:1}
   .lb-hint{position:absolute;top:18px;left:50%;transform:translateX(-50%);color:#fff;opacity:.72;font-size:12.5px;z-index:6;white-space:nowrap}
+  @media screen and (max-width:640px){
+    .topbar{padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+    .topbar .inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.45fr);gap:6px}
+    .topbar h1{grid-column:1/-1;min-width:0;font-size:14px;line-height:1.35}
+    .topbar a,.topbar button{display:flex;align-items:center;justify-content:center;min-height:38px;padding:3px;font:inherit;font-size:12px;line-height:1.35;text-align:center}
+    .topbar .tool-icon{display:none}
+    .lb-hint{top:calc(18px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(72px + env(safe-area-inset-right));transform:none;white-space:normal;line-height:1.35;pointer-events:none}
+  }
   @media print{
     body{background:#fff}
     .topbar,.lightbox,.tip{display:none!important}
@@ -48,10 +56,10 @@
 <div class="topbar">
   <div class="inner">
     <h1>2025年4月自考 02324《离散数学》真题 · 原卷（共3页）</h1>
-    <a href="../../index.html">🏠 首页</a>
-    <a href="../真题/index.html">📝 真题导航</a>
-    <a href="真题详解.html">📝 查看详解</a>
-    <button onclick="window.print()">🖨️ 打印 / 存 PDF</button>
+    <a href="../../index.html"><span class="tool-icon" aria-hidden="true">🏠&nbsp;</span>首页</a>
+    <a href="../真题/index.html"><span class="tool-icon" aria-hidden="true">📝&nbsp;</span>真题导航</a>
+    <a href="真题详解.html"><span class="tool-icon" aria-hidden="true">📝&nbsp;</span>查看详解</a>
+    <button onclick="window.print()"><span class="tool-icon" aria-hidden="true">🖨️&nbsp;</span>打印 / 存 PDF</button>
   </div>
 </div>
 
@@ -82,7 +90,7 @@
   <div class="lb-stage"><img id="lbimg" src="" alt="放大查看"></div>
   <span class="lb-hint">双指 / 滚轮缩放 · 拖动平移 · 双击放大 · 点空白关闭</span>
   <div class="lb-bar"><button type="button" data-z="out" aria-label="缩小">−</button><button type="button" data-z="fit" aria-label="复位">1:1</button><button type="button" data-z="in" aria-label="放大">＋</button></div>
-  <span class="close" id="lbclose" aria-label="关闭">&times;</span>
+  <button class="close" id="lbclose" type="button" aria-label="关闭">&times;</button>
 </div>
 
 <script>
@@ -91,12 +99,12 @@
         img=document.getElementById('lbimg'),
         bar=lb.querySelector('.lb-bar'),
         closeBtn=document.getElementById('lbclose');
-    var scale=1,tx=0,ty=0;
+    var scale=1,tx=0,ty=0,lastTap=null;
     function apply(){img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';}
     function reset(){scale=1;tx=0;ty=0;apply();}
     function clamp(){if(scale<1)scale=1;if(scale>6)scale=6;if(scale===1){tx=0;ty=0;}}
     function openPage(src){img.src=src;reset();lb.classList.add('show');}
-    function close(){lb.classList.remove('show');reset();}
+    function close(){lb.classList.remove('show');pts.clear();lastD=0;lastTap=null;img.classList.remove('grabbing');reset();}
 
     document.querySelectorAll('.sheet img').forEach(function(t){
       t.addEventListener('click',function(){openPage(this.src);});
@@ -105,6 +113,7 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
     bar.addEventListener('click',function(e){
       var z=e.target.getAttribute('data-z');if(!z)return;
+      lastTap=null;
       if(z==='in')scale=Math.min(6,scale*1.4);
       else if(z==='out')scale=Math.max(1,scale/1.4);
       else{reset();return;}
@@ -120,15 +129,22 @@
       apply();
     },{passive:false});
 
-    /* 指针：单指拖动平移 / 双指捏合缩放 / 轻点空白关闭 */
-    var pts=new Map(),lastD=0,lx=0,ly=0,moved=0,t0=0;
+    /* 指针：拖动平移 / 双指捏合 / 双击图片放大 / 轻点空白关闭 */
+    var pts=new Map(),lastD=0,lx=0,ly=0,moved=0,t0=0,tapOnImage=false;
     function inCtrl(t){return t.closest&&(t.closest('.close')||t.closest('.lb-bar'));}
     lb.addEventListener('pointerdown',function(e){
-      if(inCtrl(e.target))return;
+      if(inCtrl(e.target)||e.button!==0)return;
       pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-      moved=0;t0=Date.now();
-      if(pts.size===1){lx=e.clientX;ly=e.clientY;img.classList.add('grabbing');}
-      if(pts.size===2){var p=Array.from(pts.values());lastD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
+      if(pts.size===1){
+        lx=e.clientX;ly=e.clientY;moved=0;t0=Date.now();
+        // 捕获指针后 pointerup 的目标可能已变为灯箱，因此在按下时判断是否点在图上。
+        tapOnImage=e.target===img;
+        img.classList.add('grabbing');
+      }
+      if(pts.size===2){
+        var p=Array.from(pts.values());lastD=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+        moved+=8;
+      }
       try{lb.setPointerCapture(e.pointerId);}catch(_){}
       e.preventDefault();
     });
@@ -149,20 +165,23 @@
       if(!pts.has(e.pointerId))return;
       pts.delete(e.pointerId);
       if(pts.size<2)lastD=0;
+      if(pts.size===1){
+        var p=pts.values().next().value;lx=p.x;ly=p.y;
+      }
       if(pts.size===0){
         img.classList.remove('grabbing');
         clamp();apply();
-        if(moved<8&&Date.now()-t0<300&&scale<=1&&e.target!==img)close();
+        var now=Date.now();
+        if(e.type!=='pointerup'||moved>=8||now-t0>=300){lastTap=null;return;}
+        if(!tapOnImage){lastTap=null;if(scale<=1)close();return;}
+        if(lastTap&&now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<24){
+          lastTap=null;
+          if(scale>1)reset();else{scale=2.6;apply();}
+        }else{lastTap={t:now,x:e.clientX,y:e.clientY};}
       }
     }
     lb.addEventListener('pointerup',up);
     lb.addEventListener('pointercancel',up);
-
-    /* 双击 / 双 tap 在 1x 与 2.6x 间切换 */
-    lb.addEventListener('dblclick',function(e){
-      if(inCtrl(e.target))return;
-      if(scale>1)reset();else{scale=2.6;apply();}
-    });
   })();
 </script>
 </body>

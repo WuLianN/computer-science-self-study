@@ -74,10 +74,10 @@
   <div class="th"><b>③ 信息增益（不纯度下降了多少）：</b><span class="m">Gain(D, A) = H(D) − H(D|A)</span>。增益<b>越大</b>，说明这个属性把"混在一起"的样本分得越开，ID3 算法就选它作当前节点。</div>
   <div class="calc">
     <b>常用 <span class="m">−p·log₂p</span> 速查（保留三位，教材取两位）：</b>
-    <table>
+    <div class="tscroll"><table>
       <tr><th>p</th><th>0.5</th><th>0.2</th><th>0.8</th><th>0.65</th><th>0.35</th><th>6/14</th><th>8/14</th><th>9/16</th><th>7/16</th></tr>
       <tr><td>−p·log₂p</td><td>0.500</td><td>0.464</td><td>0.258</td><td>0.404</td><td>0.530</td><td>0.524</td><td>0.461</td><td>0.467</td><td>0.522</td></tr>
-    </table>
+    </table></div>
     <p>例：<span class="m">−0.2·log₂0.2 = −0.2×(−2.322) = 0.464</span>。注意是 <b>log 以 2 为底</b>，用计算器的 ln / lg 会全盘错。</p>
   </div>
 </div>

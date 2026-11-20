@@ -32,8 +32,8 @@
   .hero-card > *{position:relative}
   .hero h1{font-size:2.05rem;letter-spacing:.4px;margin-bottom:6px;font-weight:800}
   .hero .tagline{font-size:.98rem;opacity:.92;margin-bottom:16px}
-  .hero .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .hero .stats .chip{display:flex;flex-direction:column;gap:1px;text-decoration:none;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);border-radius:13px;padding:8px 15px;line-height:1.35;backdrop-filter:blur(6px);transition:.16s}
+  .hero .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:16px}
+  .hero .stats .chip{display:flex;flex-direction:column;gap:1px;min-width:0;overflow-wrap:anywhere;text-decoration:none;color:#fff;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);border-radius:13px;padding:8px 12px;line-height:1.35;backdrop-filter:blur(6px);transition:.16s}
   .hero .stats .chip b{font-size:.92rem;font-weight:700}
   .hero .stats .chip span{font-size:.78rem;opacity:.82}
   .hero .stats .chip:hover{background:#fff;color:var(--primary-deep);border-color:#fff;transform:translateY(-2px)}
@@ -61,8 +61,9 @@
   .settings-btn:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.6)}
   .settings-btn:active{transform:scale(.94)}
   .settings-btn svg{width:19px;height:19px}
-  .modal-mask{position:fixed;inset:0;z-index:100;background:rgba(17,24,39,.5);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}
-  .modal-mask.open{display:flex}
+  .modal-mask{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:inherit;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .modal-mask[open]{display:flex}
+  .modal-mask::backdrop{background:rgba(17,24,39,.5);backdrop-filter:blur(3px)}
   .modal{width:100%;max-width:440px;max-height:min(80vh,640px);overflow:auto;background:var(--card);border-radius:18px;padding:22px;box-shadow:0 24px 60px -16px rgba(15,23,42,.35)}
   .modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .modal-head h3{font-size:1.15rem;color:var(--text)}
@@ -74,7 +75,7 @@
   .subj-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:linear-gradient(135deg,#fff,#fafbff);color:var(--text);cursor:pointer;text-align:left;transition:.16s}
   .subj-toggle:hover{border-color:var(--primary);background:var(--primary-soft)}
   .subj-toggle .code-mini{flex-shrink:0;font-size:.76rem;font-weight:700;color:var(--primary-deep);background:var(--primary-soft);border-radius:7px;padding:3px 8px}
-  .subj-toggle .nm{flex:1;min-width:0;font-size:.94rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .subj-toggle .nm{flex:1;min-width:0;font-size:.94rem;font-weight:600;overflow-wrap:anywhere}
   .subj-toggle .xicon{flex-shrink:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:var(--primary-soft);color:var(--primary-deep);transition:.16s}
   .subj-toggle .xicon svg{width:16px;height:16px}
   .subj-toggle.off{opacity:.62;background:#f7f7fa}
@@ -85,8 +86,9 @@
   .reset-btn{border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--primary-deep);padding:7px 14px;font-size:.84rem;font-weight:600;cursor:pointer;transition:.15s}
   .reset-btn:hover{border-color:var(--primary);background:var(--primary-soft)}
   @media (max-width:640px){
-    .settings-btn{top:14px;right:14px;width:36px;height:36px}
-    .modal{border-radius:15px;padding:18px 16px;max-height:86vh}
+    .settings-btn{top:10px;right:10px;width:44px;height:44px}
+    .modal{border-radius:15px;padding:18px 16px;max-height:100%}
+    .modal-close{width:44px;height:44px}
     .subj-toggle{min-height:52px}
   }
   @media print{.settings-btn,.modal-mask{display:none!important}}
@@ -114,10 +116,9 @@
     .hero-card{padding:20px 16px 18px;border-radius:16px}
     .hero h1{font-size:1.35rem;margin-bottom:4px}
     .hero .tagline{font-size:.88rem;margin-bottom:10px}
-    .hero .stats{gap:8px;margin-top:10px}
-    /* 科目快捷入口：窄屏双列等宽，每枚只显标题一行，避免长短不一零散换行 */
-    .hero .stats .chip{flex:0 1 calc(50% - 4px);justify-content:center;min-height:44px;padding:7px 13px;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .hero .stats .chip b{font-size:.8rem;overflow:hidden;text-overflow:ellipsis}
+    .hero .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+    .hero .stats .chip{min-height:44px;padding:7px 9px;min-width:0;overflow-wrap:anywhere}
+    .hero .stats .chip b{font-size:.82rem}
     .hero .stats .chip span{display:none}
     .stats-sum{font-size:.78rem;margin-top:8px}
     .entries{grid-template-columns:1fr;gap:12px}
@@ -133,7 +134,9 @@
     .entry .txt .t{font-size:.97rem}
     .entry .txt .d{font-size:.84rem}
     .entry .txt .m{font-size:.75rem;margin-top:4px}
-    /* 长文案卡片：描述最多 3 行截断，元信息窄屏隐藏（点进对应页面可见全文） */
+  }
+  @media screen and (max-width:640px){
+    /* 长文案卡片：描述最多 3 行，元信息在移动屏幕上隐藏。 */
     .entry .txt .d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .entry .txt .m{display:none}
   }
@@ -154,7 +157,7 @@
     </button>
     <h1>🎓 自考 CS 学习笔记</h1>
     <p class="tagline">计算机科学与技术专业 · 知识点详解 + 历年真题 + 图示动画</p>
-    <div class="stats" id="subj-nav"></div>
+    <nav class="stats" id="subj-nav" aria-label="科目快捷入口"></nav>
     <p class="stats-sum" id="stats-sum"></p>
   </div>
 </section>
@@ -166,15 +169,15 @@
   <div class="fl">
     <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a>
   </div>
-  <div class="copy">Last updated · 2026-11-05 &nbsp;</div>
+  <div class="copy">Last updated · 2026-11-20 &nbsp;</div>
 </footer>
 
 <!-- 科目显示设置弹窗：每个科目一个按钮，右侧 × 隐藏 / ＋ 显示 -->
-<div class="modal-mask" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+<dialog class="modal-mask" id="settingsModal" aria-labelledby="settingsTitle">
   <div class="modal">
     <div class="modal-head">
       <div><h3 id="settingsTitle">科目显示设置</h3><p>点科目右侧图标切换显示 / 隐藏，设置保存在本机浏览器。隐藏不影响资料文件，随时可恢复。</p></div>
-      <button class="modal-close" id="settingsClose" type="button" aria-label="关闭设置">
+      <button class="modal-close" id="settingsClose" type="button" aria-label="关闭设置" autofocus>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -184,7 +187,7 @@
       <button class="reset-btn" id="settingsReset" type="button">恢复默认</button>
     </div>
   </div>
-</div>
+</dialog>
 
 <script>
 /* ============================================================
@@ -506,22 +509,29 @@ function renderSettings() {
 }
 function openModal() {
   renderSettings();
-  modal.hidden = false;
-  modal.classList.add("open");
+  modal.showModal();
   gear.setAttribute("aria-expanded", "true");
-  document.getElementById("settingsClose").focus();
-}
-function closeModal() {
-  modal.classList.remove("open");
-  modal.hidden = true;
-  gear.setAttribute("aria-expanded", "false");
-  gear.focus();
 }
 
-gear.addEventListener("click", () => modal.hidden ? openModal() : closeModal());
-document.getElementById("settingsClose").addEventListener("click", closeModal);
-modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+gear.addEventListener("click", openModal);
+document.getElementById("settingsClose").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+document.addEventListener("keydown", e => {
+  if (!modal.open) return;
+  if (e.key !== "Tab") return;
+  const buttons = [...modal.querySelectorAll("button:not(:disabled)")];
+  const current = buttons.indexOf(document.activeElement);
+  const step = e.shiftKey ? -1 : 1;
+  const next = current < 0
+    ? (e.shiftKey ? buttons.length - 1 : 0)
+    : (current + step + buttons.length) % buttons.length;
+  e.preventDefault();
+  buttons[next].focus({preventScroll:true});
+});
+modal.addEventListener("close", () => {
+  gear.setAttribute("aria-expanded", "false");
+  gear.focus({preventScroll:true});
+});
 
 listBox.addEventListener("click", e => {
   const btn = e.target.closest(".subj-toggle");
@@ -532,12 +542,14 @@ listBox.addEventListener("click", e => {
   savePrefs();
   render();
   renderSettings();
+  listBox.querySelector(`[data-code="${code}"]`).focus({preventScroll:true});
 });
 document.getElementById("settingsReset").addEventListener("click", () => {
   prefs = {};
   try { localStorage.removeItem(STORE_KEY); } catch (e) {}
   render();
   renderSettings();
+  document.getElementById("settingsReset").focus({preventScroll:true});
 });
 
 render();
