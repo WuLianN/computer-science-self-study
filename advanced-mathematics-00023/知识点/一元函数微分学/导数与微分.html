@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>导数与微分 · 高等数学（工本）00023</title>
+<meta name="description" content="基础回顾：导数定义、求导法则、复合函数与微分，为多元链式法则做准备。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>导数与微分</h1>
+<p>基础回顾：导数定义、求导法则、复合函数与微分，为多元链式法则做准备。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">基础回顾</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#derivative">1. 导数：局部变化率</a><a href="#rules">2. 常用公式与运算法则</a><a href="#differential">3. 微分与近似计算</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+<div class="note"><b>学习定位：</b>本页是一元微积分的基础回顾，用来支撑后续多元微积分计算；不把基础例题当作已收录两套真题的直接考题。两套原卷的实际题目请从真题导航进入。</div>
+<h2 class="section" id="derivative">1. 导数：局部变化率</h2><section class="rule"><p class="m">f′(x₀)=lim<sub>h→0</sub>[f(x₀+h)−f(x₀)]/h。</p><p>导数是曲线在该点的切线斜率。可导一定连续，连续未必可导：f(x)=|x| 在 0 连续，但左右导数分别为 −1 和 1。</p><p>切线方程为 y−f(x₀)=f′(x₀)(x−x₀)。不要把法线斜率直接写成导数。</p></section>
+<h2 class="section" id="rules">2. 常用公式与运算法则</h2><section class="rule"><div class="tscroll"><table class="law"><tr><th>函数</th><th>导数</th><th>条件</th></tr><tr><td>x<sup>α</sup></td><td>αx<sup>α−1</sup></td><td>在函数可导的定义区间内</td></tr><tr><td>eˣ；aˣ</td><td>eˣ；aˣ ln a</td><td>a&gt;0，a≠1</td></tr><tr><td>ln x；ln|x|</td><td>1/x；1/x</td><td>x&gt;0；x≠0</td></tr><tr><td>sin x；cos x</td><td>cos x；−sin x</td><td>x 为弧度</td></tr><tr><td>arctan x</td><td>1/(1+x²)</td><td>x∈ℝ</td></tr></table></div><p class="m">(uv)′=u′v+uv′；(u/v)′=(u′v−uv′)/v²（v≠0）。</p><p class="m">[f(g(x))]′=f′(g(x))g′(x)。</p><p>复合函数从外到内逐层求导，每一层都不能漏乘。隐函数 F(x,y)=0 在 F<sub>y</sub>≠0 时可得 y′=−F<sub>x</sub>/F<sub>y</sub>。</p></section>
+<h2 class="section" id="differential">3. 微分与近似计算</h2><section class="rule"><p class="m">dy=f′(x)dx；Δy=f′(x)Δx+o(Δx)。</p><p>dy 是增量的线性主部，通常不等于实际增量 Δy。可用 f(x+Δx)≈f(x)+f′(x)Δx 做局部近似。</p><div class="note"><b>易错：</b>d(uv)=u dv+v du；d(u/v)=(v du−u dv)/v²。商法则分子不能颠倒。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>求 y=ln(1+x²) 的导数与微分。</p><ol class="steps"><li>外层是 ln u，内层 u=1+x²。</li><li>链式法则：y′=(1/(1+x²))·2x=2x/(1+x²)。</li><li>微分 dy=[2x/(1+x²)]dx；二阶导数 y″=2(1−x²)/(1+x²)²。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>求 y=x eˣ 的导数。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">乘积法则给 y′=eˣ+x eˣ=(1+x)eˣ。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p>继续学习：<a class="inline" href="../多元函数微积分/偏导数与全微分.html">偏导数与全微分</a>、<a class="inline" href="../多元函数微积分/二重积分.html">二重积分与三重积分</a>，把一元公式用于多元计算。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="../函数极限与连续/函数极限与连续.html">← 上一页 · 函数、极限与连续</a><a href="中值定理与导数应用.html">下一页 → · 中值定理与导数应用</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

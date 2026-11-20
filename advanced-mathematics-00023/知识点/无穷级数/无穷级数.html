@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>无穷级数、幂级数与傅里叶级数 · 高等数学（工本）00023</title>
+<meta name="description" content="从数项级数判敛到幂级数区间，再到傅里叶系数：每种级数都有自己的判定步骤。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>无穷级数、幂级数与傅里叶级数</h1>
+<p>从数项级数判敛到幂级数区间，再到傅里叶系数：每种级数都有自己的判定步骤。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">核心专题</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#convergence">1. 数项级数：看部分和，先查必要条件</a><a href="#power">2. 幂级数：半径与端点分开处理</a><a href="#taylor">3. 常见展开式与和函数</a><a href="#fourier">4. 傅里叶级数：系数与归一化</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+
+<h2 class="section" id="convergence">1. 数项级数：看部分和，先查必要条件</h2><section class="rule"><p>级数 ∑uₙ 收敛指部分和 Sₙ=u₁+…+uₙ 有有限极限。必要条件是 uₙ→0，但这不是充分条件：调和级数 ∑1/n 发散。</p><div class="tscroll"><table class="law"><tr><th>类型或方法</th><th>结论 / 条件</th></tr><tr><td>等比级数 ∑<sub>n=0</sub><sup>∞</sup>a qⁿ</td><td>|q|&lt;1 时和为 a/(1−q)（a≠0）；|q|≥1 时发散</td></tr><tr><td>p 级数 ∑<sub>n=1</sub><sup>∞</sup>1/nᵖ</td><td>p&gt;1 收敛，p≤1 发散</td></tr><tr><td>正项比较判别法</td><td>0≤uₙ≤vₙ：大者收敛则小者收敛；小者发散则大者发散</td></tr><tr><td>绝对值比值 ρ=lim|uₙ₊₁/uₙ|</td><td>ρ&lt;1 绝对收敛；ρ&gt;1 发散；ρ=1 无结论</td></tr></table></div><p>交错级数 ∑(−1)ⁿaₙ，若 aₙ≥0、单调不增且趋于 0，则收敛。绝对值级数也收敛称绝对收敛；原级数收敛而绝对值级数发散称条件收敛。</p><p><b>裂项相消：</b>1/[n(n+3)]=(1/3)(1/n−1/(n+3))。先写前 N 项，消去中间项，再取 N→∞；本例和为 (1/3)(1+1/2+1/3)=11/18。</p></section>
+<h2 class="section" id="power">2. 幂级数：半径与端点分开处理</h2><section class="rule"><p>幂级数 ∑aₙ(x−x₀)ⁿ 以 x₀ 为中心。在 |x−x₀|&lt;R 内绝对收敛，|x−x₀|&gt;R 时发散；端点需要逐个代回数项级数判定。</p><p class="m">若 L=lim|aₙ₊₁/aₙ| 存在，则 R=1/L（L=0 时 R=∞，L=∞ 时 R=0）。</p><p>“收敛半径”R 是数，“收敛区间/收敛域”还要写端点开闭。中心 x₀ 必须先看清。</p><p>在收敛区间内部可逐项求导、逐项积分；半径不变，但端点的收敛性可能改变。</p></section>
+<h2 class="section" id="taylor">3. 常见展开式与和函数</h2><section class="rule"><p class="m">1/(1−x)=∑<sub>n=0</sub><sup>∞</sup>xⁿ，|x|&lt;1。</p><p class="m">eˣ=∑<sub>n=0</sub><sup>∞</sup>xⁿ/n!，x∈ℝ。</p><p class="m">sin x=x−x³/3!+x⁵/5!−…；cos x=1−x²/2!+x⁴/4!−…，x∈ℝ。</p><p class="m">ln(1+x)=∑<sub>n=1</sub><sup>∞</sup>(−1)ⁿ⁻¹xⁿ/n，−1&lt;x≤1。</p><p>由几何级数逐项求导可得 ∑<sub>n=0</sub><sup>∞</sup>(n+1)xⁿ=1/(1−x)²，|x|&lt;1。先判断收敛域，再给和函数，不能把有理式在别处也当作原级数的和。</p></section>
+<h2 class="section" id="fourier">4. 傅里叶级数：系数与归一化</h2><section class="rule"><p>对以 2π 为周期、满足相应可积条件的函数，傅里叶系数为：</p><p class="m">a₀=(1/π)∫<sub>−π</sub><sup>π</sup>f(x)dx；aₙ=(1/π)∫<sub>−π</sub><sup>π</sup>f(x)cos(nx)dx；bₙ=(1/π)∫<sub>−π</sub><sup>π</sup>f(x)sin(nx)dx。</p><p class="m">f(x) ∼ a₀/2+∑<sub>n=1</sub><sup>∞</sup>[aₙcos(nx)+bₙsin(nx)]。</p><p>若 f 是偶函数，则所有 bₙ=0；若 f 是奇函数，则所有 aₙ（包括 a₀）为 0。分段函数要按分段位置拆积分。</p><p>周期为 2ℓ 时，前面的系数是 1/ℓ，三角函数中的角改为 nπx/ℓ。满足狄利克雷条件时，在连续点收敛到函数值；跳跃点收敛到左右极限的平均值。</p><div class="note"><b>易错：</b>展开式的常数项是 a₀/2，不是 a₀。求 b₃ 要代 n=3；分段常数函数也可能有非零正弦系数。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>求 ∑<sub>n=1</sub><sup>∞</sup>(x−3)ⁿ/n² 的收敛域。</p><ol class="steps"><li>取相邻项绝对值之比，极限为 |x−3|；得到 |x−3|&lt;1，即 2&lt;x&lt;4。</li><li>x=2 时变为 ∑(−1)ⁿ/n²，绝对收敛。</li><li>x=4 时变为 ∑1/n²，也收敛。因此收敛域为 [2,4]，收敛半径 R=1。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>2π 周期函数在 [−π,π) 上满足：−π≤x&lt;0 时 f=0，0≤x&lt;π 时 f=1。求 b₃。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">b₃=(1/π)∫<sub>0</sub><sup>π</sup>sin(3x)dx=[−cos(3x)/(3π)]₀π=2/(3π)。一般 bₙ=[1−(−1)ⁿ]/(nπ)。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p><b>2025 年 10 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q4">2025.10 真题·单选题第4题 · 幂级数判敛</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q9">2025.10 真题·单选题第9题 · 等比级数和</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q19">2025.10 真题·计算题第19题 · 傅里叶系数</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q21">2025.10 真题·综合题第21题 · 收敛域与端点</a></div><p><b>2026 年 4 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q4">2026.4 真题·单选题第4题 · p级数判敛</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q9">2026.4 真题·单选题第9题 · 裂项相消求和</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q19">2026.4 真题·计算题第19题 · 傅里叶系数</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q21">2026.4 真题·综合题第21题 · 幂级数端点</a></div><p>先独立作答，再打开对应题目的解析；解析中的考点标签可返回本页具体小节。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="../多元函数微积分/曲线积分与曲面积分.html">← 上一页 · 曲线积分与曲面积分</a><a href="../微分方程/常微分方程.html">下一页 → · 常微分方程</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

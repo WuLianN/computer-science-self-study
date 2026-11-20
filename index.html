@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>自考 CS 学习笔记 · 离散数学 / 高级语言程序设计 / 信息与网络安全管理等 6 个科目</title>
-<meta name="description" content="计算机科学与技术专业自学笔记：《离散数学 02324》14 页知识点详解 + 3 套全国历年真题详解，《高级语言程序设计 13013》16 页知识点详解 + 2 套真题逐题详解 + 考前抢分，另含《高等数学（工本）00023》真题、广东省考 03344《信息与网络安全管理》/ 08074《计算机高级程序设计（Python）》/ 13009《数据库原理与应用》/ 13011《人工智能与大数据》考纲与逐章知识点速记卡，08074 另配 2026.1、2026.4 两套真题逐题详解，13009 另配 2026.1 广东省卷逐题详解，03344 另配 2026.1 广东省卷逐题详解，全站内嵌 SVG 图示与算法动画，静态托管 GitHub Pages，免登录开放共享。">
-<meta property="og:title" content="自考 CS 学习笔记 · 离散数学 / 高级语言程序设计 / 信息与网络安全管理等 6 个科目">
-<meta property="og:description" content="全站 72 页知识点 · 10 套真题详解 · 4 份广东考纲整理（03344 / 08074 / 13009 / 13011）· 100+ SVG 图示 · GitHub Pages 静态托管">
+<title>自考 CS 学习笔记 · 高等数学 / 离散数学 / 高级语言程序设计等 7 个科目</title>
+<meta name="description" content="计算机科学与技术专业自学笔记：《离散数学 02324》14 页知识点详解 + 3 套全国历年真题详解，《高级语言程序设计 13013》16 页知识点详解 + 2 套真题逐题详解 + 考前抢分，《高等数学（工本）00023》11 页知识点 + 2 套真题逐题详解 + 考前抢分，另含广东省考 03344《信息与网络安全管理》/ 08074《计算机高级程序设计（Python）》/ 13009《数据库原理与应用》/ 13011《人工智能与大数据》考纲与逐章知识点速记卡，08074 另配 2026.1、2026.4 两套真题逐题详解，13009 另配 2026.1 广东省卷逐题详解，03344 另配 2026.1 广东省卷逐题详解，全站内嵌 SVG 图示与算法动画，静态托管 GitHub Pages，免登录开放共享。">
+<meta property="og:title" content="自考 CS 学习笔记 · 高等数学 / 离散数学 / 高级语言程序设计等 7 个科目">
+<meta property="og:description" content="全站 83 页知识点 · 12 套真题详解 · 4 份广东考纲整理（03344 / 08074 / 13009 / 13011）· 100+ SVG 图示 · GitHub Pages 静态托管">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
@@ -169,7 +169,7 @@
   <div class="fl">
     <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a>
   </div>
-  <div class="copy">Last updated · 2026-11-20 &nbsp;</div>
+  <div class="copy">Last updated · 2026-11-21 &nbsp;</div>
 </footer>
 
 <!-- 科目显示设置弹窗：每个科目一个按钮，右侧 × 隐藏 / ＋ 显示 -->
@@ -195,6 +195,36 @@
    新增学科：向 subjects 数组追加一项，entries 内每个对象就是一张大卡片。
    ============================================================ */
 const subjects = [
+  {
+    code: "00023",
+    name: "高等数学（工本）",
+    icon: "∫",
+    brief: "11 页知识点 · 2 套真题",
+    desc: "全国自考本科《高等数学（工本）》· 6 个真题核心专题 + 5 页基础回顾 + 两套全国卷逐题详解",
+    entries: [
+      {
+        icon: "🔥",
+        title: "考前抢分",
+        desc: "两套卷题型分值统计，空间几何、多元微分、重积分、曲线曲面积分、级数与微分方程六类解题模板",
+        meta: "公式与易错清单 · 支持打印",
+        url: "advanced-mathematics-00023/考前抢分.html"
+      },
+      {
+        icon: "📚",
+        title: "知识点导航",
+        desc: "6 个核心专题配分步例题与真题跳转；5 页一元微积分基础按需回顾",
+        meta: "11 页详解 · SVG 图示 · 自测练习",
+        url: "advanced-mathematics-00023/知识点/index.html"
+      },
+      {
+        icon: "📝",
+        title: "历年真题",
+        desc: "2025.10 / 2026.4 两套全国卷，44 题逐题解析与原卷扫描件",
+        meta: "答案折叠自测 · 原卷灯箱放大与打印",
+        url: "advanced-mathematics-00023/真题/index.html"
+      }
+    ]
+  },
   {
     code: "02324",
     name: "离散数学",

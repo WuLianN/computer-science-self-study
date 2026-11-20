@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>偏导数、全微分与多元函数应用 · 高等数学（工本）00023</title>
+<meta name="description" content="偏导把其他变量暂当常数；全微分、复合函数、极值、方向导数与切平面连成一条主线。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>偏导数、全微分与多元函数应用</h1>
+<p>偏导把其他变量暂当常数；全微分、复合函数、极值、方向导数与切平面连成一条主线。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">核心专题</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#partial">1. 偏导数：固定其余自变量</a><a href="#total">2. 全微分：所有线性增量相加</a><a href="#chain">3. 复合函数与隐函数求导</a><a href="#extremum">4. 二元函数极值：驻点还要分类</a><a href="#direction">5. 方向导数与梯度</a><a href="#tangent">6. 曲面的切平面与法线</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+
+<h2 class="section" id="partial">1. 偏导数：固定其余自变量</h2><section class="rule"><p class="m">f<sub>x</sub>(x,y)=lim<sub>h→0</sub>[f(x+h,y)−f(x,y)]/h。</p><p>对 x 求偏导时，y 暂当常数。二阶偏导包括 f<sub>xx</sub>、f<sub>xy</sub>、f<sub>yx</sub>、f<sub>yy</sub>；混合偏导在相应二阶偏导连续等条件下可以交换顺序。</p><p>例如 f=x²y+sin y，则 f<sub>x</sub>=2xy，f<sub>y</sub>=x²+cos y，f<sub>xy</sub>=2x。</p><p>偏导存在不保证连续，也不保证可微；在点的邻域内一阶偏导存在且在该点连续，是该点可微的充分条件。</p></section>
+<h2 class="section" id="total">2. 全微分：所有线性增量相加</h2><section class="rule"><p>若 z=f(x,y) 在该点可微，则</p><p class="m">dz=f<sub>x</sub>dx+f<sub>y</sub>dy。</p><p>三元函数相应为 du=u<sub>x</sub>dx+u<sub>y</sub>dy+u<sub>z</sub>dz。全微分是总增量的线性主部。</p><p>例如 z=x/y（y≠0）：z<sub>x</sub>=1/y，z<sub>y</sub>=−x/y²，所以 dz=(1/y)dx−(x/y²)dy。</p></section>
+<h2 class="section" id="chain">3. 复合函数与隐函数求导</h2><section class="rule"><p>若 z=f(u,v)，u=u(x,y)、v=v(x,y)，则所有通路的贡献要相加：</p><p class="m">∂z/∂x=f<sub>u</sub>u<sub>x</sub>+f<sub>v</sub>v<sub>x</sub>。</p><p>若 F(x,y,z)=0 确定 z=z(x,y)，且 F<sub>z</sub>≠0，则</p><p class="m">z<sub>x</sub>=−F<sub>x</sub>/F<sub>z</sub>，z<sub>y</sub>=−F<sub>y</sub>/F<sub>z</sub>。</p><p>这里 F 的偏导把 x、y、z 当独立变量计算；原方程对 x 求导时，则要记住 z 依赖于 x。</p></section>
+<h2 class="section" id="extremum">4. 二元函数极值：驻点还要分类</h2><section class="rule"><p>对具有连续二阶偏导的函数，先解 f<sub>x</sub>=f<sub>y</sub>=0。设 A=f<sub>xx</sub>、B=f<sub>xy</sub>、C=f<sub>yy</sub>，Δ=AC−B²，均在候选点取值。</p><div class="tscroll"><table class="law"><tr><th>判据</th><th>结论</th></tr><tr><td>Δ&gt;0，A&gt;0</td><td>严格极小值</td></tr><tr><td>Δ&gt;0，A&lt;0</td><td>严格极大值</td></tr><tr><td>Δ&lt;0</td><td>鞍点，不是极值</td></tr><tr><td>Δ=0</td><td>该判别法无结论，需另作分析</td></tr></table></div><p>求闭区域最值，还要检查边界；约束 g(x,y)=0 且 ∇g≠0 时，可用拉格朗日乘数方程 ∇f=λ∇g，再检查所有候选值。</p></section>
+<h2 class="section" id="direction">5. 方向导数与梯度</h2><section class="rule"><p>u 可微时，沿单位向量 e 的方向导数为</p><p class="m">D<sub>e</sub>u=∇u·e；∇u=(u<sub>x</sub>,u<sub>y</sub>,u<sub>z</sub>)。</p><p>沿非零向量 v 的方向，先单位化 e=v/|v|。最大方向导数为 |∇u|，梯度非零时在梯度方向取得；最小值为 −|∇u|。</p></section>
+<h2 class="section" id="tangent">6. 曲面的切平面与法线</h2><section class="rule"><p>隐式曲面 F(x,y,z)=0 在 P 处 ∇F(P)≠0 时，梯度是法向量：</p><p class="m">F<sub>x</sub>(P)(x−x₀)+F<sub>y</sub>(P)(y−y₀)+F<sub>z</sub>(P)(z−z₀)=0。</p><p>显式曲面 z=f(x,y) 可写 z−z₀=f<sub>x</sub>(P)(x−x₀)+f<sub>y</sub>(P)(y−y₀)。法线通过 P，方向为相应法向量。</p><div class="note"><b>易错：</b>切平面要先验证 P 在曲面上；最大方向导数是梯度的长度，不是梯度向量本身。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>对 z=x⁴−y⁴−8x²+4y，判断 (2,1) 是否是极值点。</p><ol class="steps"><li>z<sub>x</sub>=4x³−16x，z<sub>y</sub>=−4y³+4。在 (2,1) 二者为 0，是驻点。</li><li>A=12x²−16=32，B=0，C=−12y²=−12。</li><li>Δ=32·(−12)−0=−384&lt;0，所以 (2,1) 是鞍点，不是极大或极小值点。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>u=x³+y³+z³ 在 P(−1,0,1) 处的最大方向导数是多少？</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">∇u(P)=(3,0,3)，最大方向导数为 √(9+0+9)=3√2，取得方向为 (1/√2,0,1/√2)。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p><b>2025 年 10 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q2">2025.10 真题·单选题第2题 · 全微分</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q7">2025.10 真题·单选题第7题 · 鞍点判别</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q13">2025.10 真题·计算题第13题 · 切平面</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q14">2025.10 真题·计算题第14题 · 最大方向导数</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q15">2025.10 真题·计算题第15题 · 隐函数偏导</a></div><p><b>2026 年 4 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q2">2026.4 真题·单选题第2题 · 指定点的全微分</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q7">2026.4 真题·单选题第7题 · 求驻点</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q13">2026.4 真题·计算题第13题 · 显式曲面的切平面</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q14">2026.4 真题·计算题第14题 · 指定方向的方向导数</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q15">2026.4 真题·计算题第15题 · 隐函数偏导</a></div><p>先独立作答，再打开对应题目的解析；解析中的考点标签可返回本页具体小节。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="空间解析几何.html">← 上一页 · 空间解析几何与向量</a><a href="二重积分.html">下一页 → · 二重积分与三重积分</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

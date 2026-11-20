@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>二重积分与三重积分 · 高等数学（工本）00023</title>
+<meta name="description" content="先画区域，再选次序与坐标；重积分的上下限、雅可比因子和对称性各有职责。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>二重积分与三重积分</h1>
+<p>先画区域，再选次序与坐标；重积分的上下限、雅可比因子和对称性各有职责。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">核心专题</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#region">1. 二重积分：把区域写成累次积分</a><a href="#order">2. 换序与对称性</a><a href="#polar">3. 极坐标：必须乘 r</a><a href="#triple">4. 三重积分与空间对称性</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+
+<h2 class="section" id="region">1. 二重积分：把区域写成累次积分</h2><section class="rule"><p>对可积函数 f，二重积分 ∫∫<sub>D</sub>f(x,y)dA 是区域上的累计量。f=1 时得到面积；f≥0 时可理解为曲顶柱体积。</p><p>若 D={a≤x≤b，φ₁(x)≤y≤φ₂(x)}：</p><p class="m">∫∫<sub>D</sub>f dA=∫ₐᵇ[∫<sub>φ₁(x)</sub><sup>φ₂(x)</sup>f(x,y)dy]dx。</p><p>先积分的变量，其上下限可以依赖外层变量。外层变量的上下限必须是常数。</p><div class="fig"><svg viewBox="0 0 380 230" role="img" aria-label="按竖条切区域：固定 x，先让 y 从下边界走到上边界。" xmlns="http://www.w3.org/2000/svg"><path d="M35 195 H350 M45 210 V20" stroke="#475569" stroke-width="1.5" fill="none"/><path d="M45 195 L315 195 L315 45 Z" fill="#cffafe" stroke="#0891b2" stroke-width="2"/><path d="M180 195 V120" stroke="#4f46e5" stroke-width="7"/><text x="184" y="109" font-size="15">竖条：先 dy</text><text x="310" y="215" font-size="15">x</text><text x="22" y="27" font-size="15">y</text><text x="115" y="62" font-size="15">0 ≤ y ≤ x，0 ≤ x ≤ 1</text></svg><p class="cap">按竖条切区域：固定 x，先让 y 从下边界走到上边界。</p></div></section>
+<h2 class="section" id="order">2. 换序与对称性</h2><section class="rule"><p>换积分次序必须重新描述同一个区域。例 D={0≤x≤1，x≤y≤1}，换为 {0≤y≤1，0≤x≤y}。</p><p>若 D 关于 y 轴对称，f 关于 x 为奇函数，则积分为 0；关于 x 轴与 y 的情形同理。只看被积函数奇偶性、不检查区域，是常见错误。</p><p>矩形 D=[−2,2]×[−2,2] 上，∫∫|x|dA=(∫<sub>−2</sub>²|x|dx)·4=4·4=16。</p></section>
+<h2 class="section" id="polar">3. 极坐标：必须乘 r</h2><section class="rule"><p class="m">x=r cosθ，y=r sinθ，dA=r dr dθ。</p><p>圆盘、扇形、含 x²+y² 的函数常适合极坐标。半径 r≥0，θ 的范围根据区域决定。</p><p>圆盘 x²+y²≤a²：0≤r≤a，0≤θ≤2π。第一象限圆盘只取 0≤θ≤π/2；不能无条件乘 2π。</p><p>例如 ∫∫<sub>x²+y²≤2</sub>e<sup>2x²+2y²</sup>dA=∫₀<sup>2π</sup>dθ∫₀<sup>√2</sup>e<sup>2r²</sup>r dr=(π/2)(e⁴−1)。</p></section>
+<h2 class="section" id="triple">4. 三重积分与空间对称性</h2><section class="rule"><p>三重积分 ∫∫∫<sub>Ω</sub>f dV 的常数函数 1 积分等于体积。若 Ω 关于 y=0 对称，f 关于 y 为奇函数，则积分为 0。</p><p>柱坐标：x=r cosθ、y=r sinθ、z=z，体积元 dV=r dr dθ dz（实际次序按区域调整）。</p><p>球坐标：x=ρ sinφ cosθ、y=ρ sinφ sinθ、z=ρ cosφ，dV=ρ²sinφ dρ dφ dθ。整球可取 0≤ρ≤a、0≤φ≤π、0≤θ≤2π。</p><p>球域 (x−1)²+y²+z²≤1 虽然不关于 x=0 对称，但关于 y=0、z=0 对称，所以 ∫∫∫(2y−4z)dV=0。</p><div class="note"><b>易错：</b>圆心平移后，不能继续把 x 当关于原点的奇函数处理；极坐标漏 r、球坐标漏 ρ²sinφ 都会改变答案。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>计算 ∫₀¹dx∫ₓ¹e<sup>y²</sup>dy。</p><ol class="steps"><li>内层 e<sup>y²</sup> 没有初等原函数，先画区域：0≤x≤1，x≤y≤1。</li><li>换序后是 ∫₀¹dy∫₀ʸe<sup>y²</sup>dx=∫₀¹y e<sup>y²</sup>dy。</li><li>令 u=y²，du=2y dy，得到 (e−1)/2。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>求单位圆盘上的 ∫∫(x²+y²)dA。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">用极坐标，积分为 ∫<sub>0</sub><sup>2π</sup>dθ∫₀¹r²·r dr=2π·1/4=π/2。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p><b>2025 年 10 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q5">2025.10 真题·单选题第5题 · 矩形区域积分</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q8">2025.10 真题·单选题第8题 · 空间奇对称</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q16">2025.10 真题·计算题第16题 · 极坐标换元</a></div><p><b>2026 年 4 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q5">2026.4 真题·单选题第5题 · 圆盘积分与对称性</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q8">2026.4 真题·单选题第8题 · 长方体上的三重积分</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q16">2026.4 真题·计算题第16题 · 曲线围成区域的二重积分</a></div><p>先独立作答，再打开对应题目的解析；解析中的考点标签可返回本页具体小节。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="偏导数与全微分.html">← 上一页 · 偏导数、全微分与多元函数应用</a><a href="曲线积分与曲面积分.html">下一页 → · 曲线积分与曲面积分</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

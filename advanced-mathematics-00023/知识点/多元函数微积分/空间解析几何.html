@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>空间解析几何与向量 · 高等数学（工本）00023</title>
+<meta name="description" content="从向量平行、法向量与方向向量入手，掌握平面、直线和交点计算。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>空间解析几何与向量</h1>
+<p>从向量平行、法向量与方向向量入手，掌握平面、直线和交点计算。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">核心专题</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#vector">1. 向量运算与平行、垂直</a><a href="#plane">2. 平面：法向量决定方向</a><a href="#line">3. 直线与交点：参数式最稳妥</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+
+<h2 class="section" id="vector">1. 向量运算与平行、垂直</h2><section class="rule"><p>空间向量 a=(a₁,a₂,a₃)，长度 |a|=√(a₁²+a₂²+a₃²)。非零向量 a、b 平行，等价于存在实数 λ 使 a=λb。</p><p class="m">a·b=a₁b₁+a₂b₂+a₃b₃=|a||b|cosθ。</p><p>非零向量垂直当且仅当点积为 0。方向余弦为 a₁/|a|、a₂/|a|、a₃/|a|，它们的平方和为 1。</p><p class="m">a×b=(a₂b₃−a₃b₂，a₃b₁−a₁b₃，a₁b₂−a₂b₁)。</p><p>叉积同时垂直于 a、b，长度为以二者为邻边的平行四边形面积；交换顺序变号。</p></section>
+<h2 class="section" id="plane">2. 平面：法向量决定方向</h2><section class="rule"><p>过 P₀(x₀,y₀,z₀)，法向量 n=(A,B,C)≠0 的平面：</p><p class="m">A(x−x₀)+B(y−y₀)+C(z−z₀)=0。</p><p>一般式 Ax+By+Cz+D=0 中，(A,B,C) 是法向量。点 P 到平面的距离：</p><p class="m">d=|Ax₀+By₀+Cz₀+D|/√(A²+B²+C²)。</p><p>截距式 x/a+y/b+z/c=1 要求三个轴截距都存在且不为 0。例如 x−2y+5z−10=0 等价于 x/10+y/(−5)+z/2=1，截距分别为 10、−5、2。</p><p>两平面平行看法向量平行，垂直看法向量点积为 0。</p><div class="fig"><svg viewBox="0 0 380 230" role="img" aria-label="平面由一个点和一个非零法向量确定；法向量垂直于整个平面。" xmlns="http://www.w3.org/2000/svg"><path d="M45 160 L235 190 L335 90 L145 60 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><path d="M185 135 L185 25 M180 36 L185 25 L190 36" fill="none" stroke="#0891b2" stroke-width="3"/><circle cx="185" cy="135" r="4" fill="#4f46e5"/><text x="199" y="45" font-size="15">法向量 n</text><text x="195" y="143" font-size="15">P₀</text><text x="70" y="150" font-size="15">平面</text></svg><p class="cap">平面由一个点和一个非零法向量确定；法向量垂直于整个平面。</p></div></section>
+<h2 class="section" id="line">3. 直线与交点：参数式最稳妥</h2><section class="rule"><p>过 P₀(x₀,y₀,z₀)，方向向量 v=(l,m,n)≠0 的直线：</p><p class="m">x=x₀+lt，y=y₀+mt，z=z₀+nt。</p><p>l、m、n 都非零时可写对称式 (x−x₀)/l=(y−y₀)/m=(z−z₀)/n。若某个分量为 0，对应坐标固定，不能除以 0。</p><p>两个不平行平面 F₁=0、F₂=0 的交线方向为 n₁×n₂。求直线与平面交点时，将参数式代入平面得到 t，再回代三个坐标。</p><div class="note"><b>易错：</b>一般式 Ax+By+Cz+D=0 是平面，不是空间直线。空间直线通常需要两个独立平面方程。</div><p>直线与平面的夹角 φ 取 [0,π/2]，方向向量 v、平面法向量 n 满足：</p><p class="m">sinφ=|v·n|/(|v||n|)。</p><p>这是夹角的正弦；两条直线夹角或两平面夹角则用对应向量夹角的余弦。</p></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>求过 P(1,−3,−2)、方向向量 v=(2,1,1) 的直线，并求它与平面 x−2y−2z+3=0 的交点。</p><ol class="steps"><li>写出参数式 x=1+2t，y=−3+t，z=−2+t。</li><li>代入平面：(1+2t)−2(−3+t)−2(−2+t)+3=14−2t=0，故 t=7。</li><li>交点为 (15,4,5)。代回平面：15−8−10+3=0。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>向量 a=(k,2,−6) 与 b=(2,−1,3) 平行，求 k。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">由 2=λ(−1) 得 λ=−2，且 −6=(−2)·3 一致，因此 k=(−2)·2=−4。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p><b>2025 年 10 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q1">2025.10 真题·单选题第1题 · 向量平行</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q6">2025.10 真题·单选题第6题 · 点向式直线</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q11">2025.10 真题·计算题第11题 · 联立直线与平面</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q12">2025.10 真题·计算题第12题 · 平面截距</a></div><p><b>2026 年 4 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q1">2026.4 真题·单选题第1题 · 向量点积</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q6">2026.4 真题·单选题第6题 · 点法式平面</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q11">2026.4 真题·计算题第11题 · 直线与平面的夹角</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q12">2026.4 真题·计算题第12题 · 过点的平行直线</a></div><p>先独立作答，再打开对应题目的解析；解析中的考点标签可返回本页具体小节。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="../一元函数积分学/定积分的应用.html">← 上一页 · 定积分的应用</a><a href="偏导数与全微分.html">下一页 → · 偏导数、全微分与多元函数应用</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

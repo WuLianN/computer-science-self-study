@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>定积分的应用 · 高等数学（工本）00023</title>
+<meta name="description" content="基础回顾：用微元法把面积、旋转体体积转为定积分，连接二重积分中的区域描述。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>定积分的应用</h1>
+<p>基础回顾：用微元法把面积、旋转体体积转为定积分，连接二重积分中的区域描述。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">基础回顾</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#area">1. 平面面积：上减下，或右减左</a><a href="#volume">2. 旋转体体积：圆盘与圆环</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+<div class="note"><b>学习定位：</b>本页是一元微积分的基础回顾，用来支撑后续多元微积分计算；不把基础例题当作已收录两套真题的直接考题。两套原卷的实际题目请从真题导航进入。</div>
+<h2 class="section" id="area">1. 平面面积：上减下，或右减左</h2><section class="rule"><p>区域在 a≤x≤b 内由 y=f(x) 与 y=g(x) 围成，且 f≥g 时：</p><p class="m">A=∫ₐᵇ[f(x)−g(x)]dx。</p><p>若上下关系在区间中改变，先求交点分段。以 y 为积分变量时，面积条带的长度改成 x<sub>右</sub>(y)−x<sub>左</sub>(y)。</p><p>如果直接求曲线与 x 轴围成的几何面积，用 ∫|f(x)|dx；∫f(x)dx 表示带符号面积。</p></section>
+<h2 class="section" id="volume">2. 旋转体体积：圆盘与圆环</h2><section class="rule"><p>绕 x 轴旋转，用垂直于 x 轴的截面：</p><p class="m">V=π∫ₐᵇ[R(x)²−r(x)²]dx。</p><p>R、r 是到旋转轴的距离，必须先确定谁是外半径。若旋转轴不是 x 轴，要相应平移距离；不能原样套用函数值。</p><p>用截面面积 A(x) 的一般形式是 V=∫ₐᵇA(x)dx。绕 y 轴、且可用不重叠圆柱壳表示时，也可用 2π∫x·高度 dx（此式要求 x≥0）。</p><div class="note"><b>易错：</b>体积公式平方的是半径，再作差：R²−r²，不能写成 (R−r)²。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>y=x 与 y=x² 围成的区域，求面积，并求绕 x 轴旋转的体积。</p><ol class="steps"><li>交点满足 x=x²，得到 x=0、1；在 [0,1] 上 x≥x²。</li><li>面积 A=∫₀¹(x−x²)dx=1/2−1/3=1/6。</li><li>外半径 R=x，内半径 r=x²，V=π∫₀¹(x²−x⁴)dx=2π/15。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>y=√x、x=1 与 x 轴围成的区域绕 x 轴旋转，体积是多少？</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">圆盘半径 R=√x，故 V=π∫₀¹x dx=π/2。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p>继续学习：<a class="inline" href="../多元函数微积分/偏导数与全微分.html">偏导数与全微分</a>、<a class="inline" href="../多元函数微积分/二重积分.html">二重积分与三重积分</a>，把一元公式用于多元计算。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="不定积分与定积分.html">← 上一页 · 不定积分与定积分</a><a href="../多元函数微积分/空间解析几何.html">下一页 → · 空间解析几何与向量</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

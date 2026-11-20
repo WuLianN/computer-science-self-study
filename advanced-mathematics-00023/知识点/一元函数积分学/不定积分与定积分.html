@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>不定积分与定积分 · 高等数学（工本）00023</title>
+<meta name="description" content="基础回顾：原函数、换元、分部积分、牛顿—莱布尼茨公式与反常积分。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>不定积分与定积分</h1>
+<p>基础回顾：原函数、换元、分部积分、牛顿—莱布尼茨公式与反常积分。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">基础回顾</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#primitive">1. 原函数与基本积分表</a><a href="#substitution">2. 换元积分：微分与上下限一起换</a><a href="#parts">3. 分部积分：乘积转化</a><a href="#definite">4. 定积分与积分上限函数</a><a href="#improper">5. 反常积分：定义就是极限</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+<div class="note"><b>学习定位：</b>本页是一元微积分的基础回顾，用来支撑后续多元微积分计算；不把基础例题当作已收录两套真题的直接考题。两套原卷的实际题目请从真题导航进入。</div>
+<h2 class="section" id="primitive">1. 原函数与基本积分表</h2><section class="rule"><p>若 F′(x)=f(x)，则 F 是 f 的原函数；在一个区间上，全部原函数写为 F(x)+C。每次不定积分都要写积分常数。</p><div class="tscroll"><table class="law"><tr><th>被积函数</th><th>原函数</th></tr><tr><td>x<sup>α</sup>（α≠−1）</td><td>x<sup>α+1</sup>/(α+1)+C</td></tr><tr><td>1/x（x≠0）</td><td>ln|x|+C</td></tr><tr><td>eˣ；cos x；sin x</td><td>eˣ+C；sin x+C；−cos x+C</td></tr><tr><td>1/(1+x²)</td><td>arctan x+C</td></tr></table></div></section>
+<h2 class="section" id="substitution">2. 换元积分：微分与上下限一起换</h2><section class="rule"><p class="m">∫ f(g(x))g′(x) dx = ∫ f(u)du，u=g(x)。</p><p>不定积分做完要回代 x；定积分若把上下限全换成 u 的值，最后无需回代。对于常用第一类换元，注意补足或除去常数因子。</p><p>例如 ∫2x e<sup>x²</sup>dx=e<sup>x²</sup>+C；∫₀¹2x e<sup>x²</sup>dx=∫₀¹eᵘdu=e−1。</p></section>
+<h2 class="section" id="parts">3. 分部积分：乘积转化</h2><section class="rule"><p class="m">∫u dv=uv−∫v du。</p><p>优先把求导后更简单的一项选作 u。常见配对：多项式×指数/三角，或 ln x×1。</p><p class="m">∫x eˣdx=x eˣ−∫eˣdx=(x−1)eˣ+C。</p></section>
+<h2 class="section" id="definite">4. 定积分与积分上限函数</h2><section class="rule"><p>当 f 在 [a,b] 连续，F′=f 时：</p><p class="m">∫ₐᵇf(x)dx=F(b)−F(a)。</p><p>定积分是带符号的累计量。交换上下限变号；相邻区间积分可以相加。若 f 为奇函数，∫<sub>−a</sub><sup>a</sup>f=0；若为偶函数，则等于 2∫₀ᵃf。</p><p class="m">d/dx [∫ₐ<sup>g(x)</sup>f(t)dt]=f(g(x))g′(x)。</p><p>若下限也变化，另减去 f(h(x))h′(x)。积分变量 t 是哑变量，不是求导变量 x。</p></section>
+<h2 class="section" id="improper">5. 反常积分：定义就是极限</h2><section class="rule"><p class="m">∫₁<sup>∞</sup>x<sup>−p</sup>dx 在 p&gt;1 时收敛；∫₀¹x<sup>−p</sup>dx 在 p&lt;1 时收敛。</p><p>无限区间要截断后取极限；无界点要分开取单侧极限。只要一个必要的单侧积分发散，原反常积分就发散。</p><div class="note"><b>易错：</b>∫<sub>−1</sub>¹(1/x)dx 作为通常的反常积分发散。不能因为“奇函数”直接写 0；柯西主值是另一种概念。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>计算 ∫₀¹ x ln(1+x²)dx。</p><ol class="steps"><li>令 u=1+x²，du=2x dx；x 从 0 到 1 时，u 从 1 到 2。</li><li>原积分为 (1/2)∫₁²ln u du。分部积分：∫ln u du=u ln u−u。</li><li>代上下限得 (1/2)[2 ln2−2−(−1)]=ln2−1/2。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>计算 ∫₀¹x eˣdx。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">使用分部积分，原函数为 (x−1)eˣ；代入 1、0 得 1。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p>继续学习：<a class="inline" href="../多元函数微积分/偏导数与全微分.html">偏导数与全微分</a>、<a class="inline" href="../多元函数微积分/二重积分.html">二重积分与三重积分</a>，把一元公式用于多元计算。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="../一元函数微分学/中值定理与导数应用.html">← 上一页 · 中值定理与导数应用</a><a href="定积分的应用.html">下一页 → · 定积分的应用</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>
