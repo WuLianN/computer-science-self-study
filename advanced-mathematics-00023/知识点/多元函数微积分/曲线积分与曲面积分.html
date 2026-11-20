@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>曲线积分与曲面积分 · 高等数学（工本）00023</title>
+<meta name="description" content="辨别对弧长还是对坐标、对面积还是对坐标，先确定积分类型与定向，再选参数法、格林公式或高斯公式。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>曲线积分与曲面积分</h1>
+<p>辨别对弧长还是对坐标、对面积还是对坐标，先确定积分类型与定向，再选参数法、格林公式或高斯公式。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">核心专题</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#arc">1. 第一类曲线积分：对弧长 ds</a><a href="#green">2. 第二类曲线积分与格林公式</a><a href="#surface">3. 两类曲面积分与定向投影</a><a href="#gauss">4. 高斯公式：闭曲面通量转体积分</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+
+<h2 class="section" id="arc">1. 第一类曲线积分：对弧长 ds</h2><section class="rule"><p>曲线 L 用 r(t)=(x(t),y(t),z(t))，a≤t≤b 参数化，第一类曲线积分为</p><p class="m">∫<sub>L</sub>f ds=∫ₐᵇf(x(t),y(t),z(t))√(x′²+y′²+z′²)dt。</p><p>ds≥0，所以它与行进方向无关。圆 x²+y²=a² 可用 x=a cos t，y=a sin t，此时 ds=a dt。半圆的 t 范围长度为 π。</p><p>图形 y=y(x) 时，ds=√(1+y′²)dx（x 从小到大）。优先用能让 ds 简单的参数。</p></section>
+<h2 class="section" id="green">2. 第二类曲线积分与格林公式</h2><section class="rule"><p>对坐标的曲线积分必须保留方向：</p><p class="m">∫<sub>L</sub>P dx+Q dy+R dz=∫ₐᵇ(Px′+Qy′+Rz′)dt。</p><p>反向后变号。若平面区域 D 的边界 L 分段光滑、按正向定向，且 P、Q 在含 D 的开区域内具有连续一阶偏导，则</p><p class="m">∮<sub>∂D</sub>P dx+Q dy=∫∫<sub>D</sub>(Q<sub>x</sub>−P<sub>y</sub>)dA。</p><p>正向是沿边界前进时区域在左侧；单连通区域外边界通常为逆时针，孔洞内边界为顺时针。若只给开曲线，不能直接套闭曲线公式，可补线再减去补线积分。</p><div class="fig"><svg viewBox="0 0 380 230" role="img" aria-label="第二类曲线积分随方向变号；格林公式的边界必须按正向。" xmlns="http://www.w3.org/2000/svg"><path d="M90 170 Q190 25 290 170 Z" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><path d="M170 170 H210 M198 164 L210 170 L198 176" fill="none" stroke="#0891b2" stroke-width="3"/><text x="156" y="123" font-size="16">区域 D</text><text x="82" y="207" font-size="15">正向：区域始终在行进方向左边</text><text x="183" y="159" font-size="14">→</text></svg><p class="cap">第二类曲线积分随方向变号；格林公式的边界必须按正向。</p></div></section>
+<h2 class="section" id="surface">3. 两类曲面积分与定向投影</h2><section class="rule"><p><b>第一类（对面积）：</b>∫∫<sub>Σ</sub>f dS 与定向无关。若 z=z(x,y)，则 dS=√(1+z<sub>x</sub>²+z<sub>y</sub>²)dxdy。</p><p><b>第二类（对坐标、通量）：</b></p><p class="m">∫∫<sub>Σ</sub>P dy dz+Q dz dx+R dx dy=∫∫<sub>Σ</sub>(P,Q,R)·n dS。</p><p>n 是选定的单位法向量。换侧即变号。z=z(x,y) 取上侧时，有向面积向量为 (−z<sub>x</sub>,−z<sub>y</sub>,1)dxdy；下侧取相反数。</p><p>y=y(x,z) 取右侧（法向量的 y 分量为正）时，对 Q dzdx 项可以用 Q dx dz 在 xz 投影区域计算；取左侧要加负号。这里的正负源于法向分量，不能机械地交换微分字母来决定。</p></section>
+<h2 class="section" id="gauss">4. 高斯公式：闭曲面通量转体积分</h2><section class="rule"><p>设闭曲面 Σ 是空间区域 Ω 的外侧边界，P、Q、R 在含 Ω 的区域内具有连续一阶偏导，则</p><p class="m">∯<sub>∂Ω</sub>P dy dz+Q dz dx+R dx dy=∭<sub>Ω</sub>(P<sub>x</sub>+Q<sub>y</sub>+R<sub>z</sub>)dV。</p><p>内侧要整体取负。开放曲面可以补成闭曲面，再减去补面的外向通量。不要把开半球直接当成闭球。</p><div class="note"><b>易错：</b>题中的 dzdx 是 y 方向通量分量；取“右侧”要确认法向量的 y 分量为正。第一类曲面积分则不存在左右侧变号问题。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>计算 I=∫<sub>L</sub>(2x²+y²−1)ds，其中 L 为上半单位圆 y=√(1−x²)。</p><ol class="steps"><li>令 x=cos t，y=sin t，0≤t≤π，则 ds=dt。</li><li>在单位圆上 2x²+y²−1=x²=cos²t。</li><li>I=∫<sub>0</sub><sup>π</sup>cos²t dt=π/2。第一类积分不因参数行进方向改变而变号。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>L 是单位圆的逆时针边界，求 ∮<sub>L</sub>(−y dx+x dy)。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">P=−y、Q=x，Q<sub>x</sub>−P<sub>y</sub>=2。由格林公式得 2·单位圆面积=2π。若改成顺时针，结果为 −2π。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p><b>2025 年 10 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q17">2025.10 真题·计算题第17题 · 对弧长积分</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q18">2025.10 真题·计算题第18题 · 格林公式</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q22">2025.10 真题·综合题第22题 · 第二类曲面积分</a></div><p><b>2026 年 4 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q17">2026.4 真题·计算题第17题 · 螺旋线上的弧长积分</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q18">2026.4 真题·计算题第18题 · 矩形边界与格林公式</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q22">2026.4 真题·综合题第22题 · 上半球的定向投影</a></div><p>先独立作答，再打开对应题目的解析；解析中的考点标签可返回本页具体小节。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="二重积分.html">← 上一页 · 二重积分与三重积分</a><a href="../无穷级数/无穷级数.html">下一页 → · 无穷级数、幂级数与傅里叶级数</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

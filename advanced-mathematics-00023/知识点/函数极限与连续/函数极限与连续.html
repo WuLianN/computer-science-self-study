@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>函数、极限与连续 · 高等数学（工本）00023</title>
+<meta name="description" content="基础回顾：从定义域、极限与连续出发，为偏导数和重积分补齐一元函数基础。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>函数、极限与连续</h1>
+<p>基础回顾：从定义域、极限与连续出发，为偏导数和重积分补齐一元函数基础。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">基础回顾</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#limit">1. 函数与极限：先看定义域</a><a href="#equivalent">2. 两个重要极限与等价无穷小</a><a href="#continuity">3. 连续：函数值与极限对得上</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+<div class="note"><b>学习定位：</b>本页是一元微积分的基础回顾，用来支撑后续多元微积分计算；不把基础例题当作已收录两套真题的直接考题。两套原卷的实际题目请从真题导航进入。</div>
+<h2 class="section" id="limit">1. 函数与极限：先看定义域</h2><section class="rule"><p>函数给每个自变量指定唯一的函数值；写出公式后还要确定定义域。分母不能为零，实对数的真数必须为正，偶次根号内非负。</p><p class="m">lim<sub>x→a</sub> f(x) = A：当 x 在 a 附近充分接近 a（允许 x ≠ a）时，f(x) 任意接近 A。</p><p>极限只看邻近变化，f(a) 可以没有定义。两侧极限存在且相等，才有双侧极限。</p><div class="tscroll"><table class="law"><tr><th>运算法则</th><th>适用前提</th></tr><tr><td>lim(f ± g) = lim f ± lim g</td><td>两个极限都存在且有限</td></tr><tr><td>lim(fg) = (lim f)(lim g)</td><td>两个极限都存在且有限</td></tr><tr><td>lim(f/g) = (lim f)/(lim g)</td><td>分母极限不为 0</td></tr></table></div><p>遇到 0/0，先因式分解、约去公共因子，或有理化；不能把 0/0 当成 0。</p></section>
+<h2 class="section" id="equivalent">2. 两个重要极限与等价无穷小</h2><section class="rule"><p class="m">lim<sub>x→0</sub> sin x / x = 1；lim<sub>x→0</sub>(1+x)<sup>1/x</sup> = e。</p><p>当 x→0 时：</p><p class="m">sin x ∼ x，tan x ∼ x，ln(1+x) ∼ x，e<sup>x</sup>−1 ∼ x，1−cos x ∼ x²/2。</p><p>符号 α∼β 的意思是 α/β→1。角度必须使用弧度。替换主要用于乘除结构；加减中的首项可能抵消，须保留足够高阶项。</p><div class="note"><b>易错：</b>sin x − x 不能通过 sin x∼x 直接化成 0；例如 (sin x−x)/x³ 的极限为 −1/6，需要三阶展开。</div></section>
+<h2 class="section" id="continuity">3. 连续：函数值与极限对得上</h2><section class="rule"><p>f 在 a 连续，需要 f(a) 有定义、lim<sub>x→a</sub>f(x) 存在，并且二者相等。区间端点使用对应的单侧连续。</p><p>闭区间连续函数一定有界、能取到最大最小值，并具有介值性质：若 f(a)f(b)&lt;0，则区间内部至少有一个零点。</p><p>分段函数的连接点要分别算左右极限；判断可导还要进一步比较左右导数。</p></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>求 lim<sub>x→2</sub>(x²−4)/(x−2)。</p><ol class="steps"><li>直接代入是 0/0，先把 x²−4 分解为 (x−2)(x+2)。</li><li>在 x≠2 的邻域中，商等于 x+2。</li><li>取极限得到 4。原式在 x=2 无定义，不影响极限。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>求 lim<sub>x→0</sub> ln(1+3x)/sin(2x)。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">以 3x 替换 ln(1+3x)，以 2x 替换 sin(2x)，得到 3/2。需注意 x 在 0 附近且 1+3x&gt;0。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p>继续学习：<a class="inline" href="../多元函数微积分/偏导数与全微分.html">偏导数与全微分</a>、<a class="inline" href="../多元函数微积分/二重积分.html">二重积分与三重积分</a>，把一元公式用于多元计算。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="../一元函数微分学/导数与微分.html">下一页 → · 导数与微分</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>

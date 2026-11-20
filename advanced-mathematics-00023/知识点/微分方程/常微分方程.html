@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>常微分方程 · 高等数学（工本）00023</title>
+<meta name="description" content="先识别方程类型，再写通解；初始条件用于确定常数，代回原方程和初值是最后一道检查。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<style>header.hero{background:linear-gradient(135deg,#0891b2,#4f46e5)}
+ol.steps{list-style:none;padding:0;counter-reset:math-step}
+ol.steps>li{position:relative;padding:9px 12px 9px 44px;margin:8px 0;background:#fafbff;border:1px solid var(--line);border-radius:9px;counter-increment:math-step}
+ol.steps>li::before{content:counter(math-step);position:absolute;left:12px;top:10px;width:23px;height:23px;line-height:23px;text-align:center;background:var(--brand);color:#fff;border-radius:50%;font-size:13px}
+.fig svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+.fig .cap{font-size:13px;color:var(--muted);text-align:center;margin:4px 0 12px}
+details.practice{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 16px;margin:12px 0}
+details.practice>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:3px 0}
+details.practice .practice-answer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.exam-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.exam-links>a{display:inline-block;color:var(--brand);background:var(--brand-soft);border-radius:7px;text-decoration:none;font-size:13px}
+@media print{details.practice>.practice-answer{display:block!important}ol.steps>li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>常微分方程</h1>
+<p>先识别方程类型，再写通解；初始条件用于确定常数，代回原方程和初值是最后一道检查。</p>
+<span class="pill">00023 高等数学（工本）</span><span class="pill">核心专题</span><span class="pill">公式 · 例题 · 自测</span>
+<nav class="gotos" aria-label="科目导航"><a href="../../../index.html">🏠 首页</a><a href="../index.html">📚 知识点导航</a><a href="../../真题/index.html">📝 历年真题</a><a href="../../考前抢分.html">🔥 考前抢分</a></nav>
+</header>
+<nav class="toc" aria-label="本章目录"><div class="toc-h">本章目录</div><a href="#separable">1. 可分离变量与直接积分</a><a href="#linear">2. 一阶线性方程：积分因子</a><a href="#second-order">3. 二阶常系数线性方程</a><a href="#worked">分步例题</a><a href="#practice">随堂自测</a><a href="#related">真题与后续学习</a></nav>
+
+<h2 class="section" id="separable">1. 可分离变量与直接积分</h2><section class="rule"><p>若 y′=f(x)g(y)，在 g(y)≠0 的区间可分离为：</p><p class="m">dy/g(y)=f(x)dx。</p><p>两边积分得到关系式，再按需要化为显式解。分离过程中除掉 g(y) 会遗漏 g(y)=0 的常数解，必须检查并补回。</p><p>例 y′=3x²y：y=0 是解；非零解 ln|y|=x³+C，合并写成 y=C e<sup>x³</sup>，C 可以为 0。</p><p>对 y″=f(x)，连续积分两次，每次产生一个常数；两个常数一般不能合并成一个。</p></section>
+<h2 class="section" id="linear">2. 一阶线性方程：积分因子</h2><section class="rule"><p>标准形式：</p><p class="m">y′+p(x)y=q(x)。</p><p>在 p、q 连续的区间，取积分因子 μ(x)=e<sup>∫p(x)dx</sup>，则 (μy)′=μq，从而</p><p class="m">y=e<sup>−∫p dx</sup>[∫q e<sup>∫p dx</sup>dx+C]。</p><p>使用积分因子时可任选一个原函数，不必在指数里反复写积分常数。p、q 的连续区间及题设初值共同决定解所在的区间。</p></section>
+<h2 class="section" id="second-order">3. 二阶常系数线性方程</h2><section class="rule"><p>齐次方程 y″+ay′+by=0 对应特征方程 r²+ar+b=0。</p><div class="tscroll"><table class="law"><tr><th>特征根</th><th>齐次通解</th></tr><tr><td>不同实根 r₁、r₂</td><td>C₁e<sup>r₁x</sup>+C₂e<sup>r₂x</sup></td></tr><tr><td>二重实根 r</td><td>(C₁+C₂x)e<sup>rx</sup></td></tr><tr><td>α±iβ，β≠0</td><td>e<sup>αx</sup>(C₁cosβx+C₂sinβx)</td></tr></table></div><p>非齐次方程 y″+ay′+by=f(x) 的通解是“齐次通解 + 一个特解”。若已给特解，直接验证后使用；待定系数法试探的函数若与齐次解重复，需要乘足够次的 x。</p><p>初值 y(x₀)、y′(x₀) 给出两个方程以确定 C₁、C₂。应在完整通解求导后再代初值。</p><div class="note"><b>易错：</b>y′、y″ 的阶数不同。二阶方程一般有两个独立任意常数；重根情况下漏掉 x，会少掉一个线性无关解。</div></section>
+<h2 class="section" id="worked">分步例题</h2><section class="card"><p>求 y″−2y′+y=1 满足 y(0)=1、y′(0)=1 的解。</p><ol class="steps"><li>常函数 yₚ=1 代入左边得 1，所以是一个特解。</li><li>齐次特征方程 (r−1)²=0，通解 y=1+(C₁+C₂x)eˣ。</li><li>y(0)=1+C₁=1，所以 C₁=0。由 y′=[C₁+C₂+C₂x]eˣ，y′(0)=1 得 C₂=1。</li><li>故 y=1+x eˣ；y′=(1+x)eˣ，y″=(2+x)eˣ，代回得 1，初值也满足。</li></ol></section>
+<h2 class="section" id="practice">随堂自测</h2><section class="rule"><p>求 y″=2x−1 的通解。</p><details class="practice"><summary>展开参考答案</summary><div class="practice-answer">先积分得 y′=x²−x+C₁，再积分得 y=x³/3−x²/2+C₁x+C₂。</div></details></section>
+<h2 class="section" id="related">真题与后续学习</h2><section class="card"><p><b>2025 年 10 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q3">2025.10 真题·单选题第3题 · 可分离变量</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q10">2025.10 真题·单选题第10题 · 二阶直接积分</a><a class="qref" href="../../全国2025年10月自考00023《高等数学（工本）》真题/真题详解.html#q20">2025.10 真题·计算题第20题 · 非齐次方程与初值</a></div><p><b>2026 年 4 月：</b></p><div class="exam-links"><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q3">2026.4 真题·单选题第3题 · 可分离变量</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q10">2026.4 真题·单选题第10题 · 直接积分两次</a><a class="qref" href="../../全国2026年4月自考00023《高等数学（工本）》真题/真题详解.html#q20">2026.4 真题·计算题第20题 · 二阶齐次方程初值</a></div><p>先独立作答，再打开对应题目的解析；解析中的考点标签可返回本页具体小节。</p><p><a class="inline" href="../../真题/index.html">查看 2025.10 / 2026.4 两套原卷与逐题详解 →</a></p></section>
+<nav class="gotos plain" aria-label="知识点翻页"><a href="../无穷级数/无穷级数.html">← 上一页 · 无穷级数、幂级数与傅里叶级数</a></nav>
+<footer><p>高等数学（工本）00023 · 学习笔记 · 公式需结合适用条件使用</p></footer>
+</div>
+<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script>
+(function(){
+  var opened=[],printing=false;
+  function beginPrint(){
+    if(printing)return;
+    printing=true;
+    opened=Array.from(document.querySelectorAll('details.practice')).map(function(d){var was=d.open;d.open=true;return was;});
+  }
+  function endPrint(){
+    if(!printing)return;
+    document.querySelectorAll('details.practice').forEach(function(d,i){d.open=!!opened[i];});
+    printing=false;
+  }
+  window.addEventListener('beforeprint',beginPrint);
+  window.addEventListener('afterprint',endPrint);
+  var printMedia=window.matchMedia('print');
+  function onPrintChange(e){if(e.matches)beginPrint();else endPrint();}
+  if(printMedia.addEventListener)printMedia.addEventListener('change',onPrintChange);
+  else printMedia.addListener(onPrintChange);
+  if(printMedia.matches)beginPrint();
+})();
+</script>
+</body>
+</html>
