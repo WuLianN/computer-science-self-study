@@ -23,6 +23,14 @@
   pre.py .cm{color:#94a3b8}
   pre.py .kw{color:#7dd3fc}
   pre.py .st{color:#86efac}
+  .sci-figure{margin:16px 0;min-width:0}
+  .sci-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .sci-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  .sci-plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:16px 0}
+  .sci-plots .sci-figure{margin:0}
+  .sci-plots .sci-plot{max-width:380px}
+  @media (max-width:640px){.sci-plots{grid-template-columns:1fr}}
+  @media print{.sci-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -66,6 +74,41 @@
   <pre class="py"><span class="kw">import</span> numpy <span class="kw">as</span> np            <span class="cm"># 约定别名 np</span>
 a = np.array([[1,2,3],[4,5,6]])
 <span class="kw">print</span>(a.ndim, a.shape, a.size)  <span class="cm"># 2  (2, 3)  6</span></pre>
+<!-- NumPy：二维数组与属性。 -->
+<div class="fig sci-figure">
+  <svg class="sci-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330" role="img" aria-labelledby="sci-array-title sci-array-desc" font-size="16" fill="#334155">
+    <title id="sci-array-title">二维数组：行、列、形状和元素个数</title>
+    <desc id="sci-array-desc">数组 a 的两行分别是 1、2、3 和 4、5、6。shape 为 2、3，表示两行三列；ndim 为 2；len(a) 为 2；a.size 为 6。行列下标都从 0 开始，a[0,1] 是 2，a[:,1] 取第二列，得到 2、5。</desc>
+    <text x="20" y="30" font-size="18" font-weight="700" fill="#5b21b6">a = np.array([[1, 2, 3], [4, 5, 6]])</text>
+    <g text-anchor="middle" fill="#475569">
+      <text x="127" y="73">列 0</text><text x="201" y="73">列 1</text><text x="275" y="73">列 2</text>
+      <text x="45" y="122">行 0</text><text x="45" y="178">行 1</text>
+    </g>
+    <rect x="90" y="88" width="222" height="112" rx="8" fill="#fff" stroke="#cbd5e1"/>
+    <rect x="164" y="88" width="74" height="112" fill="#e0f2fe"/>
+    <rect x="164" y="88" width="74" height="56" fill="#ede9fe"/>
+    <path d="M164 88V200 M238 88V200 M90 144H312" fill="none" stroke="#cbd5e1"/>
+    <g text-anchor="middle" font-size="18">
+      <text x="127" y="123">1</text><text x="201" y="123" font-weight="700" fill="#6d28d9">2</text><text x="275" y="123">3</text>
+      <text x="127" y="179">4</text><text x="201" y="179" font-weight="700" fill="#0e7490">5</text><text x="275" y="179">6</text>
+    </g>
+    <path d="M90 216V224H312V216" fill="none" stroke="#64748b" stroke-width="1.5"/>
+    <text x="201" y="248" text-anchor="middle">每行 3 个数</text>
+    <g font-size="17">
+      <text x="355" y="83" font-weight="700" fill="#5b21b6">shape = (2, 3)</text>
+      <text x="355" y="112">2 行、3 列</text>
+      <text x="355" y="150">ndim = 2：二维</text>
+      <text x="355" y="186">len(a) = 2：行数</text>
+      <text x="355" y="222">a.size = 6：元素总个数</text>
+    </g>
+    <text x="20" y="284" font-weight="700" fill="#6d28d9">a[0, 1] = 2</text>
+    <text x="20" y="310">第 0 行、第 1 列的一个元素</text>
+    <text x="345" y="284" font-weight="700" fill="#0e7490">a[:, 1] → [2, 5]</text>
+    <text x="345" y="310">所有行、第 1 列（即第二列）</text>
+  </svg>
+  <div class="cap">先看行、再看列，下标从 <code>0</code> 开始。<code>shape</code> 看形状，<code>len(a)</code> 看第一维长度，<code>a.size</code> 数全部元素。</div>
+</div>
+  <p>官方文档：<a class="inline" href="https://numpy.org/doc/stable/">NumPy 文档</a>。</p>
 </div>
 
 <h2 class="section" id="s2">二、numpy：创建函数与运算</h2>
@@ -75,11 +118,46 @@ a = np.array([[1,2,3],[4,5,6]])
     <tr><th>创建</th><th>作用</th></tr>
     <tr><td class="nm"><code>np.array(列表)</code></td><td>由列表建数组</td></tr>
     <tr><td class="nm"><code>np.arange(n)</code></td><td>0..n-1（类似 range）</td></tr>
-    <tr><td class="nm"><code>np.linspace(a,b,n)</code></td><td>a 到 b 均分 n 份</td></tr>
+    <tr><td class="nm"><code>np.linspace(a,b,n)</code></td><td>a 到 b 取 n 个等距数（默认含两端）</td></tr>
     <tr><td class="nm"><code>np.zeros/zeros_like/ones/eye(n)</code></td><td>全 0 / 全 1 / 单位阵</td></tr>
-    <tr><td class="nm"><code>np.random.rand(...)</code></td><td>随机数数组</td></tr>
+    <tr><td class="nm"><code>np.random.rand(d0, d1, ..., dn)</code></td><td>指定形状的随机浮点数组，元素在 <code>[0, 1)</code> 上均匀分布（含 0、不含 1）</td></tr>
+    <tr><td class="nm"><code>np.random.randint(low, high, size)</code></td><td>生成 <code>[low, high)</code> 内的随机整数；<code>size</code> 指定输出形状，如 <code>10</code> 表示长度为 10 的一维数组</td></tr>
   </table></div>
-  <b>运算与方法：</b>数组<b>逐元素</b>运算（<code>a*2、a+b、np.sqrt(a)</code>）；聚合方法 <code>sum() mean() max() min() std()</code>；访问用下标 <code>a[0,1]</code>、切片 <code>a[:,1]</code>（第 1 列）。
+  <p><b>rand 先记两种常用写法：</b><code>rand(个数)</code> 生成一维数组，<code>rand(行数, 列数)</code> 生成二维数组。上表的 <code>d0, d1, ..., dn</code> 只是“各维度长度”的占位写法，不是必须填满的参数；长度均为非负整数。维度要分别传入，如 <code>rand(2, 3)</code>，不能写成 <code>rand((2, 3))</code>；这与 <code>np.ones((2, 3))</code> 用元组指定形状的写法不同。详见 <a class="inline" href="https://numpy.org/doc/stable/reference/random/generated/numpy.random.rand.html">np.random.rand 官方参数说明</a>。</p>
+  <pre class="py">np.random.rand(3)           <span class="cm"># 长度为 3 的一维数组，shape 为 (3,)</span>
+np.random.rand(2, 3)        <span class="cm"># 2 行 3 列的二维数组，shape 为 (2, 3)</span>
+np.random.rand()            <span class="cm"># 不传参数：返回单个 Python 浮点数，不是数组</span></pre>
+<div class="fig sci-figure">
+  <svg class="sci-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="390" viewBox="0 0 660 390" role="img" aria-labelledby="sci-random-title sci-random-desc" font-size="16" fill="#334155">
+    <title id="sci-random-title">rand 与 randint：形状参数和取值范围分开记</title>
+    <desc id="sci-random-desc">rand(2,3) 的 2 和 3 表示两行三列，产生 0 到 1 之间、不含 1 的随机浮点数。randint(1,100,10) 的 1 和 100 表示整数取值范围为 1 到 99，10 表示一维数组长度；因此其 len 是 10。图中的随机数仅作示意。</desc>
+    <text x="20" y="30" font-size="18" font-weight="700" fill="#5b21b6">名字相近，但参数含义不同</text>
+    <text x="20" y="73" font-size="18" font-weight="700" fill="#6d28d9">np.random.rand(2, 3)</text>
+    <text x="20" y="105">2 → 行数；3 → 列数</text>
+    <text x="20" y="135">随机小数，范围 [0, 1)</text>
+    <rect x="430" y="61" width="195" height="76" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <path d="M495 61V137 M560 61V137 M430 99H625" fill="none" stroke="#c4b5fd"/>
+    <g text-anchor="middle" font-size="16" fill="#5b21b6">
+      <text x="462" y="86">0.12</text><text x="527" y="86">0.85</text><text x="592" y="86">0.36</text>
+      <text x="462" y="124">0.71</text><text x="527" y="124">0.04</text><text x="592" y="124">0.59</text>
+    </g>
+    <path d="M20 163H640" fill="none" stroke="#e2e8f0"/>
+    <text x="20" y="201" font-size="18" font-weight="700" fill="#0e7490">np.random.randint(1, 100, 10)</text>
+    <text x="20" y="233">1、100 → 取值范围：1～99（不含 100）</text>
+    <text x="20" y="263">10 → size=10：生成长度为 10 的一维数组</text>
+    <rect x="20" y="283" width="620" height="46" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+    <path d="M82 283V329 M144 283V329 M206 283V329 M268 283V329 M330 283V329 M392 283V329 M454 283V329 M516 283V329 M578 283V329" fill="none" stroke="#a5f3fc"/>
+    <g text-anchor="middle" font-size="18" fill="#0e7490">
+      <text x="51" y="313">5</text><text x="113" y="313">28</text><text x="175" y="313">13</text><text x="237" y="313">77</text><text x="299" y="313">4</text>
+      <text x="361" y="313">52</text><text x="423" y="313">99</text><text x="485" y="313">31</text><text x="547" y="313">8</text><text x="609" y="313">65</text>
+    </g>
+    <text x="20" y="368" font-weight="700">shape = (10,)</text>
+    <text x="246" y="368" font-weight="700">len(...) = 10</text>
+    <text x="450" y="368">总共 10 个元素</text>
+  </svg>
+  <div class="cap"><code>rand(行数, 列数)</code> 记二维形状；<code>randint(下界, 上界, size)</code> 把范围和形状分开记。<small>图中的随机数仅作示意，每次运行可能不同；<code>size</code> 也可用元组指定形状。</small></div>
+</div>
+  <b>运算与方法：</b>数组<b>逐元素</b>运算（<code>a*2、a+b、np.sqrt(a)</code>）；聚合方法 <code>sum() mean() max() min() std()</code>；访问用下标 <code>a[0,1]</code>、切片 <code>a[:,1]</code>（下标为 1 的列，即第 2 列）。
   <pre class="py">b = np.arange(1, 6)          <span class="cm"># [1 2 3 4 5]</span>
 <span class="kw">print</span>(b * 2)                <span class="cm"># [2 4 6 8 10]（逐元素）</span>
 <span class="kw">print</span>(b.sum(), b.mean())     <span class="cm"># 15 3.0</span></pre>
@@ -93,6 +171,39 @@ a = np.array([[1,2,3],[4,5,6]])
 s = pd.Series([90, 85, 78], index=[<span class="st">"语文"</span>,<span class="st">"数学"</span>,<span class="st">"英语"</span>])
 <span class="kw">print</span>(s[<span class="st">"数学"</span>])            <span class="cm"># 85（按标签访问）</span>
 <span class="kw">print</span>(s.values, s.index)     <span class="cm"># 值 / 索引</span></pre>
+<!-- Series：放在第三节 Series 示例代码之后。 -->
+<div class="fig sci-figure">
+  <svg class="sci-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="280" viewBox="0 0 660 280" role="img" aria-labelledby="sci-series-title sci-series-desc" font-family="Microsoft YaHei, PingFang SC, system-ui, sans-serif" font-size="16" fill="#334155">
+    <title id="sci-series-title">Series：标签与值一一对应</title>
+    <desc id="sci-series-desc">Series s 的标签语文、数学、英语分别对应值 90、85、78。按标签访问 s['数学']，返回对应的单个值 85。</desc>
+    <defs>
+      <marker id="sci-series-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#7c3aed"/>
+      </marker>
+    </defs>
+    <text x="32" y="30" font-size="18" font-weight="700" fill="#5b21b6">Series：标签和数值一一对应</text>
+    <rect x="32" y="64" width="318" height="168" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M42 64 H340 Q350 64 350 74 V106 H32 V74 Q32 64 42 64 Z" fill="#f5f3ff"/>
+    <rect x="33" y="148" width="316" height="42" fill="#ede9fe"/>
+    <path d="M177 64 V232 M32 106 H350 M32 148 H350 M32 190 H350" fill="none" stroke="#cbd5e1"/>
+    <text x="104" y="91" text-anchor="middle" font-weight="700">标签 index</text>
+    <text x="263" y="91" text-anchor="middle" font-weight="700">值 values</text>
+    <text x="104" y="133" text-anchor="middle">语文</text>
+    <text x="263" y="133" text-anchor="middle">90</text>
+    <text x="104" y="175" text-anchor="middle" font-weight="700" fill="#6d28d9">数学</text>
+    <text x="263" y="175" text-anchor="middle" font-weight="700" fill="#6d28d9">85</text>
+    <text x="104" y="217" text-anchor="middle">英语</text>
+    <text x="263" y="217" text-anchor="middle">78</text>
+    <path d="M351 169 H411" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#sci-series-arrow)"/>
+    <text x="527" y="101" text-anchor="middle" fill="#6d28d9">按标签读取</text>
+    <rect x="425" y="123" width="205" height="94" rx="12" fill="#f5f3ff" stroke="#a78bfa"/>
+    <text x="527" y="157" text-anchor="middle" font-size="17" font-weight="700" fill="#5b21b6">s['数学']</text>
+    <text x="527" y="192" text-anchor="middle" font-size="18" font-weight="700" fill="#5b21b6">85</text>
+    <text x="32" y="264">标签是“数学”，对应的值是 85。</text>
+  </svg>
+  <div class="cap">Series 有一组索引和一组值；用标签 <code>s["数学"]</code> 读取对应的值 <code>85</code>。</div>
+</div>
+  <p>官方文档：<a class="inline" href="https://pandas.pydata.org/docs/">pandas 文档</a>（含 Series、DataFrame 用户指南与 API 参考）。</p>
 </div>
 
 <h2 class="section" id="s4">四、pandas：DataFrame ⭐ 重点</h2>
@@ -107,6 +218,60 @@ s = pd.Series([90, 85, 78], index=[<span class="st">"语文"</span>,<span class=
 <span class="kw">print</span>(df.loc[0])           <span class="cm"># 按标签取第 0 行</span>
 <span class="kw">print</span>(df.describe())       <span class="cm"># 统计摘要</span>
 df.sort_values(<span class="st">"成绩"</span>, ascending=<span class="st">False</span>)   <span class="cm"># 按列排序</span></pre>
+<div class="fig sci-figure">
+  <svg class="sci-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="470" viewBox="0 0 660 470" role="img" aria-labelledby="sci-frame-title sci-frame-desc" font-family="Microsoft YaHei, PingFang SC, system-ui, sans-serif" font-size="16" fill="#334155">
+    <title id="sci-frame-title">DataFrame：行索引、列名与取行取列</title>
+    <desc id="sci-frame-desc">DataFrame df 的列名为姓名、成绩；行索引 0 对应小明、88，行索引 1 对应小红、95。df["成绩"] 取一列，返回索引为 0、1，值为 88、95 的 Series。df.loc[0] 按行标签 0 取一行，返回索引为姓名、成绩，值为小明、88 的 Series。</desc>
+    <defs>
+      <marker id="sci-frame-arrow-col" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#7c3aed"/>
+      </marker>
+      <marker id="sci-frame-arrow-row" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#0891b2"/>
+      </marker>
+    </defs>
+    <text x="28" y="31" font-size="18" font-weight="700" fill="#5b21b6">df：二维表格</text>
+    <text x="362" y="38" text-anchor="middle" fill="#6d28d9">列名 columns</text>
+    <path d="M232 68 V57 H492 V68" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect x="168" y="74" width="324" height="130" rx="10" fill="#fff" stroke="#cbd5e1"/>
+    <path d="M178 74 H482 Q492 74 492 84 V116 H168 V84 Q168 74 178 74 Z" fill="#f5f3ff"/>
+    <path d="M168 116 H492 M168 160 H492 M232 74 V204 M362 74 V204" fill="none" stroke="#cbd5e1"/>
+    <text x="200" y="101" text-anchor="middle" font-size="15" fill="#64748b">index</text>
+    <text x="297" y="101" text-anchor="middle" font-weight="700">姓名</text>
+    <text x="427" y="101" text-anchor="middle" font-weight="700">成绩</text>
+    <text x="200" y="144" text-anchor="middle">0</text>
+    <text x="297" y="144" text-anchor="middle">小明</text>
+    <text x="427" y="144" text-anchor="middle">88</text>
+    <text x="200" y="188" text-anchor="middle">1</text>
+    <text x="297" y="188" text-anchor="middle">小红</text>
+    <text x="427" y="188" text-anchor="middle">95</text>
+    <text x="62" y="145" fill="#0e7490">行索引</text>
+    <path d="M116 139 H158" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#sci-frame-arrow-row)"/>
+    <path d="M427 205 V242 H165 V275" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#sci-frame-arrow-col)"/>
+    <text x="268" y="229" text-anchor="middle" font-size="15" fill="#6d28d9">取一列</text>
+    <path d="M493 138 H544 V255 H495 V275" fill="none" stroke="#0891b2" stroke-width="2" marker-end="url(#sci-frame-arrow-row)"/>
+    <text x="570" y="196" font-size="15" fill="#0e7490">取一行</text>
+    <rect x="25" y="286" width="280" height="166" rx="12" fill="#f5f3ff" stroke="#a78bfa"/>
+    <text x="165" y="314" text-anchor="middle" font-size="17" font-weight="700" fill="#5b21b6">df["成绩"] → Series</text>
+    <text x="98" y="346" text-anchor="middle" font-size="15" fill="#64748b">索引</text>
+    <text x="228" y="346" text-anchor="middle" font-size="15" fill="#64748b">值</text>
+    <path d="M45 356 H285" fill="none" stroke="#ddd6fe"/>
+    <text x="98" y="386" text-anchor="middle">0</text>
+    <text x="228" y="386" text-anchor="middle" font-weight="700" fill="#5b21b6">88</text>
+    <text x="98" y="426" text-anchor="middle">1</text>
+    <text x="228" y="426" text-anchor="middle" font-weight="700" fill="#5b21b6">95</text>
+    <rect x="355" y="286" width="280" height="166" rx="12" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="495" y="314" text-anchor="middle" font-size="17" font-weight="700" fill="#0e7490">df.loc[0] → Series</text>
+    <text x="428" y="346" text-anchor="middle" font-size="15" fill="#64748b">索引</text>
+    <text x="558" y="346" text-anchor="middle" font-size="15" fill="#64748b">值</text>
+    <path d="M375 356 H615" fill="none" stroke="#a5f3fc"/>
+    <text x="428" y="386" text-anchor="middle">姓名</text>
+    <text x="558" y="386" text-anchor="middle" font-weight="700" fill="#0e7490">小明</text>
+    <text x="428" y="426" text-anchor="middle">成绩</text>
+    <text x="558" y="426" text-anchor="middle" font-weight="700" fill="#0e7490">88</text>
+  </svg>
+  <div class="cap">取一列时，Series 的索引来自原表的行标签；用 <code>df.loc[0]</code> 取一行时，Series 的索引来自原表的列名。这里的 <code>0</code> 是行标签。</div>
+</div>
   <div class="tscroll"><table class="law">
     <tr><th>操作</th><th>方法</th></tr>
     <tr><td class="nm">查看</td><td><code>head() / shape / columns / index</code></td></tr>
@@ -120,7 +285,7 @@ df.sort_values(<span class="st">"成绩"</span>, ascending=<span class="st">Fals
 <h2 class="section" id="s5">五、matplotlib：绘图</h2>
 <div class="rule">
   <div class="kd"><span class="lvl a">识记</span> 图像制作过程步骤；<span class="lvl b">领会</span> 折线图、柱形图、散点图绘制。</div>
-  <b>绘图三步（套路固定）：</b>① 准备 x、y 数据；② 调用绑图函数（<code>plot/bar/scatter</code>）；③ <code>show()</code> 显示。中间可加标题、轴标签、图例美化。
+  <b>绘图三步（套路固定）：</b>① 准备 x、y 数据；② 调用绘图函数（<code>plot/bar/scatter</code>）；③ <code>show()</code> 显示。中间可加标题、轴标签、图例美化。
   <pre class="py"><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
 x = [1, 2, 3, 4]
 y = [2, 4, 1, 5]
@@ -129,6 +294,90 @@ plt.title(<span class="st">"示例"</span>)       <span class="cm"># 标题</spa
 plt.xlabel(<span class="st">"X"</span>); plt.ylabel(<span class="st">"Y"</span>)   <span class="cm"># 轴标签</span>
 plt.show()              <span class="cm"># 显示（一定要）</span></pre>
   <div class="th">三种图对应函数：<b>折线图 <code>plot()</code></b>（趋势）、<b>柱形图 <code>bar()</code></b>（比较）、<b>散点图 <code>scatter()</code></b>（相关性）。</div>
+<div class="sci-plots">
+    <div class="fig sci-figure">
+      <svg class="sci-svg sci-plot" xmlns="http://www.w3.org/2000/svg" width="380" height="300" viewBox="0 0 380 300" role="img" aria-labelledby="sci-line-title sci-line-desc" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16">
+        <title id="sci-line-title">折线图：把同一组数据的相邻点连起来</title>
+        <desc id="sci-line-desc">横坐标为 1、2、3、4，纵坐标分别为 2、4、1、5。四个点依次连线，纵轴从 0 开始，突出先升、再降、再升的变化趋势。</desc>
+        <rect width="380" height="300" fill="#fff"/>
+        <g fill="none" stroke="#e2e8f0" stroke-width="1">
+          <path d="M64 60H344 M64 96H344 M64 132H344 M64 168H344 M64 204H344"/>
+        </g>
+        <path d="M64 48V240H344" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <g fill="#475569" text-anchor="end">
+          <text x="51" y="245">0</text><text x="51" y="209">1</text>
+          <text x="51" y="173">2</text><text x="51" y="137">3</text>
+          <text x="51" y="101">4</text><text x="51" y="65">5</text>
+        </g>
+        <g fill="#475569" text-anchor="middle">
+          <text x="100" y="264">1</text><text x="170" y="264">2</text>
+          <text x="240" y="264">3</text><text x="310" y="264">4</text>
+        </g>
+        <g fill="#334155"><text x="350" y="264">x</text><text x="34" y="39">y</text></g>
+        <polyline points="100,168 170,96 240,204 310,60" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linejoin="round"/>
+        <g fill="#7c3aed">
+          <circle cx="100" cy="168" r="5"/><circle cx="170" cy="96" r="5"/>
+          <circle cx="240" cy="204" r="5"/><circle cx="310" cy="60" r="5"/>
+        </g>
+      </svg>
+      <div class="cap"><b>折线图</b> · <code>plt.plot(x, y)</code><br><small>把点连起来，看变化趋势。</small></div>
+    </div>
+    <div class="fig sci-figure">
+      <svg class="sci-svg sci-plot" xmlns="http://www.w3.org/2000/svg" width="380" height="300" viewBox="0 0 380 300" role="img" aria-labelledby="sci-bar-title sci-bar-desc" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16">
+        <title id="sci-bar-title">柱形图：比较同一组数据的大小</title>
+        <desc id="sci-bar-desc">横坐标为 1、2、3、4，四根柱子的高度分别为 2、4、1、5；所有柱子都从纵轴的 0 基线开始。第 4 根最高，第 3 根最低。</desc>
+        <rect width="380" height="300" fill="#fff"/>
+        <g fill="none" stroke="#e2e8f0" stroke-width="1">
+          <path d="M64 60H344 M64 96H344 M64 132H344 M64 168H344 M64 204H344"/>
+        </g>
+        <path d="M64 48V240H344" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <g fill="#475569" text-anchor="end">
+          <text x="51" y="245">0</text><text x="51" y="209">1</text>
+          <text x="51" y="173">2</text><text x="51" y="137">3</text>
+          <text x="51" y="101">4</text><text x="51" y="65">5</text>
+        </g>
+        <g fill="#475569" text-anchor="middle">
+          <text x="100" y="264">1</text><text x="170" y="264">2</text>
+          <text x="240" y="264">3</text><text x="310" y="264">4</text>
+        </g>
+        <g fill="#334155"><text x="350" y="264">x</text><text x="34" y="39">y</text></g>
+        <g fill="#7c3aed">
+          <rect x="80" y="168" width="40" height="72"/>
+          <rect x="150" y="96" width="40" height="144"/>
+          <rect x="220" y="204" width="40" height="36"/>
+          <rect x="290" y="60" width="40" height="180"/>
+        </g>
+      </svg>
+      <div class="cap"><b>柱形图</b> · <code>plt.bar(x, y)</code><br><small>比较柱高，看数值大小；基线为 0。</small></div>
+    </div>
+    <div class="fig sci-figure">
+      <svg class="sci-svg sci-plot" xmlns="http://www.w3.org/2000/svg" width="380" height="300" viewBox="0 0 380 300" role="img" aria-labelledby="sci-scatter-title sci-scatter-desc" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16">
+        <title id="sci-scatter-title">散点图：观察同一组坐标点的分布</title>
+        <desc id="sci-scatter-desc">横坐标为 1、2、3、4，纵坐标分别为 2、4、1、5。只画四个独立点，不连线，用于观察两个变量的关系和数据分布；纵轴从 0 开始。</desc>
+        <rect width="380" height="300" fill="#fff"/>
+        <g fill="none" stroke="#e2e8f0" stroke-width="1">
+          <path d="M64 60H344 M64 96H344 M64 132H344 M64 168H344 M64 204H344"/>
+        </g>
+        <path d="M64 48V240H344" fill="none" stroke="#64748b" stroke-width="1.5"/>
+        <g fill="#475569" text-anchor="end">
+          <text x="51" y="245">0</text><text x="51" y="209">1</text>
+          <text x="51" y="173">2</text><text x="51" y="137">3</text>
+          <text x="51" y="101">4</text><text x="51" y="65">5</text>
+        </g>
+        <g fill="#475569" text-anchor="middle">
+          <text x="100" y="264">1</text><text x="170" y="264">2</text>
+          <text x="240" y="264">3</text><text x="310" y="264">4</text>
+        </g>
+        <g fill="#334155"><text x="350" y="264">x</text><text x="34" y="39">y</text></g>
+        <g fill="#7c3aed">
+          <circle cx="100" cy="168" r="6"/><circle cx="170" cy="96" r="6"/>
+          <circle cx="240" cy="204" r="6"/><circle cx="310" cy="60" r="6"/>
+        </g>
+      </svg>
+      <div class="cap"><b>散点图</b> · <code>plt.scatter(x, y)</code><br><small>只画点、不连线，看变量关系与分布。</small></div>
+    </div>
+  </div>
+  <p>官方文档：<a class="inline" href="https://matplotlib.org/stable/">Matplotlib 文档</a>（含入门指南、绘图示例与 API 参考）。</p>
 </div>
 
 <h2 class="section" id="s6">六、本章速记小结</h2>
@@ -136,7 +385,7 @@ plt.show()              <span class="cm"># 显示（一定要）</span></pre>
   <b>三库分工：</b>numpy 管数组（ndarray，逐元素运算）→ pandas 管表格（Series 一维 / DataFrame 二维）→ matplotlib 管画图。<br>
   <b>约定别名：</b><code>import numpy as np</code>、<code>import pandas as pd</code>、<code>import matplotlib.pyplot as plt</code>——考试爱按这个写法出题，记牢。<br>
   <b>高频访问：</b>DataFrame 取列 <code>df["列"]</code>、取行 <code>df.loc/iloc</code>；统计 <code>describe()</code>；排序 <code>sort_values()</code>。<br>
-  <b>画图三查：</b>数据→绑图函数→<code>show()</code> 别忘了；分清 plot/bar/scatter 对应折线/柱形/散点。
+  <b>画图三查：</b>数据→绘图函数→<code>show()</code> 别忘了；分清 plot/bar/scatter 对应折线/柱形/散点。
 </div>
 
 <h2 class="section" id="s7">七、本章真题呼应（2026.4 + 2026.1 广东卷）</h2>
@@ -147,7 +396,7 @@ plt.show()              <span class="cm"># 显示（一定要）</span></pre>
 <div style="font-weight:700;color:var(--brand);margin:14px 0 6px">▸ 2026.1 卷 · 本章呼应 1 题</div>
 <div class="tscroll"><table class="law qtab">
   <tr><th>题号</th><th>题型·答案</th><th>考点一句话</th></tr>
-  <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q25">第 25 题</a></td><td>简答</td><td><code>len(np.random.randint(1,100,10))</code>=10：第三个参数 size 决定元素个数</td></tr>
+  <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q25">第 25 题</a></td><td>简答</td><td><code>len(np.random.randint(1,100,10))</code>=10：<code>size=10</code> 指定长度为 10 的一维数组，<code>len</code> 返回第一维长度</td></tr>
 </table></div>
   📌 <code>arr.shape</code> 为 (5,4)、<code>arr.size</code> 为 20；<code>ones / zeros / arange</code> 的参数格式是本章最易失分点，第二节要记牢。
 </div>
