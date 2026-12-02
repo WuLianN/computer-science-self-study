@@ -27,6 +27,10 @@
   .law td.q{white-space:nowrap}
   .qtab th,.qtab td:nth-child(2){white-space:nowrap}
   @media (max-width:640px){.qtab{min-width:560px}}  /* 窄屏在 .tscroll 内横滑，不把「考点」列挤成一竖条 */
+  .db-rel-figure{margin:16px 0;min-width:0}
+  .db-rel-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  .db-rel-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  @media print{.db-rel-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -136,14 +140,153 @@
     <tr><td class="nm">差</td><td><span class="m">R − S</span></td><td>属于 R 但<b>不属于</b> S</td><td><b>没借过书</b>的读者</td><td><span class="m">π<sub>借书证号</sub>(读者) − π<sub>借书证号</sub>(借阅)</span></td></tr>
     <tr><td class="nm">交</td><td><span class="m">R ∩ S</span></td><td>同时属于 R 与 S＝<span class="m">R − (R − S)</span></td><td>两条件<b>都满足</b></td><td><span class="m">R ∩ S</span></td></tr>
     <tr><td class="nm">笛卡尔积</td><td><span class="m">R × S</span></td><td>R 每个元组依次拼接 S 每个元组；结果<b>度=相加、基数=相乘</b></td><td>无条件全组合</td><td><span class="m">图书 × 借阅</span></td></tr>
-    <tr><td class="nm">θ 连接</td><td><span class="m">R ⋈<sub>A θ B</sub> S</span></td><td>先做 <span class="m">×</span>，再选<b>跨表属性满足关系运算 θ</b> 的元组</td><td>价格低于借阅上限…</td><td><span class="m">图书 ⋈<sub>单价&gt;50</sub> 借阅</span></td></tr>
+    <tr><td class="nm">θ 连接</td><td><span class="m">R ⋈<sub>A θ B</sub> S</span></td><td>先做 <span class="m">×</span>，再选<b>跨表属性满足关系运算 θ</b> 的元组</td><td>甲书比乙书便宜（两份图书关系分别更名为 A、B）</td><td><span class="m">A ⋈<sub>A.单价&lt;B.单价</sub> B</span></td></tr>
     <tr><td class="nm">除</td><td><span class="m">R ÷ S</span></td><td>找出与 S 中<b>全部</b>元组都有联系的 R 元组（答"所有/全部"就用它）</td><td><b>借遍了全部书</b>的读者</td><td><span class="m">π<sub>借书证号,条形码</sub>(借阅) ÷ π<sub>条形码</sub>(图书)</span></td></tr>
   </table></div>
+  <div class="fig db-rel-figure" id="db-rel-select-figure">
+    <svg class="db-rel-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="520" viewBox="0 0 660 520" role="img" aria-labelledby="db-rel-select-figure-title db-rel-select-figure-desc" font-size="16" fill="#334155">
+      <title id="db-rel-select-figure-title">选择与投影的结果对照</title>
+      <desc id="db-rel-select-figure-desc">自拟关系R有三行：B1李明50，B2李明60，B3王芳40。选择单价至少50得到前两行，仍有三列。对原R投影作者姓名得到李明和王芳两个值，重复的李明只留一次。两条箭头分别从原关系出发。</desc>
+      <defs><marker id="db-rel-select-figure-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0284c7"/></marker></defs>
+      <text x="20" y="30" font-size="18" fill="#4338ca" text-anchor="start" font-weight="700">选择筛行，投影取列并去重</text>
+<text x="20" y="144" font-size="17" fill="#0369a1" text-anchor="start" font-weight="700">自拟图书关系 R</text>
+<rect x="20" y="163" width="270" height="144" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="21" y="164" width="268" height="35" rx="7" fill="#e0f2fe"/>
+<rect x="21" y="199" width="268" height="36" fill="#eff6ff"/>
+<rect x="21" y="235" width="268" height="36" fill="#eff6ff"/>
+<path d="M20 199H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M20 235H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M20 271H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="60.0" y="187.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">条形码</text>
+<text x="60.0" y="223.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B1</text>
+<text x="60.0" y="259.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B2</text>
+<text x="60.0" y="295.0" font-size="16" fill="#334155" text-anchor="middle">B3</text>
+<path d="M100 163V307" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="160.0" y="187.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">作者姓名</text>
+<text x="160.0" y="223.0" font-size="16" fill="#1d4ed8" text-anchor="middle">李明</text>
+<text x="160.0" y="259.0" font-size="16" fill="#1d4ed8" text-anchor="middle">李明</text>
+<text x="160.0" y="295.0" font-size="16" fill="#334155" text-anchor="middle">王芳</text>
+<path d="M220 163V307" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="255.0" y="187.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">单价</text>
+<text x="255.0" y="223.0" font-size="16" fill="#1d4ed8" text-anchor="middle">50</text>
+<text x="255.0" y="259.0" font-size="16" fill="#1d4ed8" text-anchor="middle">60</text>
+<text x="255.0" y="295.0" font-size="16" fill="#334155" text-anchor="middle">40</text>
+<text x="380" y="72" font-size="17" fill="#0369a1" text-anchor="start" font-weight="700">选择：单价 ≥ 50</text>
+<rect x="380" y="90" width="260" height="108" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="381" y="91" width="258" height="35" rx="7" fill="#e0f2fe"/>
+<rect x="381" y="126" width="258" height="36" fill="#eff6ff"/>
+<rect x="381" y="162" width="258" height="36" fill="#eff6ff"/>
+<path d="M380 126H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M380 162H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="420.0" y="114.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">条形码</text>
+<text x="420.0" y="150.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B1</text>
+<text x="420.0" y="186.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B2</text>
+<path d="M460 90V198" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="515.0" y="114.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">作者姓名</text>
+<text x="515.0" y="150.0" font-size="16" fill="#1d4ed8" text-anchor="middle">李明</text>
+<text x="515.0" y="186.0" font-size="16" fill="#1d4ed8" text-anchor="middle">李明</text>
+<path d="M570 90V198" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="605.0" y="114.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">单价</text>
+<text x="605.0" y="150.0" font-size="16" fill="#1d4ed8" text-anchor="middle">50</text>
+<text x="605.0" y="186.0" font-size="16" fill="#1d4ed8" text-anchor="middle">60</text>
+<path d="M292 199H330V144H370" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-rel-select-figure-arrow)"/>
+<text x="380" y="225" font-size="15" fill="#334155" text-anchor="start">仍保留原来的 3 列</text>
+<text x="380" y="318" font-size="17" fill="#4338ca" text-anchor="start" font-weight="700">投影：只取作者姓名</text>
+<rect x="380" y="337" width="260" height="108" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="381" y="338" width="258" height="35" rx="7" fill="#e0f2fe"/>
+<path d="M380 373H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M380 409H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="510.0" y="361.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">作者姓名</text>
+<text x="510.0" y="397.0" font-size="16" fill="#334155" text-anchor="middle">李明</text>
+<text x="510.0" y="433.0" font-size="16" fill="#334155" text-anchor="middle">王芳</text>
+<path d="M292 271H330V391H370" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-rel-select-figure-arrow)"/>
+<text x="20" y="350" font-size="15" fill="#334155" text-anchor="start">两本书都由李明编写，</text>
+<text x="20" y="377" font-size="15" fill="#334155" text-anchor="start">投影后只保留一个“李明”。</text>
+<text x="20" y="493" font-size="15" fill="#334155" text-anchor="start">关系代数的投影会去重；SQL 对应写法需显式使用 DISTINCT。</text>
+    </svg>
+    <div class="cap">两种运算都以左侧原关系 R 为输入。<code>σ</code> 表示选择，<code>π</code> 表示投影；这里画的是关系代数的集合语义。</div>
+  </div>
   <div class="grid2">
-    <div class="mini"><b class="h">例题 1（考纲·题型举例·简单设计题）</b>用关系代数查询"数据库系统原理"这本书的<b>作者姓名</b>。<br><span class="m">π<sub>作者姓名</sub>( σ<sub>书名='数据库系统原理'</sub>(图书) )</span><br><small>先<b>选择</b>定位行，再<b>投影</b>取列——顺序不能写反（写反了也能算，但读题思路是"筛选→输出"）。</small></div>
+    <div class="mini"><b class="h">例题 1（考纲·题型举例·简单设计题）</b>用关系代数查询"数据库系统原理"这本书的<b>作者姓名</b>。<br><span class="m">π<sub>作者姓名</sub>( σ<sub>书名='数据库系统原理'</sub>(图书) )</span><br><small>从内向外计算：先<b>选择</b>定位图书，再<b>投影</b>取作者姓名。若先只留下作者姓名列，书名列已被丢弃，就无法再按书名筛选。</small></div>
     <div class="mini"><b class="h">例题 2（差运算套路）</b>查询<b>没有借过任何书</b>的读者姓名。<br><span class="m">π<sub>姓名</sub>( 读者 ⋈ ( π<sub>借书证号</sub>(读者) − π<sub>借书证号</sub>(借阅) ) )</span><br><small>差运算前必须<b>先把两侧投影成同样的列</b>（Union 相容），这是最常见的失分点。</small></div>
     <div class="mini"><b class="h">例题 3（连接 + 选择）</b>查询读者"小明"借过的<b>书名</b>。<br><span class="m">π<sub>书名</sub>( σ<sub>姓名='小明'</sub>(读者) ⋈ 借阅 ⋈ 图书 )</span><br><small>三表串联靠<b>自然连接</b>自动匹配同名属性（借书证号、条形码）。</small></div>
     <div class="mini"><b class="h">例题 4（除运算）</b>查询<b>借了全部图书</b>的读者借书证号。<br><span class="m">π<sub>借书证号, 条形码</sub>(借阅) ÷ π<sub>条形码</sub>(图书)</span><br><small>题面出现"<b>全部 / 所有 / 都</b>"→ 想除法；被除关系要留下"目标列 + 除列"。</small></div>
+  </div>
+  <div class="fig db-rel-figure" id="db-rel-division-figure">
+    <svg class="db-rel-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="650" viewBox="0 0 660 650" role="img" aria-labelledby="db-rel-division-figure-title db-rel-division-figure-desc" font-size="16" fill="#334155">
+      <title id="db-rel-division-figure-title">除运算的逐项检查</title>
+      <desc id="db-rel-division-figure-desc">图书关系S只有B1和B2。借阅关系R中，2001借过B1和B2，2002只借过B1，2003借过B1和B2。除运算要求对S中的每本书都能找到借阅记录，因此结果为2001和2003，结果列只有借书证号。</desc>
+      <defs><marker id="db-rel-division-figure-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0284c7"/></marker></defs>
+      <text x="20" y="30" font-size="18" fill="#4338ca" text-anchor="start" font-weight="700">除运算：“全部都有”，不是“任意一本”</text>
+<text x="20" y="70" font-size="17" fill="#0369a1" text-anchor="start" font-weight="700">借阅关系 R（自拟）</text>
+<rect x="20" y="88" width="270" height="216" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="21" y="89" width="268" height="35" rx="7" fill="#e0f2fe"/>
+<rect x="21" y="124" width="268" height="36" fill="#eff6ff"/>
+<rect x="21" y="160" width="268" height="36" fill="#eff6ff"/>
+<rect x="21" y="232" width="268" height="36" fill="#eff6ff"/>
+<rect x="21" y="268" width="268" height="36" fill="#eff6ff"/>
+<path d="M20 124H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M20 160H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M20 196H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M20 232H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M20 268H290" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="87.5" y="112.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">借书证号</text>
+<text x="87.5" y="148.0" font-size="16" fill="#1d4ed8" text-anchor="middle">2001</text>
+<text x="87.5" y="184.0" font-size="16" fill="#1d4ed8" text-anchor="middle">2001</text>
+<text x="87.5" y="220.0" font-size="16" fill="#334155" text-anchor="middle">2002</text>
+<text x="87.5" y="256.0" font-size="16" fill="#1d4ed8" text-anchor="middle">2003</text>
+<text x="87.5" y="292.0" font-size="16" fill="#1d4ed8" text-anchor="middle">2003</text>
+<path d="M155 88V304" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="222.5" y="112.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">条形码</text>
+<text x="222.5" y="148.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B1</text>
+<text x="222.5" y="184.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B2</text>
+<text x="222.5" y="220.0" font-size="16" fill="#334155" text-anchor="middle">B1</text>
+<text x="222.5" y="256.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B1</text>
+<text x="222.5" y="292.0" font-size="16" fill="#1d4ed8" text-anchor="middle">B2</text>
+<text x="350" y="70" font-size="17" fill="#0369a1" text-anchor="start" font-weight="700">图书关系 S：共两本</text>
+<rect x="350" y="88" width="290" height="108" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="351" y="89" width="288" height="35" rx="7" fill="#e0f2fe"/>
+<path d="M350 124H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M350 160H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="495.0" y="112.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">条形码</text>
+<text x="495.0" y="148.0" font-size="16" fill="#334155" text-anchor="middle">B1</text>
+<text x="495.0" y="184.0" font-size="16" fill="#334155" text-anchor="middle">B2</text>
+<text x="350" y="242" font-size="17" fill="#4338ca" text-anchor="start" font-weight="700">逐人检查：两本都借过吗？</text>
+<rect x="350" y="260" width="290" height="144" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="351" y="261" width="288" height="35" rx="7" fill="#e0f2fe"/>
+<rect x="351" y="296" width="288" height="36" fill="#eff6ff"/>
+<rect x="351" y="368" width="288" height="36" fill="#eff6ff"/>
+<path d="M350 296H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M350 332H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M350 368H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="405.0" y="284.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">借书证号</text>
+<text x="405.0" y="320.0" font-size="16" fill="#1d4ed8" text-anchor="middle">2001</text>
+<text x="405.0" y="356.0" font-size="16" fill="#334155" text-anchor="middle">2002</text>
+<text x="405.0" y="392.0" font-size="16" fill="#1d4ed8" text-anchor="middle">2003</text>
+<path d="M460 260V404" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="505.0" y="284.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">B1</text>
+<text x="505.0" y="320.0" font-size="16" fill="#1d4ed8" text-anchor="middle">有</text>
+<text x="505.0" y="356.0" font-size="16" fill="#334155" text-anchor="middle">有</text>
+<text x="505.0" y="392.0" font-size="16" fill="#1d4ed8" text-anchor="middle">有</text>
+<path d="M550 260V404" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="595.0" y="284.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">B2</text>
+<text x="595.0" y="320.0" font-size="16" fill="#1d4ed8" text-anchor="middle">有</text>
+<text x="595.0" y="356.0" font-size="16" fill="#334155" text-anchor="middle">缺</text>
+<text x="595.0" y="392.0" font-size="16" fill="#1d4ed8" text-anchor="middle">有</text>
+<text x="20" y="342" font-size="15" fill="#334155" text-anchor="start">同一个读者可以有</text>
+<text x="20" y="369" font-size="15" fill="#334155" text-anchor="start">多条借阅记录。</text>
+<path d="M495 409V441H330V474" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-rel-division-figure-arrow)"/>
+<text x="20" y="464" font-size="17" fill="#4338ca" text-anchor="start" font-weight="700">R ÷ S 的结果</text>
+<rect x="175" y="479" width="310" height="108" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="176" y="480" width="308" height="35" rx="7" fill="#e0f2fe"/>
+<path d="M175 515H485" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M175 551H485" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="330.0" y="503.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">借书证号</text>
+<text x="330.0" y="539.0" font-size="16" fill="#334155" text-anchor="middle">2001</text>
+<text x="330.0" y="575.0" font-size="16" fill="#334155" text-anchor="middle">2003</text>
+<text x="20" y="627" font-size="15" fill="#334155" text-anchor="start">2002 缺少 B2，不能进入结果；结果只留下读者这一列。</text>
+    </svg>
+    <div class="cap">这里 S 就是本例的全部图书。用 <code>R ÷ S</code> 回答“哪些读者借过全部图书”；右侧检查表只是把判断过程展开。</div>
   </div>
   <div class="note">⚠️ 写表达式的三条硬规则：①<b>投影自动去重、选择不去重</b>；②做并/差/交前两侧必须<b>同度且对应列同域</b>；③除法的<b>结果度 = 被除关系的度 − 除关系的度</b>。</div>
 </div>
@@ -154,10 +297,102 @@
   <div class="tscroll"><table class="law">
     <tr><th>类型</th><th>条件</th><th>结果列</th><th>结果行</th></tr>
     <tr><td class="nm"><b>等值连接</b></td><td>θ 取"<b>=</b>"，可指定任意属性对</td><td><b>保留两个表中重复的同名属性列</b></td><td>只保留匹配上的行</td></tr>
-    <tr><td class="nm"><b>自然连接</b></td><td>特殊的等值连接：必须在<b>两组同名（同域）属性</b>间自动进行</td><td><b>去掉重复列</b>，同名列只留一份</td><td>只保留匹配上的行</td></tr>
+    <tr><td class="nm"><b>自然连接</b></td><td>特殊的等值连接：在<b>所有同名且取值相容的属性</b>间按相等条件进行</td><td><b>去掉重复列</b>，同名列只留一份</td><td>只保留匹配上的行</td></tr>
     <tr><td class="nm"><b>外连接</b></td><td>把<b>不匹配</b>的元组也保留，另一侧补 NULL</td><td>—</td><td>左外连接保左表全部；右外保右表；全外连接保两侧</td></tr>
   </table></div>
-  <div class="note">📝 <b>简答模板：</b>等值连接用"<b>=</b>"作运算符，是普通的 θ 连接，结果中<b>两个关系的全部属性都保留</b>（含重复列）；自然连接是<b>在共有属性上</b>按值相等进行的连接，并且<b>自动去掉一列重复属性</b>。可以说"自然连接 = 等值连接 + 去重列"。</div>
+  <div class="fig db-rel-figure" id="db-rel-join-figure">
+    <svg class="db-rel-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="685" viewBox="0 0 660 685" role="img" aria-labelledby="db-rel-join-figure-title db-rel-join-figure-desc" font-size="16" fill="#334155">
+      <title id="db-rel-join-figure-title">从笛卡尔积到等值连接</title>
+      <desc id="db-rel-join-figure-desc">两张自拟关系各两行两列。R为01小明、02小红，S为01数据库、01Python。笛卡尔积产生四行四列；筛选两个学号相等后，只留下小明匹配两门课程的两行。等值连接保留两个学号列；自然连接时公共学号列只留一份。</desc>
+      <defs><marker id="db-rel-join-figure-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0284c7"/></marker></defs>
+      <text x="20" y="30" font-size="18" fill="#4338ca" text-anchor="start" font-weight="700">笛卡尔积先全组合，等值连接再筛选</text>
+<text x="20" y="77" font-size="16" fill="#0369a1" text-anchor="start" font-weight="700">R：学生（2 行、2 列）</text>
+<rect x="20" y="95" width="250" height="102" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="21" y="96" width="248" height="33" rx="7" fill="#e0f2fe"/>
+<path d="M20 129H270" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M20 163H270" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="70.0" y="118.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">学号</text>
+<text x="70.0" y="152.0" font-size="16" fill="#334155" text-anchor="middle">01</text>
+<text x="70.0" y="186.0" font-size="16" fill="#334155" text-anchor="middle">02</text>
+<path d="M120 95V197" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="195.0" y="118.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">姓名</text>
+<text x="195.0" y="152.0" font-size="16" fill="#334155" text-anchor="middle">小明</text>
+<text x="195.0" y="186.0" font-size="16" fill="#334155" text-anchor="middle">小红</text>
+<text x="390" y="77" font-size="16" fill="#0369a1" text-anchor="start" font-weight="700">S：选课（2 行、2 列）</text>
+<rect x="390" y="95" width="250" height="102" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="391" y="96" width="248" height="33" rx="7" fill="#e0f2fe"/>
+<path d="M390 129H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M390 163H640" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="440.0" y="118.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">学号</text>
+<text x="440.0" y="152.0" font-size="16" fill="#334155" text-anchor="middle">01</text>
+<text x="440.0" y="186.0" font-size="16" fill="#334155" text-anchor="middle">01</text>
+<path d="M490 95V197" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="565.0" y="118.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">课程</text>
+<text x="565.0" y="152.0" font-size="16" fill="#334155" text-anchor="middle">数据库</text>
+<text x="565.0" y="186.0" font-size="16" fill="#334155" text-anchor="middle">Python</text>
+<text x="330" y="154" font-size="18" fill="#4338ca" text-anchor="middle" font-weight="700">×</text>
+<path d="M330 201V236" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-rel-join-figure-arrow)"/>
+<text x="60" y="258" font-size="16" fill="#0369a1" text-anchor="start" font-weight="700">R × S：2 × 2 = 4 行，2 + 2 = 4 列</text>
+<rect x="60" y="273" width="540" height="170" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="61" y="274" width="538" height="33" rx="7" fill="#e0f2fe"/>
+<rect x="61" y="307" width="538" height="34" fill="#eff6ff"/>
+<rect x="61" y="341" width="538" height="34" fill="#eff6ff"/>
+<path d="M60 307H600" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M60 341H600" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M60 375H600" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M60 409H600" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="115.0" y="296.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">R.学号</text>
+<text x="115.0" y="330.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<text x="115.0" y="364.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<text x="115.0" y="398.0" font-size="16" fill="#334155" text-anchor="middle">02</text>
+<text x="115.0" y="432.0" font-size="16" fill="#334155" text-anchor="middle">02</text>
+<path d="M170 273V443" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="225.0" y="296.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">姓名</text>
+<text x="225.0" y="330.0" font-size="16" fill="#1d4ed8" text-anchor="middle">小明</text>
+<text x="225.0" y="364.0" font-size="16" fill="#1d4ed8" text-anchor="middle">小明</text>
+<text x="225.0" y="398.0" font-size="16" fill="#334155" text-anchor="middle">小红</text>
+<text x="225.0" y="432.0" font-size="16" fill="#334155" text-anchor="middle">小红</text>
+<path d="M280 273V443" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="335.0" y="296.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">S.学号</text>
+<text x="335.0" y="330.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<text x="335.0" y="364.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<text x="335.0" y="398.0" font-size="16" fill="#334155" text-anchor="middle">01</text>
+<text x="335.0" y="432.0" font-size="16" fill="#334155" text-anchor="middle">01</text>
+<path d="M390 273V443" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="495.0" y="296.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">课程</text>
+<text x="495.0" y="330.0" font-size="16" fill="#1d4ed8" text-anchor="middle">数据库</text>
+<text x="495.0" y="364.0" font-size="16" fill="#1d4ed8" text-anchor="middle">Python</text>
+<text x="495.0" y="398.0" font-size="16" fill="#334155" text-anchor="middle">数据库</text>
+<text x="495.0" y="432.0" font-size="16" fill="#334155" text-anchor="middle">Python</text>
+<path d="M330 448V482" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-rel-join-figure-arrow)"/>
+<text x="20" y="473" font-size="15" fill="#4338ca" text-anchor="start" font-weight="700">筛选 R.学号 = S.学号</text>
+<text x="60" y="507" font-size="16" fill="#0369a1" text-anchor="start" font-weight="700">等值连接结果：保留两个学号列</text>
+<rect x="60" y="523" width="540" height="102" rx="8" fill="#fff" stroke="#cbd5e1"/>
+<rect x="61" y="524" width="538" height="33" rx="7" fill="#e0f2fe"/>
+<rect x="61" y="557" width="538" height="34" fill="#eff6ff"/>
+<rect x="61" y="591" width="538" height="34" fill="#eff6ff"/>
+<path d="M60 557H600" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<path d="M60 591H600" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="115.0" y="546.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">R.学号</text>
+<text x="115.0" y="580.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<text x="115.0" y="614.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<path d="M170 523V625" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="225.0" y="546.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">姓名</text>
+<text x="225.0" y="580.0" font-size="16" fill="#1d4ed8" text-anchor="middle">小明</text>
+<text x="225.0" y="614.0" font-size="16" fill="#1d4ed8" text-anchor="middle">小明</text>
+<path d="M280 523V625" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="335.0" y="546.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">S.学号</text>
+<text x="335.0" y="580.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<text x="335.0" y="614.0" font-size="16" fill="#1d4ed8" text-anchor="middle">01</text>
+<path d="M390 523V625" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+<text x="495.0" y="546.0" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">课程</text>
+<text x="495.0" y="580.0" font-size="16" fill="#1d4ed8" text-anchor="middle">数据库</text>
+<text x="495.0" y="614.0" font-size="16" fill="#1d4ed8" text-anchor="middle">Python</text>
+<text x="20" y="662" font-size="15" fill="#334155" text-anchor="start">蓝色行符合连接条件；同一个学生可匹配多条选课记录。</text>
+    </svg>
+    <div class="cap">另用两张自拟小表说明连接过程。此处演示等值连接；对同名学号作自然连接时，公共的学号列只保留一份。</div>
+  </div>
+  <div class="note">📝 <b>简答模板：</b>等值连接用"<b>=</b>"作运算符，是普通的 θ 连接，结果中<b>两个关系的全部属性都保留</b>（含重复列）；自然连接是<b>在共有属性上</b>按值相等进行的连接，并且<b>每组同名属性只保留一列</b>。可以说"自然连接 = 等值连接 + 去重列"。</div>
   <b>对应到 SQL（预习第 5 章）：</b>自然连接 <code>NATURAL JOIN</code>；等值连接 <code>JOIN ... ON A.x = B.x</code>（SELECT * 时会看到两列 x）；外连接 <code>LEFT/RIGHT OUTER JOIN</code>。MySQL <b>不支持 FULL OUTER JOIN</b>，用 <code>LEFT JOIN UNION RIGHT JOIN</code> 代替。
 </div>
 

@@ -23,6 +23,9 @@
   .fig .cap{text-align:center;font-size:13px;color:var(--muted);margin-top:4px}
   .fd{background:#faf5ff;border-left:4px solid #7c3aed;border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:14.5px}
   .fd b{color:#6d28d9}
+  .nf-audit-figure>.nf-audit-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .nf-audit-figure>.cap{text-align:left}
+  @media print{.nf-audit-figure{break-inside:avoid}}
   .qref{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:700;white-space:nowrap;text-decoration:none}
   a.qref:hover{text-decoration:underline}
   .law td.q{white-space:nowrap}
@@ -64,7 +67,7 @@
   <b>关系数据库设计理论</b>（规范化理论）研究的核心问题是：<b>如何把一个"不好"的关系模式改造成"好"的关系模式</b>，即如何构造无冗余、无插入/删除/修改异常的关系模式集合。它包含三大块内容：
   <div class="tscroll"><table class="law">
     <tr><th>内容</th><th>解决什么问题</th><th>与其他内容的关系</th></tr>
-    <tr><td class="nm"><b>函数依赖</b>（含多值依赖）</td><td>描述属性之间固有的约束，是<b>衡量工具</b></td><td>是定义范式、公理系统的基础</td></tr>
+    <tr><td class="nm"><b>数据依赖</b>（函数依赖、多值依赖等）</td><td>描述属性之间固有的约束，是<b>衡量工具</b></td><td>是定义范式、公理系统的基础</td></tr>
     <tr><td class="nm"><b>范式</b>（1NF~4NF）</td><td>给出关系模式<b>好坏的等级标准</b></td><td>用依赖来定义，是规范化的目标</td></tr>
     <tr><td class="nm"><b>模式分解</b>（规范化方法）</td><td>把低一级模式<b>拆</b>成高一级模式的算法</td><td>分解要求无损连接、保持函数依赖</td></tr>
   </table></div>
@@ -113,7 +116,7 @@
     <tr><td class="nm"><b>4NF</b></td><td>R ∈ 1NF，对每个<b>非平凡多值依赖</b> <span class="m">X ↠ Y</span>（Y ⊄ X 且 X∪Y ≠ U），X 都是超码</td><td><b>决定因素不是超码</b>的非平凡多值依赖</td><td><b>非平凡 MVD 的决定因素是超码</b></td></tr>
   </table></div>
   <div class="fig">
-    <svg viewBox="0 0 720 220" role="img" aria-label="范式之间的包含关系：4NF 最严，被 3NF、2NF、1NF 依次包含">
+    <svg viewBox="0 0 720 220" role="img" aria-label="范式之间的包含关系：4NF 被 BCNF、3NF、2NF、1NF 依次包含">
       <rect x="20" y="18" width="680" height="188" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.8"/>
       <text x="682" y="40" text-anchor="end" font-size="14" fill="#475569" font-weight="700">1NF（属性原子性）</text>
       <rect x="60" y="50" width="600" height="140" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
@@ -123,10 +126,10 @@
       <rect x="140" y="114" width="440" height="52" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
       <text x="568" y="134" text-anchor="end" font-size="14" fill="#b45309" font-weight="700">BCNF（每个决定因素都含码）</text>
       <rect x="180" y="140" width="360" height="22" rx="10" fill="#fce7f3" stroke="#be185d" stroke-width="1.8"/>
-      <text x="360" y="156" text-anchor="middle" font-size="13.5" fill="#be185d" font-weight="700">4NF（消除非主属性对码的多值依赖）</text>
+      <text x="360" y="156" text-anchor="middle" font-size="13.5" fill="#be185d" font-weight="700">4NF（非平凡 MVD 的决定因素是超码）</text>
       <text x="360" y="216" text-anchor="middle" font-size="13" fill="#6b7280">4NF ⊂ BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF　←　越往里要求越严、冗余越小</text>
     </svg>
-    <div class="cap">高范式一定满足低范式；不满足高层时，只能退回低一层作答</div>
+    <div class="cap">高范式一定满足低范式；判定最高范式时，需逐层检查条件。</div>
   </div>
   <div class="th"><b>三种异常（简答常与"规范化目的"一起问）：</b>
     <ol style="margin:4px 0 0 1.4em;padding:0">
@@ -147,7 +150,7 @@
       <li><b>先保证 1NF</b>：把重复组、多值列拆成独立的行/列（属性原子化）。</li>
       <li><b>升到 2NF</b>：找出<b>候选码</b>，把<b>部分依赖</b> <span class="m">X′ → Y</span>（X′ ⊂ 码）<b>单独成表</b>——决定因素当主码，Y 跟着它走；原表只保留对码的完全依赖。</li>
       <li><b>升到 3NF</b>：把<b>传递依赖</b> <span class="m">Z → Y</span>（Z 非码）<b>单独成表</b>——Z 作主码，Y 放它那张表；原表保留 Z 作外码即可。</li>
-      <li>（若还要升 <b>BCNF</b>）对每一个决定因素<b>不含码</b>的依赖 <span class="m">X → Y</span>，都以 X 为主码拆出新表，并在原表保留 X。</li>
+      <li>（若还要升 <b>BCNF</b>）找到决定因素<b>不是超码</b>的非平凡依赖 <span class="m">X → Y</span>，按下面判据分解，并继续检查各子模式。</li>
     </ol>
   </div>
   <div class="note">🔑 <b>BCNF 分解判据：</b>找到非平凡依赖 X→Y 且 <b>X 不是超码</b>，可分解为 R₁=X∪Y 与 R₂=R−(Y−X)，再对各子模式检查。此分解无损，但<b>未必保持全部函数依赖</b>。不能把“不是候选码”当成“不是超码”，也不要把 BCNF 分解当作通用的 3NF 综合算法。</div>
@@ -173,12 +176,14 @@
    A→B 左部 A ⊆ {A} ⇒ X⁽¹⁾ = {A,B}
    B→C 左部 B ⊆ {A,B} ⇒ X⁽²⁾ = {A,B,C}
    A→D 左部 A ⊆ {A,B,C} ⇒ X⁽³⁾ = {A,B,C,D} = U，且不再增大
-   ∴ A⁺ = U ⇒ A 是超码；A 是单属性、无真子集 ⇒ <span class="kw">A 是唯一的候选码</span>
+   ∴ A⁺ = U，且唯一真子集 ∅ 的闭包为 ∅ ≠ U ⇒ A 是候选码
+   A 只在左边出现，故每个候选码都必须含 A；A 自身已是候选码 ⇒ <span class="kw">A 是唯一的候选码</span>
 
 <span class="cm">例2  R(Sno,Cno,Grade,Credit)，F = { (Sno,Cno)→Grade, Cno→Credit }，求候选码</span>
-   分类：只在左边出现 = {Sno}；只在右边出现 = {Grade, Credit}；两边都出现 = {Cno}
-   ⇒ 候选码<b>必含</b> Sno，<b>必不含</b> Grade/Credit，再按需补 Cno
+   分类：只在左边出现 = {Sno, Cno}；只在右边出现 = {Grade, Credit}；两边都出现 = ∅
+   ⇒ 候选码<b>必含</b> Sno 和 Cno，<b>必不含</b> Grade/Credit
    (Sno)⁺ = {Sno} ≠ U（推不出任何东西）
+   (Cno)⁺ = {Cno, Credit} ≠ U
    (Sno,Cno)⁺ = {Sno,Cno} →Grade →Credit = U  ⇒ <span class="kw">唯一候选码 (Sno, Cno)</span></pre>
   <div class="th"><b>求候选码三步快捷法（先分类再验闭包，比全排列快得多）：</b>
     <ol class="steps">
@@ -196,12 +201,50 @@
   <b>题目：</b>关系模式 <span class="m">SCK(Sno, Sname, Dept, Dloc, Cno, Cname, Grade)</span>，语义：每个学生属于一个系、每个系只有一个坐落地，每门课有唯一课名，一个学生选一门课有一个成绩。已知函数依赖集
   <div class="fd"><span class="m">F = { Sno → Sname, Sno → Dept, Dept → Dloc, Cno → Cname, (Sno, Cno) → Grade }</span></div>
   请：① 求候选码；② 写出存在部分依赖与传递依赖的属性；③ 判断它最高属于第几范式并说明理由；④ 分解到 3NF。
+  <div class="fig nf-audit-figure" id="nf-dependencies-figure">
+    <svg class="nf-audit-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="490" viewBox="0 0 660 490" role="img" aria-labelledby="nf-dep-title nf-dep-desc" font-size="16" fill="#334155">
+      <title id="nf-dep-title">SCK 例题：相对于组合码比较部分、传递和完全依赖</title>
+      <desc id="nf-dep-desc">候选码是学号 Sno 和课程号 Cno 的组合。姓名和院系只需要 Sno，课名只需要 Cno，都是对组合码的部分依赖。Sno 经 Dept 决定 Dloc，形成传递链；由于 Sno 就能决定 Dloc，Dloc 对组合码也属于部分依赖。成绩 Grade 需要同时知道 Sno 和 Cno，完全依赖于组合码。</desc>
+      <defs>
+        <marker id="nf-dep-arrow-partial" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f46e5"/></marker>
+        <marker id="nf-dep-arrow-transitive" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#be185d"/></marker>
+        <marker id="nf-dep-arrow-full" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0f766e"/></marker>
+      </defs>
+      <text x="24" y="30" font-size="18" font-weight="700" fill="#6d28d9">用候选码 (Sno, Cno) 看三类依赖</text>
+      <text x="24" y="65" font-weight="700" fill="#4338ca">部分依赖：只用组合码的一部分</text>
+      <rect x="30" y="80" width="140" height="50" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+      <rect x="330" y="80" width="300" height="50" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+      <text x="100" y="111" text-anchor="middle" font-size="17" font-weight="700">学号 Sno</text>
+      <text x="480" y="111" text-anchor="middle">姓名 Sname、院系 Dept</text>
+      <path d="M174 105H318" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#nf-dep-arrow-partial)"/>
+      <rect x="30" y="148" width="140" height="50" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+      <rect x="330" y="148" width="300" height="50" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+      <text x="100" y="179" text-anchor="middle" font-size="17" font-weight="700">课程号 Cno</text>
+      <text x="480" y="179" text-anchor="middle">课名 Cname</text>
+      <path d="M174 173H318" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#nf-dep-arrow-partial)"/>
+      <text x="24" y="235" font-weight="700" fill="#be185d">传递链：通过院系确定系址</text>
+      <rect x="30" y="250" width="140" height="50" rx="8" fill="#fdf2f8" stroke="#f9a8d4"/>
+      <rect x="260" y="250" width="140" height="50" rx="8" fill="#fdf2f8" stroke="#f9a8d4"/>
+      <rect x="490" y="250" width="140" height="50" rx="8" fill="#fdf2f8" stroke="#f9a8d4"/>
+      <g text-anchor="middle" font-size="17"><text x="100" y="281">学号 Sno</text><text x="330" y="281">院系 Dept</text><text x="560" y="281">系址 Dloc</text></g>
+      <path d="M174 275H248" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#nf-dep-arrow-transitive)"/>
+      <path d="M404 275H478" fill="none" stroke="#be185d" stroke-width="2" marker-end="url(#nf-dep-arrow-transitive)"/>
+      <text x="30" y="329" font-size="15">Sno → Dept → Dloc</text><text x="385" y="329" font-size="15">Dept 不能反推 Sno</text>
+      <text x="24" y="375" font-weight="700" fill="#0f766e">完全依赖：组合码中的两个属性都不能少</text>
+      <rect x="30" y="390" width="240" height="50" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+      <rect x="390" y="390" width="240" height="50" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+      <text x="150" y="421" text-anchor="middle" font-size="17" font-weight="700">学号 Sno + 课程号 Cno</text><text x="510" y="421" text-anchor="middle" font-size="17">成绩 Grade</text>
+      <path d="M274 415H378" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#nf-dep-arrow-full)"/>
+      <text x="24" y="474" font-size="15">同一个学生选不同课程，成绩可能不同；单靠学号或课程号都不够。</text>
+    </svg>
+    <div class="cap">箭头表示“左边的值能唯一确定右边的值”。注意 <code>Sno→Dloc</code> 也成立，所以 <code>Dloc</code> 对组合码也是部分依赖；“部分”和“传递”不是互斥分类。</div>
+  </div>
   <ol class="steps">
-    <li><b>求候选码。</b>按出现位置分类：<b>L 类（只在左）= {Sno}</b>；<b>R 类（只在右）= {Sname, Dloc, Cname, Grade}</b>；<b>LR 类（左右都有）= {Dept, Cno}</b>。⇒ 候选码<b>必含 Sno</b>、必不含 R 类四个属性。
-      单靠 Sno 推不出 Cname、Grade，故需补 LR 类；求 <span class="m">(Sno,Cno)<sup>+</sup></span>：由 F 依次得 Sname、Dept、Dloc、Cname、Grade ⇒ 闭包 = 全属性 U，且去掉 Sno 或 Cno 都不能决定 Grade，
-      ∴ <b>候选码 = (Sno, Cno)，取为主码</b>。主属性 {Sno, Cno}，非主属性 {Sname, Dept, Dloc, Cname, Grade}。</li>
-    <li><b>列出违反 2NF 的部分依赖。</b><span class="m">Sno → Sname</span>、<span class="m">Sno → Dept</span>（决定因素只是码的一部分）；<span class="m">Cno → Cname</span> 同理。⇒ <b>Sname、Dept、Cname 部分依赖于码</b>。</li>
-    <li><b>列出违反 3NF 的传递依赖。</b><span class="m">Sno → Dept</span>、<span class="m">Dept → Dloc</span> 且 <span class="m">Dept ↛ Sno</span> ⇒ <b>Dloc 传递依赖于码</b>。</li>
+    <li><b>求候选码。</b>按出现位置分类：<b>L 类（只在左）= {Sno, Cno}</b>；<b>R 类（只在右）= {Sname, Dloc, Cname, Grade}</b>；<b>LR 类（左右都有）= {Dept}</b>。⇒ 候选码<b>必含 Sno 和 Cno</b>、必不含 R 类四个属性。
+      求 <span class="m">(Sno,Cno)<sup>+</sup></span>：由 F 依次得 Sname、Dept、Dloc、Cname、Grade ⇒ 闭包 = 全属性 U；而 <span class="m">Sno<sup>+</sup>={Sno,Sname,Dept,Dloc}</span>、<span class="m">Cno<sup>+</sup>={Cno,Cname}</span>，去掉任一属性都不能决定全部属性。
+      ∴ <b>唯一候选码 = (Sno, Cno)，取为主码</b>。主属性 {Sno, Cno}，非主属性 {Sname, Dept, Dloc, Cname, Grade}。</li>
+    <li><b>列出违反 2NF 的部分依赖。</b><span class="m">Sno → Sname</span>、<span class="m">Sno → Dept</span>，并由传递律推出 <span class="m">Sno → Dloc</span>；<span class="m">Cno → Cname</span> 同理，决定因素都只是组合码的一部分。⇒ <b>Sname、Dept、Dloc、Cname 部分依赖于码</b>。</li>
+    <li><b>列出传递依赖。</b>由组合码决定 Dept，且 <span class="m">Dept → Dloc</span>、Dept 不能反推组合码，故 <b>Dloc 经 Dept 传递依赖于组合码</b>。其中 <span class="m">Sno → Dept → Dloc</span> 也说明学生信息中有需要继续拆开的传递链。</li>
     <li><b>判定范式。</b>属性全为原子值 ⇒ 满足 <b>1NF</b>；但存在非主属性对码的部分依赖 ⇒ <b>不满足 2NF</b>。故 <b>SCK 最高属于 1NF</b>。</li>
     <li><b>存在的问题（按异常答）。</b>数据<b>冗余大</b>（姓名随选课次数重复、系址随每个学生重复）；<b>插入异常</b>（新专业/新系尚无选课记录时，Dept、Dloc 因主码 Sno·Cno 为空而插不进去）；<b>删除异常</b>（删掉某生全部选课记录会连带删掉他的学籍信息）；<b>修改异常</b>（系址搬迁需改所有相关行，易不一致）。</li>
     <li><b>分解。</b>把部分依赖、传递依赖的"决定因素＋其依赖属性"各自独立成表，原表只留对码的完全依赖：
@@ -210,12 +253,48 @@
 院系 (<span class="kw">Dept</span>, Dloc)                     <span class="cm">-- 码 Dept；把 Sno→Dept→Dloc 的传递链切断</span>
 课程 (<span class="kw">Cno</span>, Cname)                     <span class="cm">-- 码 Cno</span>
 选课 (<span class="kw">Sno, Cno</span>, Grade)                <span class="cm">-- 码 (Sno,Cno)；只留完全依赖 Grade</span>
-<span class="cm">-- 检查：每个决定因素都是所在表的码，非主属性既不部分也不传递依赖码</span>
+<span class="cm">-- 检查：各表每个非平凡函数依赖的决定因素都是超码</span>
 <span class="cm">--       ⇒ 已达 3NF（此例同时满足 BCNF）</span>
 <span class="cm">-- 分解无损：连接键 Sno / Dept / Cno 均为相关表的主码</span>
 <span class="cm">--       ⇒ 自然连接可还原原关系，且保持了全部函数依赖</span></pre></li>
   </ol>
-  <div class="note">🔑 <b>另一个高频小问："判断下列模式各属于第几范式"</b>——答题格式固定为"<b>① 候选码是 X；② 所有非主属性完全/传递依赖情况；③ 所以属/不属 几 NF</b>"。特别注意 <b>BCNF 与 3NF 的分界</b>：只要出现<b>决定因素不含候选码</b>的依赖（典型如 <span class="m">(Sno,Cno)→Teacher</span> 与 <span class="m">Teacher→Cno</span> 并存），就只到 3NF 不到 BCNF。</div>
+  <div class="fig nf-audit-figure" id="nf-decomposition-figure">
+    <svg class="nf-audit-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="580" viewBox="0 0 660 580" role="img" aria-labelledby="nf-decomp-title nf-decomp-desc" font-size="16" fill="#334155">
+      <title id="nf-decomp-title">SCK 分解前后：从混合关系到学生、院系、课程和选课四表</title>
+      <desc id="nf-decomp-desc">原关系 SCK 的主码是 Sno、Cno。先把只依赖 Sno 或 Cno 的信息拆开，消除部分依赖；再把 Dept 决定 Dloc 的信息独立为院系表，消除学生信息中的传递依赖。学生表主码 Sno，Dept 为参照院系表的外码；院系表主码 Dept；课程表主码 Cno；选课表主码为 Sno、Cno 的组合，两列分别为参照学生表和课程表的外码，Grade 保留在选课表。</desc>
+      <defs><marker id="nf-decomp-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#7c3aed"/></marker></defs>
+      <text x="24" y="30" font-size="18" font-weight="700" fill="#6d28d9">从一张混合表，到四张主题明确的表</text>
+      <rect x="24" y="54" width="612" height="72" rx="10" fill="#faf5ff" stroke="#c4b5fd"/>
+      <text x="42" y="84" font-size="17" font-weight="700">SCK(Sno, Sname, Dept, Dloc, Cno, Cname, Grade)</text>
+      <text x="42" y="113" font-size="15">原表主码：(Sno, Cno)；一次选课一行，姓名、系址、课名会重复。</text>
+      <path d="M330 128V148" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#nf-decomp-arrow)"/>
+      <text x="24" y="173" font-size="15">① 去部分依赖：按 Sno / Cno 把学生、课程信息拆开。</text>
+      <text x="24" y="201" font-size="15">② 去传递依赖：把 Dept → Dloc 再独立成院系表。</text>
+      <rect x="24" y="232" width="288" height="142" rx="10" fill="#eef2ff" stroke="#a5b4fc"/>
+      <text x="42" y="260" font-size="17" font-weight="700" fill="#4338ca">学生</text>
+      <text x="42" y="291">(Sno, Sname, Dept)</text>
+      <text x="42" y="322" font-weight="700">主码：Sno</text>
+      <text x="42" y="353" font-size="15">Dept 外键 → 院系.Dept</text>
+      <rect x="348" y="232" width="288" height="142" rx="10" fill="#faf5ff" stroke="#c4b5fd"/>
+      <text x="366" y="260" font-size="17" font-weight="700" fill="#6d28d9">院系</text>
+      <text x="366" y="291">(Dept, Dloc)</text>
+      <text x="366" y="322" font-weight="700">主码：Dept</text>
+      <text x="366" y="353" font-size="15">Dept → Dloc，系址只存一份</text>
+      <rect x="24" y="402" width="288" height="154" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+      <text x="42" y="430" font-size="17" font-weight="700" fill="#0f766e">课程</text>
+      <text x="42" y="461">(Cno, Cname)</text>
+      <text x="42" y="492" font-weight="700">主码：Cno</text>
+      <text x="42" y="523" font-size="15">Cno → Cname，课名只存一份</text>
+      <rect x="348" y="402" width="288" height="154" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="366" y="430" font-size="17" font-weight="700" fill="#475569">选课</text>
+      <text x="366" y="461">(Sno, Cno, Grade)</text>
+      <text x="366" y="492" font-size="15" font-weight="700">主码：(Sno, Cno)</text>
+      <text x="366" y="518" font-size="15">Sno 外键 → 学生.Sno</text>
+      <text x="366" y="543" font-size="15">Cno 外键 → 课程.Cno</text>
+    </svg>
+    <div class="cap">按题设依赖，各表每个非平凡函数依赖的决定因素均为超码，因此四表都满足 BCNF，也满足 3NF；保留的外键使这些信息仍能关联。</div>
+  </div>
+  <div class="note">🔑 <b>另一个高频小问："判断下列模式各属于第几范式"</b>——答题格式固定为"<b>① 候选码是 X；② 所有非主属性完全/传递依赖情况；③ 所以属/不属 几 NF</b>"。特别注意 <b>BCNF 与 3NF 的分界</b>：<b>若已满足 3NF</b>，但仍有非平凡依赖的<b>决定因素不是超码</b>，就不到 BCNF。典型例子是 R(Sno,Cno,Teacher) 中 <span class="m">(Sno,Cno)→Teacher</span> 与 <span class="m">Teacher→Cno</span> 并存，其候选码为 (Sno,Cno) 和 (Sno,Teacher)。</div>
 </div>
 
 <h2 class="section" id="s7">七、本章速记小结</h2>
@@ -224,7 +303,7 @@
     <ol style="margin:4px 0 0 1.4em;padding:0">
       <li><b>依赖是尺子</b>：完全/部分/传递 FD 看<b>非主属性与码</b>的关系，MVD 看<b>独立的一组值</b>。</li>
       <li><b>范式是等级</b>：1NF 列不分 → 2NF 去部分 → 3NF 去传递 → BCNF 决定因素必含码 → 4NF 消除决定因素非超码的非平凡多值依赖。</li>
-      <li><b>规范化＝分解</b>：见 <span class="m">A→B</span> 且 A 不是码，就把 A＋B 拆一张表，A 作主码。</li>
+      <li><b>规范化＝分解</b>：先按目标范式找出违规依赖，再检查分解是否无损、是否保持依赖；不能仅凭决定因素“不是候选码”就机械拆表。</li>
       <li><b>求码靠闭包</b>：L/N 类必入选，R 类必出局，剩下补 LR 类逐个验 <span class="m">X<sup>+</sup> = U</span>。</li>
       <li><b>Armstrong 三公理</b>：自反、增广、传递（合并/分解/伪传递是<b>推论</b>，不是公理）。</li>
     </ol>

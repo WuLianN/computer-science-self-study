@@ -28,6 +28,9 @@
   .law td.q{white-space:nowrap}
   .qtab th,.qtab td:nth-child(2){white-space:nowrap}
   @media (max-width:640px){.qtab{min-width:560px}}  /* 窄屏在 .tscroll 内横滑，不把「考点」列挤成一竖条 */
+  .db-conversion-figure>.db-conversion-svg{width:100%;max-width:660px;font-family:inherit}
+  .db-conversion-figure>.cap{text-align:left}
+  @media print{.db-conversion-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -125,12 +128,135 @@
   <div class="tscroll"><table class="law">
     <tr><th>转换对象</th><th>规则</th><th>结果</th></tr>
     <tr><td class="nm"><b>每个实体型</b></td><td>直接转换成一个<b>独立的关系模式</b>；实体的<b>属性＝关系的属性</b>，实体的<b>主码＝关系的主码</b></td><td>科室、医生、病人各成一表</td></tr>
-    <tr><td class="nm"><b>1 : 1 联系</b></td><td>①<b>合并到任意一端</b>：把另一端的主码及<b>联系自身的属性</b>加入该端关系，作为外码；或②<b>单独成一个关系</b>：两端主码＋联系属性，两端主码的组合作主码</td><td>通常合并（少一张表）</td></tr>
-    <tr><td class="nm"><b>1 : n 联系</b></td><td><b>必须合并到 n 端</b>：把 <b>1 端的主码</b>和<b>联系自身的属性</b>一起加入 <b>n 端</b>的关系模式，该主码在 n 端是<b>外码</b>（若合并到 1 端会造成空值与冗余）</td><td>科室(1) → 并入 医生(n)；医生(1) → 并入 病人(n)</td></tr>
-    <tr><td class="nm"><b>m : n 联系</b></td><td><b>必须单独转换成一个关系模式</b>：各端实体的<b>主码＋联系自身的属性</b>为该关系的属性，各端<b>主码的组合</b>为该关系的<b>主码</b>，其中每个主码又是<b>外码</b></td><td>选课(学号, 课程号, 成绩)——学号、课程号组合为主码，各自是外码</td></tr>
+    <tr><td class="nm"><b>1 : 1 联系</b></td><td>①<b>合并到任意一端</b>：加入另一端的主码作<b>外码并加 UNIQUE</b>，同时带入联系属性；是否允许空值按参与约束决定。或②<b>单独成表</b>：两端主码各自都是候选码，任选一端作主码，另一端加 <b>UNIQUE、NOT NULL</b>，两端均为外码；不能只靠联合主码保证 1:1</td><td>通常合并；外码还须唯一，才能限制为 1:1</td></tr>
+    <tr><td class="nm"><b>1 : n 联系</b></td><td><b>通常合并到 n 端</b>：把 <b>1 端的主码</b>作外码，与<b>联系自身的属性</b>一起加入 n 端。也可<b>单独成表</b>：以 n 端主码为联系表的主码，两端主码均作外码（全参与要求另行保证）；不能在 1 端的一个字段中存多个 n 端的值</td><td>常用方案：科室(1)的主码并入医生(n)；医生(1)的主码并入病人(n)</td></tr>
+    <tr><td class="nm"><b>m : n 联系</b></td><td><b>单独转换成一个关系模式</b>：两端实体的主码与<b>联系自身的属性</b>共同组成其属性；在同一实体对只记录一次联系的前提下，以<b>两端主码的组合</b>作主码，引用两端的属性分别作<b>外码</b></td><td>选课(学号, 课程号, 成绩)——一个组合主码，学号、课程号各自是外码</td></tr>
   </table></div>
+  <p><b>PK / FK 别混：</b>一张表只有一个主键约束，但可包含多列。外键用于参照另一表的键，在本表中可以重复；外键是否必填，还要看是否定义 <code>NOT NULL</code>。</p>
+  <div class="fig db-conversion-figure" id="ch10-one-many-figure">
+    <svg class="db-conversion-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="480" viewBox="0 0 660 480" role="img" aria-labelledby="ch10-one-many-title ch10-one-many-desc" font-size="16" fill="#334155">
+      <title id="ch10-one-many-title">一对多联系转换：科室主码成为医生表的外码</title>
+      <desc id="ch10-one-many-desc">E-R 模型中，一个科室拥有多名医生，每名医生属于一个科室。采用合并到多端的方案，科室和医生仍各成一表，把科室的主码科室名加入医生表作为外码。示例中，医生 DR001 李明和 DR002 王芳都属于内科，DR003 赵强属于外科。医生表中科室名可以重复，工作证号仍是主码。外码医生.科室名参照科室.科室名。</desc>
+      <defs>
+        <marker id="ch10-one-many-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#0369a1"/></marker>
+      </defs>
+      <text x="20" y="30" font-size="18" font-weight="700" fill="#14532d">1:n：把 1 端的主码放到多端</text>
+      <rect x="20" y="61" width="160" height="58" rx="9" fill="#f0fdf4" stroke="#86efac"/>
+      <text x="100" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">科室</text>
+      <text x="100" y="110" text-anchor="middle" font-size="15">科室名是主码</text>
+      <path d="M180 90H268 M392 90H480" fill="none" stroke="#64748b" stroke-width="1.5"/>
+      <polygon points="330,61 392,90 330,119 268,90" fill="#fef3c7" stroke="#d97706"/>
+      <text x="330" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">拥有</text>
+      <text x="222" y="80" text-anchor="middle" font-size="17" font-weight="700">1</text>
+      <text x="438" y="80" text-anchor="middle" font-size="17" font-weight="700">n</text>
+      <rect x="480" y="61" width="160" height="58" rx="9" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="560" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">医生</text>
+      <text x="560" y="110" text-anchor="middle" font-size="15">工作证号是主码</text>
+      <path d="M330 130V164" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#ch10-one-many-arrow)"/>
+      <text x="350" y="153" font-size="15" fill="#0369a1">1 端主码加入 n 端</text>
+      <text x="145" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">科室（1 端）</text>
+      <rect x="20" y="215" width="250" height="129" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <path d="M28 215H262Q270 215 270 223V258H20V223Q20 215 28 215Z" fill="#f0fdf4"/>
+      <path d="M140 215V344 M20 258H270 M20 301H270" fill="none" stroke="#cbd5e1"/>
+      <text x="80" y="243" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">科室名 PK</text>
+      <text x="205" y="243" text-anchor="middle" font-weight="700">地址</text>
+      <text x="80" y="286" text-anchor="middle">内科</text>
+      <text x="205" y="286" text-anchor="middle">门诊 1 楼</text>
+      <text x="80" y="329" text-anchor="middle">外科</text>
+      <text x="205" y="329" text-anchor="middle">门诊 2 楼</text>
+      <text x="484" y="195" text-anchor="middle" font-size="17" font-weight="700" fill="#0369a1">医生（n 端）</text>
+      <rect x="328" y="215" width="312" height="172" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <path d="M336 215H632Q640 215 640 223V258H328V223Q328 215 336 215Z" fill="#f0f9ff"/>
+      <path d="M442 215V387 M512 215V387 M328 258H640 M328 301H640 M328 344H640" fill="none" stroke="#cbd5e1"/>
+      <text x="385" y="243" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">工作证号 PK</text>
+      <text x="477" y="243" text-anchor="middle" font-weight="700">姓名</text>
+      <text x="576" y="243" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">科室名 FK</text>
+      <text x="385" y="286" text-anchor="middle">DR001</text>
+      <text x="477" y="286" text-anchor="middle">李明</text>
+      <text x="576" y="286" text-anchor="middle">内科</text>
+      <text x="385" y="329" text-anchor="middle">DR002</text>
+      <text x="477" y="329" text-anchor="middle">王芳</text>
+      <text x="576" y="329" text-anchor="middle">内科</text>
+      <text x="385" y="372" text-anchor="middle">DR003</text>
+      <text x="477" y="372" text-anchor="middle">赵强</text>
+      <text x="576" y="372" text-anchor="middle">外科</text>
+      <path d="M576 387V421H80V352" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#ch10-one-many-arrow)"/>
+      <text x="330" y="414" text-anchor="middle" font-size="15" fill="#0369a1">FK：医生.科室名 → 科室.科室名</text>
+      <text x="20" y="464">同一科室可被多名医生引用；医生的工作证号仍唯一。</text>
+    </svg>
+    <div class="cap">采用 1:n 合并方案后，不另设“拥有”表。图中仅展示部分属性；医生的职称、年龄等仍留在医生表中。本例每名医生必须属于一个科室，故医生的外键列还应定义 <code>NOT NULL</code>。</div>
+  </div>
+  <div class="fig db-conversion-figure" id="ch10-many-many-figure">
+    <svg class="db-conversion-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="600" viewBox="0 0 660 600" role="img" aria-labelledby="ch10-many-many-title ch10-many-many-desc" font-size="16" fill="#334155">
+      <title id="ch10-many-many-title">多对多联系转换：学生、课程与选课三张表</title>
+      <desc id="ch10-many-many-desc">E-R 模型中，学生与课程之间存在多对多的选课联系，成绩是选课联系的属性。转换后，学生表以学号为主码，课程表以课程号为主码，选课表包含学号、课程号、成绩。选课表以学号和课程号的组合作主码，学号、课程号分别为参照学生表、课程表的外码。本例学生 S01 选 C01 得 88 分、选 C02 得 92 分，学生 S02 选 C01 得 76 分。每对学生与课程只记录一次选课。</desc>
+      <defs>
+        <marker id="ch10-many-many-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#0369a1"/></marker>
+      </defs>
+      <text x="20" y="30" font-size="18" font-weight="700" fill="#14532d">m:n：用选课表保存“学生—课程”这一对</text>
+      <rect x="20" y="76" width="160" height="58" rx="9" fill="#f0fdf4" stroke="#86efac"/>
+      <text x="100" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">学生</text>
+      <text x="100" y="125" text-anchor="middle" font-size="15">学号是主码</text>
+      <path d="M180 105H268 M392 105H480" fill="none" stroke="#64748b" stroke-width="1.5"/>
+      <polygon points="330,76 392,105 330,134 268,105" fill="#fef3c7" stroke="#d97706"/>
+      <text x="330" y="111" text-anchor="middle" font-size="17" font-weight="700" fill="#92400e">选课</text>
+      <text x="222" y="95" text-anchor="middle" font-size="17" font-weight="700">m</text>
+      <text x="438" y="95" text-anchor="middle" font-size="17" font-weight="700">n</text>
+      <rect x="480" y="76" width="160" height="58" rx="9" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="560" y="100" text-anchor="middle" font-size="18" font-weight="700" fill="#0369a1">课程</text>
+      <text x="560" y="125" text-anchor="middle" font-size="15">课程号是主码</text>
+      <path d="M330 134V155" fill="none" stroke="#64748b" stroke-width="1.5"/>
+      <ellipse cx="330" cy="174" rx="56" ry="19" fill="#fffbeb" stroke="#d97706"/>
+      <text x="330" y="180" text-anchor="middle" font-weight="700" fill="#92400e">成绩</text>
+      <path d="M330 202V233" fill="none" stroke="#0369a1" stroke-width="2" marker-end="url(#ch10-many-many-arrow)"/>
+      <text x="350" y="222" font-size="15" fill="#0369a1">转换为三张表</text>
+      <text x="115" y="267" text-anchor="middle" font-size="17" font-weight="700" fill="#15803d">学生</text>
+      <rect x="20" y="282" width="190" height="126" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <path d="M28 282H202Q210 282 210 290V324H20V290Q20 282 28 282Z" fill="#f0fdf4"/>
+      <path d="M115 282V408 M20 324H210 M20 366H210" fill="none" stroke="#cbd5e1"/>
+      <text x="67" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">学号 PK</text>
+      <text x="162" y="309" text-anchor="middle" font-weight="700">姓名</text>
+      <text x="67" y="351" text-anchor="middle">S01</text>
+      <text x="162" y="351" text-anchor="middle">小明</text>
+      <text x="67" y="393" text-anchor="middle">S02</text>
+      <text x="162" y="393" text-anchor="middle">小红</text>
+      <text x="330" y="267" text-anchor="middle" font-size="17" font-weight="700" fill="#0369a1">课程</text>
+      <rect x="235" y="282" width="190" height="126" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <path d="M243 282H417Q425 282 425 290V324H235V290Q235 282 243 282Z" fill="#f0f9ff"/>
+      <path d="M330 282V408 M235 324H425 M235 366H425" fill="none" stroke="#cbd5e1"/>
+      <text x="282" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">课程号 PK</text>
+      <text x="377" y="309" text-anchor="middle" font-size="15" font-weight="700">课程名</text>
+      <text x="282" y="351" text-anchor="middle">C01</text>
+      <text x="377" y="351" text-anchor="middle">数据库</text>
+      <text x="282" y="393" text-anchor="middle">C02</text>
+      <text x="377" y="393" text-anchor="middle">Python</text>
+      <text x="545" y="267" text-anchor="middle" font-size="17" font-weight="700" fill="#14532d">选课（联系表）</text>
+      <rect x="450" y="282" width="190" height="168" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <path d="M458 282H632Q640 282 640 290V324H450V290Q450 282 458 282Z" fill="#e0f2fe"/>
+      <path d="M585 282H632Q640 282 640 290V324H585Z" fill="#fef3c7"/>
+      <path d="M510 282V450 M585 282V450 M450 324H640 M450 366H640 M450 408H640" fill="none" stroke="#cbd5e1"/>
+      <text x="480" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">学号</text>
+      <text x="547" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">课程号</text>
+      <text x="612" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">成绩</text>
+      <text x="480" y="351" text-anchor="middle">S01</text>
+      <text x="547" y="351" text-anchor="middle">C01</text>
+      <text x="612" y="351" text-anchor="middle">88</text>
+      <text x="480" y="393" text-anchor="middle">S01</text>
+      <text x="547" y="393" text-anchor="middle">C02</text>
+      <text x="612" y="393" text-anchor="middle">92</text>
+      <text x="480" y="435" text-anchor="middle">S02</text>
+      <text x="547" y="435" text-anchor="middle">C01</text>
+      <text x="612" y="435" text-anchor="middle">76</text>
+      <rect x="20" y="476" width="620" height="108" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="36" y="505" font-weight="700" fill="#14532d">PK = (学号, 课程号)：两个字段合起来唯一</text>
+      <text x="36" y="536" fill="#0369a1">FK：学号 → 学生.学号；课程号 → 课程.课程号</text>
+      <text x="36" y="567" fill="#92400e">成绩由“某学生选某课程”决定，放在选课表。</text>
+    </svg>
+    <div class="cap">假设同一学生、同一课程只记录一次选课。学号可重复，课程号也可重复，只有二者的组合不得重复；成绩属于这次选课，不能只放进学生表或课程表。</div>
+  </div>
+  <p>约束实现参照 MySQL 官方文档：<a class="inline" href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/create-table.html">PRIMARY KEY 与 UNIQUE</a>、<a class="inline" href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/create-table-foreign-keys.html">外键约束</a>。</p>
   <div class="note">📝 <b>答题书写要求</b>：转换结果一律写成"<b>关系名（属性，属性，…）</b>"，并在<b>主码下画直线</b>、<b>外码下画波浪线</b>（本页用 <span class="pk">下划线</span> 代直线、<span class="fk">波浪线</span> 代波浪线示意）。别忘了<b>联系的属性</b>要一起带走，这是最容易失分的地方。</div>
-  <div class="note">⚠️ 三个高频错误：①把 <b>m:n 联系</b>硬塞进某一端（导致重复组，违反 1NF）；②<b>1:n 联系合并到了 1 端</b>（一个科室行要存多个医生）；③多对多联系建表时<b>只写了一个主码</b>（应为两端主码的组合）。</div>
+  <div class="note">⚠️ 三个高频错误：①把 <b>m:n 联系</b>硬塞进某一端（导致重复组，违反 1NF）；②<b>1:n 联系合并到了 1 端</b>（一个科室行要存多个医生）；③本页选课表中<b>只把学号或课程号单独设为主码</b>（应将两者一起定义为一个组合主码）。</div>
 </div>
 
 <h2 class="section" id="s5">五、物理结构设计（识记）</h2>
@@ -182,7 +308,7 @@
           <text x="785" y="46" text-anchor="middle" font-size="12.5" fill="#1f2430">病历号·姓名·性别</text>
           <line x1="785" y1="61" x2="785" y2="100" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
         </svg>
-        <div class="cap">本题两个联系都是 1:n，故不产生独立的关系模式（若出现 m:n 则必须单独成表）</div>
+        <div class="cap">本题采用把 1 端主码并入 n 端的常用方案，因此不另设联系表；m:n 联系则需单独成表。</div>
       </div>
       若题目要求<b>不画属性</b>，则只需画三个矩形＋两个菱形＋连线，并在靠近两端处标 <b>1</b> 与 <b>n</b>——务必标，标注缺失直接扣分。</li>
     <li><b>转换为关系模式</b>（1:n 联系把 1 端主码并入 n 端；<span class="pk">直线</span>＝主码，<span class="fk">波浪线</span>＝外码）：
@@ -191,7 +317,7 @@
         医生（<span class="pk">工作证号</span>，姓名，职称，年龄，<span class="fk">科室名</span>）　<span style="color:#6b7280">——科室名是外码，参照科室(科室名)</span><br>
         病人（<span class="pk">病历号</span>，姓名，性别，<span class="fk">主治医生工作证号</span>）　<span style="color:#6b7280">——外码，参照医生(工作证号)</span>
       </div>
-      逐条核对：三个实体 → 三个关系模式；无 m:n 联系 → 无额外表；每个非主属性完全依赖于本表主码 → <b>均已达 3NF</b>（这一句是第 9 章与本章的衔接点，写上更稳）。
+      逐条核对：本方案中三个实体 → 三个关系模式，1:n 联系均已合并 → 无额外联系表。在题设未给出其他依赖、且没有非主属性对主码的传递依赖的前提下，可得到 <b>3NF</b> 关系模式；仅检查“完全依赖主码”还不足以判定 3NF。
     </li>
     <li><b>写"科室"表的建表 SQL</b>（用第 3 章语法＋第 7 章约束）：
       <pre class="sql"><span class="kw">CREATE TABLE</span> 科室 (                       <span class="cm">-- 也可用英文名 department，试卷允许中文表名</span>
@@ -206,7 +332,7 @@
   姓名   <span class="kw">VARCHAR</span>(20) <span class="kw">NOT NULL</span>,
   职称   <span class="kw">VARCHAR</span>(10),
   年龄   <span class="kw">SMALLINT</span> <span class="kw">CHECK</span> (年龄 &gt;= 18 <span class="kw">AND</span> 年龄 &lt;= 70),   <span class="cm">-- 用户定义的完整性</span>
-  科室名 <span class="kw">VARCHAR</span>(20),
+  科室名 <span class="kw">VARCHAR</span>(20) <span class="kw">NOT NULL</span>,   <span class="cm">-- 每名医生必须属于一个科室</span>
   <span class="kw">CONSTRAINT</span> fk_doc_dept <span class="kw">FOREIGN KEY</span> (科室名) <span class="kw">REFERENCES</span> 科室(科室名)
       <span class="kw">ON DELETE</span> <span class="kw">RESTRICT</span> <span class="kw">ON UPDATE</span> <span class="kw">CASCADE</span>   <span class="cm">-- 参照完整性：不许删还有医生的科室</span>
 );</pre>
@@ -223,7 +349,7 @@
       <li><b>需求分析交两样东西</b>：数据流图 DFD（管处理）＋数据字典 DD（管数据）。</li>
       <li><b>概念设计＝画 E-R 图</b>：矩形实体、椭圆属性、菱形联系，成果<b>与 DBMS 无关</b>。</li>
       <li><b>集成会撞三类冲突</b>：属性冲突、命名冲突（同名异义／异名同义）、结构冲突。</li>
-      <li><b>转换三条规则</b>：实体各自成表；1:1 可并入任一端；1:n 并入 n 端；m:n 必须独立成表（主码＝两端主码组合）。</li>
+      <li><b>转换三条规则</b>：实体各自成表；1:1 可并入任一端（外码须唯一）；1:n 通常并入 n 端，也可独立联系表；m:n 独立成表（本页选课表以两端主码组合作主码）。</li>
       <li><b>物理设计只管"存哪儿、怎么找得快"</b>：存储结构、索引、聚簇，评价看空间／效率／维护三平衡。</li>
     </ol>
   </div>

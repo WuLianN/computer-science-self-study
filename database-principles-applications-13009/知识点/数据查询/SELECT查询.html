@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>13009 · 第 5 章 数据查询｜SELECT 六大子句 · 连接 · 子查询 · 联合查询</title>
-<meta name="description" content="数据库原理与技术 13009 第 5 章速记卡（全课程学时最多、分值最重）：SELECT 语句包含的子句与执行顺序、投影查询 DISTINCT 与别名与计算列、选择查询比较/范围/空值/LIKE/REGEXP、分组查询与聚合函数 HAVING、ORDER BY 与 LIMIT、内连接外连接交叉连接自连接、IN/比较/EXISTS 三类子查询、UNION 联合查询规则，含大量可默写 SQL 例题。建议 12 学时。">
+<meta name="description" content="数据库原理与技术 13009 第 5 章速记卡（全课程学时最多、分值最重）：SELECT 语句包含的子句与逻辑处理顺序、投影查询 DISTINCT 与别名与计算列、选择查询比较/范围/空值/LIKE/REGEXP、分组查询与聚合函数 HAVING、ORDER BY 与 LIMIT、内连接外连接交叉连接自连接、IN/比较/EXISTS 三类子查询、UNION 联合查询规则，含大量可默写 SQL 例题。建议 12 学时。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
 <link rel="stylesheet" href="../../../assets/theme.css?v=20261126b">
 <style>
@@ -25,6 +25,9 @@
   a.qref:hover{text-decoration:underline}
   .law td.q{white-space:nowrap}
   .qtab th,.qtab td:nth-child(2){white-space:nowrap}
+  .dbq-figure{margin:16px 0;min-width:0}
+  .dbq-figure>.dbq-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .dbq-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
   @media (max-width:640px){.qtab{min-width:560px}}  /* 窄屏在 .tscroll 内横滑，不把「考点」列挤成一竖条 */
 </style>
 </head>
@@ -46,7 +49,7 @@
 
 <div class="toc">
   <div class="toc-h">本章目录</div>
-  <a href="#s1">一、SELECT 语句的子句与执行顺序（识记）⭐⭐</a>
+  <a href="#s1">一、SELECT 语句的子句与逻辑顺序（识记）⭐⭐</a>
   <a href="#s2">二、投影查询（简单应用）</a>
   <a href="#s3">三、选择查询：WHERE 七类条件（简单应用）⭐</a>
   <a href="#s4">四、LIKE vs REGEXP（领会）⭐简答</a>
@@ -60,24 +63,24 @@
   <a href="#s12">十二、本章真题呼应（2026.1 广东卷）</a>
 </div>
 
-<h2 class="section" id="s1">一、SELECT 的子句与执行顺序 ⭐⭐</h2>
+<h2 class="section" id="s1">一、SELECT 的子句与逻辑顺序 ⭐⭐</h2>
 <div class="rule">
   <div class="kd"><span class="lvl a">识记</span> SELECT 语句包含的子句及各子句功能。</div>
   <div class="ord">
     <span>FROM</span><i>→</i><span>WHERE</span><i>→</i><span>GROUP BY</span><i>→</i><span>HAVING</span><i>→</i><span>SELECT</span><i>→</i><span>DISTINCT</span><i>→</i><span>ORDER BY</span><i>→</i><span>LIMIT</span>
   </div>
-  <p style="margin:0">上面是<b>逻辑执行顺序</b>（先取数据、再筛、再分组、最后才决定输出哪些列），与书写顺序不同——这正是"为什么 WHERE 里不能写聚合函数、ORDER BY 里却能用 SELECT 的列别名"的原因。</p>
+  <p style="margin:0">上面是帮助理解查询语义的<b>简化逻辑处理顺序</b>，不是优化器必定采用的物理执行步骤；聚合结果在分组阶段形成，可供 HAVING 筛组。MySQL 允许 GROUP BY、HAVING、ORDER BY 引用 SELECT 别名，WHERE 则不能直接引用本层 SELECT 别名。</p>
   <div class="tscroll"><table class="law">
     <tr><th>子句</th><th>功能</th><th>一句话要点</th></tr>
     <tr><td class="nm"><code>FROM</code></td><td>指定查询的表（可多表、可子查询）</td><td>表可加<b>别名</b>；多表用逗号或 JOIN</td></tr>
-    <tr><td class="nm"><code>WHERE</code></td><td><b>行</b>条件（针对基本表/视图）</td><td><b>不能出现聚合函数</b>，因为分组前每行还无从统计</td></tr>
-    <tr><td class="nm"><code>GROUP BY</code></td><td>按<b>一列或多列</b>取值分成组</td><td>SELECT 里的非聚合列<b>必须全部出现在 GROUP BY 中</b></td></tr>
-    <tr><td class="nm"><code>HAVING</code></td><td><b>组</b>条件（筛选分组）</td><td>有 GROUP BY 时写在其后；<b>可以使用聚合函数</b>；无 GROUP BY 时把结果整体视为一组</td></tr>
+    <tr><td class="nm"><code>WHERE</code></td><td><b>行</b>条件（针对基本表/视图）</td><td><b>不能直接使用本查询层的聚合函数</b>；含聚合的标量子查询另论</td></tr>
+    <tr><td class="nm"><code>GROUP BY</code></td><td>按<b>一列或多列</b>取值分成组</td><td>本页例题按“分组列 + 聚合”书写；MySQL 也允许由分组列唯一确定的非聚合列</td></tr>
+    <tr><td class="nm"><code>HAVING</code></td><td><b>组</b>条件（筛选分组）</td><td>有 GROUP BY 时写在其后；<b>可以使用聚合函数</b>；聚合查询无 GROUP BY 时将待聚合行整体视为一组</td></tr>
     <tr><td class="nm"><code>SELECT</code></td><td><b>列</b>（投影）与计算、去重</td><td>可写常量、表达式、聚合函数、别名</td></tr>
     <tr><td class="nm"><code>ORDER BY</code></td><td>按列升序 ASC（默认）/ 降序 DESC 排序</td><td>可多列、可用别名、可用聚合结果</td></tr>
-    <tr><td class="nm"><code>LIMIT</code></td><td>限制返回的行数（MySQL 特有）</td><td><code>LIMIT 偏移量, 行数</code>，偏移从 0 开始</td></tr>
+    <tr><td class="nm"><code>LIMIT</code></td><td>限制返回的行数（本课使用 MySQL 语法）</td><td><code>LIMIT 偏移量, 行数</code>，偏移从 0 开始</td></tr>
   </table></div>
-  <div class="note">⚠️ 标准 SQL 里没有 LIMIT（用的是 <code>TOP</code> / <code>FETCH FIRST</code>）；本课程基于 <b>MySQL</b>，写 <code>LIMIT</code> 是对的。另外<b>没有 GROUP BY 时也可以直接用聚合函数</b>（整表当成一组）。</div>
+  <div class="note">⚠️ 本课程基于 <b>MySQL</b>，按本页的 <code>LIMIT</code> 语法练习即可。<b>没有 GROUP BY 时也可以直接用聚合函数</b>，将 WHERE 筛选后参与聚合的行整体看作一组。</div>
 </div>
 
 <h2 class="section" id="s2">二、投影查询（简单应用）</h2>
@@ -104,13 +107,13 @@
     <tr><td class="nm">字符匹配</td><td><code>LIKE</code> + <code>%</code> <code>_</code> <code>ESCAPE</code></td><td><code>WHERE sname LIKE '刘%'</code></td><td><code>%</code>=任意长度(含空串)，<code>_</code>=<b>一个</b>字符</td></tr>
     <tr><td class="nm">正则匹配</td><td><code>REGEXP / RLIKE</code></td><td><code>WHERE sno REGEXP '^2021'</code></td><td>MySQL 的 LIKE <b>不支持</b>正则元字符</td></tr>
     <tr><td class="nm">空值</td><td><code>IS NULL</code> / <code>IS NOT NULL</code></td><td><code>WHERE grade IS NULL</code></td><td><b>绝不能写 <code>= NULL</code></b>（结果永远是 UNKNOWN）</td></tr>
-    <tr><td class="nm">逻辑组合</td><td><code>AND</code> &gt; <code>OR</code> &gt; <code>NOT</code>（用括号最稳）</td><td><code>WHERE ssex='男' AND sage&lt;=20</code></td><td>AND 优先级高于 OR，复杂条件一定加括号</td></tr>
+    <tr><td class="nm">逻辑组合</td><td><code>NOT</code> &gt; <code>AND</code> &gt; <code>OR</code>（用括号最稳）</td><td><code>WHERE ssex='男' AND sage&lt;=20</code></td><td>AND 优先级高于 OR，复杂条件一定加括号</td></tr>
   </table></div>
   <pre class="sql"><span class="cm">-- 名字第二个字是"小"的同学</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> student <span class="kw">WHERE</span> sname <span class="kw">LIKE</span> <span class="st">'_小%'</span>;
 <span class="cm">-- 查含下划线 "_" 本身：用 ESCAPE 转义</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> student <span class="kw">WHERE</span> sname <span class="kw">LIKE</span> <span class="st">'a\\_b'</span> <span class="kw">ESCAPE</span> <span class="st">'\\'</span>;
-<span class="cm">-- 未选课（成绩为空）的记录</span>
+<span class="cm">-- 已有选课记录、但成绩为空（如尚未录入成绩）</span>
 <span class="kw">SELECT</span> sno, cno <span class="kw">FROM</span> sc <span class="kw">WHERE</span> grade <span class="kw">IS NULL</span>;</pre>
 </div>
 
@@ -148,11 +151,131 @@
   <span class="kw">FROM</span> sc <span class="kw">GROUP BY</span> cno <span class="kw">HAVING</span> <span class="kw">AVG</span>(grade) &gt;= 80;
 
 <span class="cm">-- 先筛行再分组：WHERE 与 HAVING 同时出现</span>
-<span class="kw">SELECT</span> sno, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> 门数, <span class="kw">MAX</span>(grade)
+<span class="kw">SELECT</span> sno, <span class="kw">COUNT</span>(*) <span class="kw">AS</span> 门数, <span class="kw">MAX</span>(grade) <span class="kw">AS</span> 最高分
   <span class="kw">FROM</span> sc <span class="kw">WHERE</span> grade <span class="kw">IS NOT NULL</span>
   <span class="kw">GROUP BY</span> sno <span class="kw">HAVING</span> <span class="kw">COUNT</span>(*) &gt;= 3;</pre>
-  <div class="note">⚠️ 三大铁律：①<b>WHERE 不能直接使用本查询层的聚合函数</b>（可与含聚合的标量子查询比较；筛组用 HAVING）；②<b>SELECT 中的非聚合列通常应在 GROUP BY 中</b>（MySQL ONLY_FULL_GROUP_BY 也允许函数依赖等可证明唯一的情况）；③执行顺序是 <b>WHERE 先于 GROUP BY，GROUP BY 先于 HAVING</b>——所以 WHERE 不能用 SELECT 里刚定义的别名，而 <b>ORDER BY / HAVING 里可以引用聚合</b>。</div>
-  <div class="note">🔑 <b>HAVING vs WHERE 简答模板：</b>WHERE 在<b>分组前</b>按行过滤，作用于基本表/视图的列，不能直接使用本查询层聚合函数；HAVING 在<b>分组后</b>按组过滤，可以使用聚集函数；无 GROUP BY 时，也可把全部结果作为一组进行筛选。</div>
+  <div class="fig dbq-figure" id="dbq-group-figure">
+    <svg class="dbq-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="604" viewBox="0 0 660 604" role="img" aria-labelledby="dbq-group-title dbq-group-desc" font-size="16">
+<title id="dbq-group-title">WHERE 筛行、GROUP BY 分组聚合、HAVING 筛组的实际结果</title>
+<desc id="dbq-group-desc">自拟 sc 表有六条选课记录。S1 的三个成绩为 90、80、70，S2 的三个成绩为 60、空值、50。WHERE grade IS NOT NULL 排除 S2 的 C2 空成绩记录，剩五行。按 sno 分组后，S1 的计数为 3、最高分为 90，S2 的计数为 2、最高分为 60。HAVING COUNT(*) 大于等于 3 只保留 S1。各阶段的中间表用于解释查询语义，不代表数据库一定实际生成这些临时表。</desc>
+<defs><marker id="dbq-group-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker></defs>
+<text x="330" y="28" text-anchor="middle" font-size="18" fill="#334155" font-weight="700">自拟 sc 记录：先筛行，再分组，再筛组</text>
+<text x="156" y="64" text-anchor="middle" font-size="16" fill="#334155">① FROM sc（6 行）</text>
+<text x="504" y="64" text-anchor="middle" font-size="16" fill="#334155">② WHERE 后（5 行）</text>
+<text x="504" y="86" text-anchor="middle" font-size="15" fill="#1d4ed8">grade IS NOT NULL</text>
+<rect x="24" y="96" width="264" height="30" fill="#eef2ff"/>
+<rect x="24" y="126" width="264" height="30" fill="#fff"/>
+<rect x="24" y="156" width="264" height="30" fill="#fff"/>
+<rect x="24" y="186" width="264" height="30" fill="#fff"/>
+<rect x="24" y="216" width="264" height="30" fill="#fff"/>
+<rect x="24" y="246" width="264" height="30" fill="#fffbeb"/>
+<rect x="24" y="276" width="264" height="30" fill="#fff"/>
+<rect x="24" y="96" width="264" height="210" fill="none" stroke="#cbd5e1"/>
+<line x1="24" y1="126" x2="288" y2="126" stroke="#cbd5e1"/>
+<line x1="24" y1="156" x2="288" y2="156" stroke="#cbd5e1"/>
+<line x1="24" y1="186" x2="288" y2="186" stroke="#cbd5e1"/>
+<line x1="24" y1="216" x2="288" y2="216" stroke="#cbd5e1"/>
+<line x1="24" y1="246" x2="288" y2="246" stroke="#cbd5e1"/>
+<line x1="24" y1="276" x2="288" y2="276" stroke="#cbd5e1"/>
+<line x1="112" y1="96" x2="112" y2="306" stroke="#cbd5e1"/>
+<line x1="200" y1="96" x2="200" y2="306" stroke="#cbd5e1"/>
+<text x="68.0" y="116.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">sno</text>
+<text x="156.0" y="116.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">cno</text>
+<text x="244.0" y="116.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">grade</text>
+<text x="68.0" y="146.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="156.0" y="146.44" text-anchor="middle" font-size="16" fill="#334155">C1</text>
+<text x="244.0" y="146.44" text-anchor="middle" font-size="16" fill="#334155">90</text>
+<text x="68.0" y="176.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="156.0" y="176.44" text-anchor="middle" font-size="16" fill="#334155">C2</text>
+<text x="244.0" y="176.44" text-anchor="middle" font-size="16" fill="#334155">80</text>
+<text x="68.0" y="206.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="156.0" y="206.44" text-anchor="middle" font-size="16" fill="#334155">C3</text>
+<text x="244.0" y="206.44" text-anchor="middle" font-size="16" fill="#334155">70</text>
+<text x="68.0" y="236.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="156.0" y="236.44" text-anchor="middle" font-size="16" fill="#334155">C1</text>
+<text x="244.0" y="236.44" text-anchor="middle" font-size="16" fill="#334155">60</text>
+<text x="68.0" y="266.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="156.0" y="266.44" text-anchor="middle" font-size="16" fill="#334155">C2</text>
+<text x="244.0" y="266.44" text-anchor="middle" font-size="16" fill="#b45309">NULL</text>
+<text x="68.0" y="296.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="156.0" y="296.44" text-anchor="middle" font-size="16" fill="#334155">C3</text>
+<text x="244.0" y="296.44" text-anchor="middle" font-size="16" fill="#334155">50</text>
+<rect x="372" y="96" width="264" height="30" fill="#eef2ff"/>
+<rect x="372" y="126" width="264" height="30" fill="#fff"/>
+<rect x="372" y="156" width="264" height="30" fill="#fff"/>
+<rect x="372" y="186" width="264" height="30" fill="#fff"/>
+<rect x="372" y="216" width="264" height="30" fill="#fff"/>
+<rect x="372" y="246" width="264" height="30" fill="#fff"/>
+<rect x="372" y="96" width="264" height="180" fill="none" stroke="#cbd5e1"/>
+<line x1="372" y1="126" x2="636" y2="126" stroke="#cbd5e1"/>
+<line x1="372" y1="156" x2="636" y2="156" stroke="#cbd5e1"/>
+<line x1="372" y1="186" x2="636" y2="186" stroke="#cbd5e1"/>
+<line x1="372" y1="216" x2="636" y2="216" stroke="#cbd5e1"/>
+<line x1="372" y1="246" x2="636" y2="246" stroke="#cbd5e1"/>
+<line x1="460" y1="96" x2="460" y2="276" stroke="#cbd5e1"/>
+<line x1="548" y1="96" x2="548" y2="276" stroke="#cbd5e1"/>
+<text x="416.0" y="116.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">sno</text>
+<text x="504.0" y="116.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">cno</text>
+<text x="592.0" y="116.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">grade</text>
+<text x="416.0" y="146.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="504.0" y="146.44" text-anchor="middle" font-size="16" fill="#334155">C1</text>
+<text x="592.0" y="146.44" text-anchor="middle" font-size="16" fill="#334155">90</text>
+<text x="416.0" y="176.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="504.0" y="176.44" text-anchor="middle" font-size="16" fill="#334155">C2</text>
+<text x="592.0" y="176.44" text-anchor="middle" font-size="16" fill="#334155">80</text>
+<text x="416.0" y="206.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="504.0" y="206.44" text-anchor="middle" font-size="16" fill="#334155">C3</text>
+<text x="592.0" y="206.44" text-anchor="middle" font-size="16" fill="#334155">70</text>
+<text x="416.0" y="236.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="504.0" y="236.44" text-anchor="middle" font-size="16" fill="#334155">C1</text>
+<text x="592.0" y="236.44" text-anchor="middle" font-size="16" fill="#334155">60</text>
+<text x="416.0" y="266.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="504.0" y="266.44" text-anchor="middle" font-size="16" fill="#334155">C3</text>
+<text x="592.0" y="266.44" text-anchor="middle" font-size="16" fill="#334155">50</text>
+<path d="M306 196H354" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#dbq-group-arrow)"/>
+<text x="156" y="333" text-anchor="middle" font-size="15" fill="#b45309">NULL 行被 WHERE 排除</text>
+<text x="504" y="305" text-anchor="middle" font-size="15" fill="#334155">剩下 5 条有成绩的记录</text>
+<path d="M504 316V348H156V365" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#dbq-group-arrow)"/>
+<text x="156" y="386" text-anchor="middle" font-size="16" fill="#334155">③ GROUP BY sno：分组聚合</text>
+<text x="504" y="386" text-anchor="middle" font-size="16" fill="#334155">④ HAVING COUNT(*) &gt;= 3</text>
+<rect x="24" y="406" width="264" height="34" fill="#eef2ff"/>
+<rect x="24" y="440" width="264" height="34" fill="#eff6ff"/>
+<rect x="24" y="474" width="264" height="34" fill="#fff"/>
+<rect x="24" y="406" width="264" height="102" fill="none" stroke="#cbd5e1"/>
+<line x1="24" y1="440" x2="288" y2="440" stroke="#cbd5e1"/>
+<line x1="24" y1="474" x2="288" y2="474" stroke="#cbd5e1"/>
+<line x1="94" y1="406" x2="94" y2="508" stroke="#cbd5e1"/>
+<line x1="184" y1="406" x2="184" y2="508" stroke="#cbd5e1"/>
+<text x="59.0" y="428.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">sno</text>
+<text x="139.0" y="428.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">COUNT(*)</text>
+<text x="236.0" y="428.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">MAX(grade)</text>
+<text x="59.0" y="462.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="139.0" y="462.1" text-anchor="middle" font-size="15" fill="#334155">3</text>
+<text x="236.0" y="462.1" text-anchor="middle" font-size="15" fill="#334155">90</text>
+<text x="59.0" y="496.1" text-anchor="middle" font-size="15" fill="#334155">S2</text>
+<text x="139.0" y="496.1" text-anchor="middle" font-size="15" fill="#334155">2</text>
+<text x="236.0" y="496.1" text-anchor="middle" font-size="15" fill="#334155">60</text>
+<rect x="372" y="406" width="264" height="34" fill="#eef2ff"/>
+<rect x="372" y="440" width="264" height="34" fill="#eff6ff"/>
+<rect x="372" y="406" width="264" height="68" fill="none" stroke="#cbd5e1"/>
+<line x1="372" y1="440" x2="636" y2="440" stroke="#cbd5e1"/>
+<line x1="442" y1="406" x2="442" y2="474" stroke="#cbd5e1"/>
+<line x1="532" y1="406" x2="532" y2="474" stroke="#cbd5e1"/>
+<text x="407.0" y="428.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">sno</text>
+<text x="487.0" y="428.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">COUNT(*)</text>
+<text x="584.0" y="428.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">MAX(grade)</text>
+<text x="407.0" y="462.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="487.0" y="462.1" text-anchor="middle" font-size="15" fill="#334155">3</text>
+<text x="584.0" y="462.1" text-anchor="middle" font-size="15" fill="#334155">90</text>
+<path d="M306 457H354" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#dbq-group-arrow)"/>
+<text x="504" y="508" text-anchor="middle" font-size="15" fill="#334155">只保留 S1；S2 的门数为 2</text>
+<text x="330" y="552" text-anchor="middle" font-size="18" fill="#1d4ed8">最终结果：S1 | 门数 3 | 最高分 90</text>
+<text x="330" y="582" text-anchor="middle" font-size="15" fill="#334155">这里 COUNT(*) 数的是 WHERE 筛选后参与分组的行。</text>
+    </svg>
+    <div class="cap">本站自拟数据，仅用于说明上面第三条查询；与第七节连接图共用同一组 <code>sc</code> 记录。中间结果按学号、课程号排版便于对照；原语句未写 <code>ORDER BY</code>，不保证返回行序。</div>
+  </div>
+  <div class="note">⚠️ 三个要点：①<b>WHERE 不能直接使用本查询层的聚合函数</b>（可与含聚合的标量子查询比较；筛组用 HAVING）；②<b>SELECT 中的非聚合列通常应在 GROUP BY 中</b>（MySQL ONLY_FULL_GROUP_BY 也允许函数依赖等可证明唯一的情况）；③逻辑上先由 <b>WHERE 筛行，再 GROUP BY 分组聚合，最后 HAVING 筛组</b>；这不等于固定的物理执行步骤。<a class="inline" href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/group-by-handling.html">MySQL 8.0 官方分组规则</a>说明了函数依赖等例外。</div>
+  <div class="note">🔑 <b>HAVING vs WHERE 简答模板：</b>WHERE 在<b>分组前</b>按行过滤，作用于基本表/视图的列，不能直接使用本查询层聚合函数；HAVING 在<b>分组后</b>按组过滤，可以使用聚集函数；聚合查询无 GROUP BY 时，可将待聚合行作为一组进行筛选。</div>
 </div>
 
 <h2 class="section" id="s6">六、排序与限制行数</h2>
@@ -162,7 +285,7 @@
 <span class="kw">SELECT</span> sno, sdept, sage <span class="kw">FROM</span> student
   <span class="kw">ORDER BY</span> sdept <span class="kw">ASC</span>, sage <span class="kw">DESC</span>;
 
-<span class="cm">-- LIMIT：MySQL 特有。LIMIT 行数 或 LIMIT 偏移量,行数（偏移从 0 计）</span>
+<span class="cm">-- LIMIT：本课使用 MySQL 写法。LIMIT 行数 或 LIMIT 偏移量,行数（偏移从 0 计）</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> sc <span class="kw">ORDER BY</span> grade <span class="kw">DESC</span> <span class="kw">LIMIT</span> 5;         <span class="cm">-- 前 5 名</span>
 <span class="kw">SELECT</span> * <span class="kw">FROM</span> sc <span class="kw">ORDER BY</span> grade <span class="kw">DESC</span> <span class="kw">LIMIT</span> 5, 5;       <span class="cm">-- 跳过前 5 行，再取 5 行（6~10 名）</span>
 
@@ -180,7 +303,7 @@
     <tr><td class="nm">交叉连接（笛卡尔积）</td><td><code>CROSS JOIN</code>（或 FROM a, b 不带条件）</td><td>行数＝<b>两表行数相乘</b>，一般不是想要的，用来理解其它连接</td></tr>
     <tr><td class="nm">内连接 · 等值</td><td><code>INNER JOIN … ON A.x = B.x</code></td><td>只保留<b>匹配上</b>的行</td></tr>
     <tr><td class="nm">内连接 · 非等值</td><td><code>ON A.x BETWEEN B.lo AND B.hi</code></td><td>用 &gt;、&lt;、BETWEEN 等条件匹配</td></tr>
-    <tr><td class="nm">自然连接</td><td><code>NATURAL JOIN</code> / <code>JOIN … USING(列)</code></td><td>自动按<b>同名属性</b>等值匹配并<b>合并重复列</b>（对应第 2 章概念）</td></tr>
+    <tr><td class="nm">自然连接 / USING</td><td><code>NATURAL JOIN</code> / <code>JOIN … USING(列)</code></td><td>NATURAL JOIN 自动使用<b>全部同名列</b>；USING 显式指定同名连接列；共同连接列在结果中只输出一份</td></tr>
     <tr><td class="nm">左外连接</td><td><code>LEFT [OUTER] JOIN</code></td><td><b>左表全部</b> + 右表匹配，右表无匹配处补 NULL</td></tr>
     <tr><td class="nm">右外连接</td><td><code>RIGHT [OUTER] JOIN</code></td><td><b>右表全部</b> + 左表匹配补 NULL</td></tr>
     <tr><td class="nm">全外连接</td><td>标准 SQL <code>FULL OUTER JOIN</code></td><td>两侧都保留。<b>MySQL 不支持</b>，用 <code>LEFT JOIN UNION RIGHT JOIN</code> 实现</td></tr>
@@ -192,17 +315,187 @@
   <span class="kw">WHERE</span> s.sno = sc.sno <span class="kw">AND</span> sc.cno = c.cno;
 
 <span class="cm">-- ② 显式内连接（推荐写法，条件放 ON）</span>
-<span class="kw">SELECT</span> s.sname, sc.grade
+<span class="kw">SELECT</span> s.sno, s.sname, sc.cno, sc.grade
   <span class="kw">FROM</span> student s <span class="kw">INNER JOIN</span> sc <span class="kw">ON</span> s.sno = sc.sno;
 
-<span class="cm">-- ③ 左外连接：没选课的学生也要显示（成绩列为 NULL）</span>
-<span class="kw">SELECT</span> s.sno, s.sname, sc.cno
+<span class="cm">-- ③ 左外连接：没选课的学生也显示，右表课程号、成绩均补 NULL</span>
+<span class="kw">SELECT</span> s.sno, s.sname, sc.cno, sc.grade
   <span class="kw">FROM</span> student s <span class="kw">LEFT JOIN</span> sc <span class="kw">ON</span> s.sno = sc.sno;
 
 <span class="cm">-- ④ 自连接：查询与"01 班学生同龄"的学生</span>
 <span class="kw">SELECT</span> <span class="kw">DISTINCT</span> a.sno, a.sname
   <span class="kw">FROM</span> student a <span class="kw">JOIN</span> student b <span class="kw">ON</span> a.sage = b.sage
   <span class="kw">WHERE</span> b.sdept = <span class="st">'01班'</span> <span class="kw">AND</span> a.sno &lt;&gt; b.sno;</pre>
+  <div class="fig dbq-figure" id="dbq-join-figure">
+    <svg class="dbq-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="700" viewBox="0 0 660 700" role="img" aria-labelledby="dbq-join-title dbq-join-desc" font-size="16">
+<title id="dbq-join-title">同一组数据的 INNER JOIN 与 LEFT JOIN：多次匹配和空值补位</title>
+<desc id="dbq-join-desc">自拟 student 表有 S1 小明、S2 小红、S3 小林。sc 表中 S1 和 S2 各有三条选课记录，S3 没有选课记录。按学生学号等值连接时，每条匹配的选课记录各产生一行：内连接得到六行；左连接保留这六行，并为 S3 增加一行，右表的课程号和成绩都补为空值。S2 的 C2 记录虽然成绩为空，仍然匹配成功，内连接也会保留它。</desc>
+<text x="330" y="28" text-anchor="middle" font-size="18" fill="#334155" font-weight="700">同一组自拟数据：按 s.sno = sc.sno 匹配</text>
+<text x="134" y="65" text-anchor="middle" font-size="16" fill="#334155">student s（左表）</text>
+<text x="471" y="65" text-anchor="middle" font-size="16" fill="#334155">sc（右表）</text>
+<rect x="24" y="84" width="220" height="32" fill="#eef2ff"/>
+<rect x="24" y="116" width="220" height="32" fill="#eff6ff"/>
+<rect x="24" y="148" width="220" height="32" fill="#ecfeff"/>
+<rect x="24" y="180" width="220" height="32" fill="#fffbeb"/>
+<rect x="24" y="84" width="220" height="128" fill="none" stroke="#cbd5e1"/>
+<line x1="24" y1="116" x2="244" y2="116" stroke="#cbd5e1"/>
+<line x1="24" y1="148" x2="244" y2="148" stroke="#cbd5e1"/>
+<line x1="24" y1="180" x2="244" y2="180" stroke="#cbd5e1"/>
+<line x1="94" y1="84" x2="94" y2="212" stroke="#cbd5e1"/>
+<text x="59.0" y="105.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">sno</text>
+<text x="169.0" y="105.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">sname</text>
+<text x="59.0" y="137.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="169.0" y="137.44" text-anchor="middle" font-size="16" fill="#334155">小明</text>
+<text x="59.0" y="169.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="169.0" y="169.44" text-anchor="middle" font-size="16" fill="#334155">小红</text>
+<text x="59.0" y="201.44" text-anchor="middle" font-size="16" fill="#334155">S3</text>
+<text x="169.0" y="201.44" text-anchor="middle" font-size="16" fill="#334155">小林</text>
+<rect x="306" y="84" width="330" height="32" fill="#eef2ff"/>
+<rect x="306" y="116" width="330" height="32" fill="#eff6ff"/>
+<rect x="306" y="148" width="330" height="32" fill="#eff6ff"/>
+<rect x="306" y="180" width="330" height="32" fill="#eff6ff"/>
+<rect x="306" y="212" width="330" height="32" fill="#ecfeff"/>
+<rect x="306" y="244" width="330" height="32" fill="#ecfeff"/>
+<rect x="306" y="276" width="330" height="32" fill="#ecfeff"/>
+<rect x="306" y="84" width="330" height="224" fill="none" stroke="#cbd5e1"/>
+<line x1="306" y1="116" x2="636" y2="116" stroke="#cbd5e1"/>
+<line x1="306" y1="148" x2="636" y2="148" stroke="#cbd5e1"/>
+<line x1="306" y1="180" x2="636" y2="180" stroke="#cbd5e1"/>
+<line x1="306" y1="212" x2="636" y2="212" stroke="#cbd5e1"/>
+<line x1="306" y1="244" x2="636" y2="244" stroke="#cbd5e1"/>
+<line x1="306" y1="276" x2="636" y2="276" stroke="#cbd5e1"/>
+<line x1="406" y1="84" x2="406" y2="308" stroke="#cbd5e1"/>
+<line x1="506" y1="84" x2="506" y2="308" stroke="#cbd5e1"/>
+<text x="356.0" y="105.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">sno</text>
+<text x="456.0" y="105.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">cno</text>
+<text x="571.0" y="105.44" text-anchor="middle" font-size="16" fill="#4338ca" font-weight="700">grade</text>
+<text x="356.0" y="137.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="456.0" y="137.44" text-anchor="middle" font-size="16" fill="#334155">C1</text>
+<text x="571.0" y="137.44" text-anchor="middle" font-size="16" fill="#334155">90</text>
+<text x="356.0" y="169.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="456.0" y="169.44" text-anchor="middle" font-size="16" fill="#334155">C2</text>
+<text x="571.0" y="169.44" text-anchor="middle" font-size="16" fill="#334155">80</text>
+<text x="356.0" y="201.44" text-anchor="middle" font-size="16" fill="#334155">S1</text>
+<text x="456.0" y="201.44" text-anchor="middle" font-size="16" fill="#334155">C3</text>
+<text x="571.0" y="201.44" text-anchor="middle" font-size="16" fill="#334155">70</text>
+<text x="356.0" y="233.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="456.0" y="233.44" text-anchor="middle" font-size="16" fill="#334155">C1</text>
+<text x="571.0" y="233.44" text-anchor="middle" font-size="16" fill="#334155">60</text>
+<text x="356.0" y="265.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="456.0" y="265.44" text-anchor="middle" font-size="16" fill="#334155">C2</text>
+<text x="571.0" y="265.44" text-anchor="middle" font-size="16" fill="#b45309">NULL</text>
+<text x="356.0" y="297.44" text-anchor="middle" font-size="16" fill="#334155">S2</text>
+<text x="456.0" y="297.44" text-anchor="middle" font-size="16" fill="#334155">C3</text>
+<text x="571.0" y="297.44" text-anchor="middle" font-size="16" fill="#334155">50</text>
+<text x="134" y="247" text-anchor="middle" font-size="16" fill="#1d4ed8">S1 → 匹配 3 行</text>
+<text x="134" y="274" text-anchor="middle" font-size="16" fill="#0e7490">S2 → 匹配 3 行</text>
+<text x="134" y="301" text-anchor="middle" font-size="16" fill="#b45309">S3 → 没有匹配行</text>
+<text x="330" y="341" text-anchor="middle" font-size="16" fill="#334155">一名学生可匹配多条选课记录，因此会产生多行结果。</text>
+<text x="171" y="376" text-anchor="middle" font-size="18" fill="#334155" font-weight="700">INNER JOIN（6 行）</text>
+<text x="489" y="376" text-anchor="middle" font-size="18" fill="#334155" font-weight="700">LEFT JOIN（7 行）</text>
+<text x="171" y="399" text-anchor="middle" font-size="15" fill="#334155">只保留匹配上的行</text>
+<text x="489" y="399" text-anchor="middle" font-size="15" fill="#334155">匹配行 + S3 的 NULL 补位行</text>
+<rect x="24" y="414" width="294" height="28" fill="#eef2ff"/>
+<rect x="24" y="442" width="294" height="28" fill="#eff6ff"/>
+<rect x="24" y="470" width="294" height="28" fill="#eff6ff"/>
+<rect x="24" y="498" width="294" height="28" fill="#eff6ff"/>
+<rect x="24" y="526" width="294" height="28" fill="#ecfeff"/>
+<rect x="24" y="554" width="294" height="28" fill="#ecfeff"/>
+<rect x="24" y="582" width="294" height="28" fill="#ecfeff"/>
+<rect x="24" y="414" width="294" height="196" fill="none" stroke="#cbd5e1"/>
+<line x1="24" y1="442" x2="318" y2="442" stroke="#cbd5e1"/>
+<line x1="24" y1="470" x2="318" y2="470" stroke="#cbd5e1"/>
+<line x1="24" y1="498" x2="318" y2="498" stroke="#cbd5e1"/>
+<line x1="24" y1="526" x2="318" y2="526" stroke="#cbd5e1"/>
+<line x1="24" y1="554" x2="318" y2="554" stroke="#cbd5e1"/>
+<line x1="24" y1="582" x2="318" y2="582" stroke="#cbd5e1"/>
+<line x1="78" y1="414" x2="78" y2="610" stroke="#cbd5e1"/>
+<line x1="158" y1="414" x2="158" y2="610" stroke="#cbd5e1"/>
+<line x1="228" y1="414" x2="228" y2="610" stroke="#cbd5e1"/>
+<text x="51.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">sno</text>
+<text x="118.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">sname</text>
+<text x="193.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">cno</text>
+<text x="273.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">grade</text>
+<text x="51.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="118.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">小明</text>
+<text x="193.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">C1</text>
+<text x="273.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">90</text>
+<text x="51.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="118.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">小明</text>
+<text x="193.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">C2</text>
+<text x="273.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">80</text>
+<text x="51.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="118.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">小明</text>
+<text x="193.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">C3</text>
+<text x="273.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">70</text>
+<text x="51.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">S2</text>
+<text x="118.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">小红</text>
+<text x="193.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">C1</text>
+<text x="273.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">60</text>
+<text x="51.0" y="573.1" text-anchor="middle" font-size="15" fill="#334155">S2</text>
+<text x="118.0" y="573.1" text-anchor="middle" font-size="15" fill="#334155">小红</text>
+<text x="193.0" y="573.1" text-anchor="middle" font-size="15" fill="#334155">C2</text>
+<text x="273.0" y="573.1" text-anchor="middle" font-size="15" fill="#b45309">NULL</text>
+<text x="51.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">S2</text>
+<text x="118.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">小红</text>
+<text x="193.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">C3</text>
+<text x="273.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">50</text>
+<rect x="342" y="414" width="294" height="28" fill="#eef2ff"/>
+<rect x="342" y="442" width="294" height="28" fill="#eff6ff"/>
+<rect x="342" y="470" width="294" height="28" fill="#eff6ff"/>
+<rect x="342" y="498" width="294" height="28" fill="#eff6ff"/>
+<rect x="342" y="526" width="294" height="28" fill="#ecfeff"/>
+<rect x="342" y="554" width="294" height="28" fill="#ecfeff"/>
+<rect x="342" y="582" width="294" height="28" fill="#ecfeff"/>
+<rect x="342" y="610" width="294" height="28" fill="#fffbeb"/>
+<rect x="342" y="414" width="294" height="224" fill="none" stroke="#cbd5e1"/>
+<line x1="342" y1="442" x2="636" y2="442" stroke="#cbd5e1"/>
+<line x1="342" y1="470" x2="636" y2="470" stroke="#cbd5e1"/>
+<line x1="342" y1="498" x2="636" y2="498" stroke="#cbd5e1"/>
+<line x1="342" y1="526" x2="636" y2="526" stroke="#cbd5e1"/>
+<line x1="342" y1="554" x2="636" y2="554" stroke="#cbd5e1"/>
+<line x1="342" y1="582" x2="636" y2="582" stroke="#cbd5e1"/>
+<line x1="342" y1="610" x2="636" y2="610" stroke="#cbd5e1"/>
+<line x1="396" y1="414" x2="396" y2="638" stroke="#cbd5e1"/>
+<line x1="476" y1="414" x2="476" y2="638" stroke="#cbd5e1"/>
+<line x1="546" y1="414" x2="546" y2="638" stroke="#cbd5e1"/>
+<text x="369.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">sno</text>
+<text x="436.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">sname</text>
+<text x="511.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">cno</text>
+<text x="591.0" y="433.1" text-anchor="middle" font-size="15" fill="#4338ca" font-weight="700">grade</text>
+<text x="369.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="436.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">小明</text>
+<text x="511.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">C1</text>
+<text x="591.0" y="461.1" text-anchor="middle" font-size="15" fill="#334155">90</text>
+<text x="369.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="436.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">小明</text>
+<text x="511.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">C2</text>
+<text x="591.0" y="489.1" text-anchor="middle" font-size="15" fill="#334155">80</text>
+<text x="369.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">S1</text>
+<text x="436.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">小明</text>
+<text x="511.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">C3</text>
+<text x="591.0" y="517.1" text-anchor="middle" font-size="15" fill="#334155">70</text>
+<text x="369.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">S2</text>
+<text x="436.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">小红</text>
+<text x="511.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">C1</text>
+<text x="591.0" y="545.1" text-anchor="middle" font-size="15" fill="#334155">60</text>
+<text x="369.0" y="573.1" text-anchor="middle" font-size="15" fill="#334155">S2</text>
+<text x="436.0" y="573.1" text-anchor="middle" font-size="15" fill="#334155">小红</text>
+<text x="511.0" y="573.1" text-anchor="middle" font-size="15" fill="#334155">C2</text>
+<text x="591.0" y="573.1" text-anchor="middle" font-size="15" fill="#b45309">NULL</text>
+<text x="369.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">S2</text>
+<text x="436.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">小红</text>
+<text x="511.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">C3</text>
+<text x="591.0" y="601.1" text-anchor="middle" font-size="15" fill="#334155">50</text>
+<text x="369.0" y="629.1" text-anchor="middle" font-size="15" fill="#334155">S3</text>
+<text x="436.0" y="629.1" text-anchor="middle" font-size="15" fill="#334155">小林</text>
+<text x="511.0" y="629.1" text-anchor="middle" font-size="15" fill="#b45309">NULL</text>
+<text x="591.0" y="629.1" text-anchor="middle" font-size="15" fill="#b45309">NULL</text>
+<text x="330" y="675" text-anchor="middle" font-size="16" fill="#334155">S2 的 C2 成绩为 NULL，但 INNER JOIN 仍保留：它确实匹配了。</text>
+    </svg>
+    <div class="cap">本站自拟数据，仅说明本节②③的结果；<code>cno</code> 仍是 <code>course</code> 表的课程号。左连接保留全部左表记录，每次成功匹配各产生一行，无匹配时才补一行 NULL；图中行序仅为对照。</div>
+  </div>
+  <div class="note">🔎 <b>成绩 NULL 不等于没选课：</b>S2 的 C2 已有选课记录，只是尚无成绩。若只找未匹配的学生，可在上述 LEFT JOIN 后用 <code>WHERE sc.sno IS NULL</code>；本例 <code>sc.sno</code> 是右表非空连接键，不能改用可能本来就为空的 <code>grade</code> 来判断。<a class="inline" href="https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/join.html">MySQL 8.0 官方连接语法</a>。</div>
   <div class="note">📝 <b>简答模板（INNER JOIN + ON 与 FROM + WHERE 的异同）：</b>对<b>内连接</b>而言两者<b>结果相同</b>；差别在于——①语义上 ON 是"连接条件"、WHERE 是"筛选条件"，把连接条件写进 WHERE 会让多义混合、可读性差；②<b>外连接时二者不同</b>：条件写在 <code>ON</code> 里作用于<b>连接阶段</b>（不匹配的行仍保留并补 NULL），写在 <code>WHERE</code> 里作用于<b>连接之后</b>（若条件要求右表列为非空/满足普通比较，会筛掉补 NULL 行；如 IS NULL 等条件则不一定）；③同等内连接条件下，优化器通常可选择相同执行计划，不能仅凭 ON 或 WHERE 的写法断言谁更快。</div>
   <div class="note">🔑 <b>内连接 vs 外连接：</b>内连接只保留两表中<b>满足连接条件</b>的元组；外连接<b>也以连接条件为基础</b>，但还把<b>不匹配的元组保留下来</b>，缺失的一侧填 NULL。左外保左表全部、右外保右表全部、全外两边都保。</div>
 </div>
@@ -277,15 +570,15 @@
 <span class="cm">例 4 每门课的平均分并按平均分降序取前 3 名。</span>
 <span class="kw">SELECT</span> cno, <span class="kw">AVG</span>(grade) <span class="kw">AS</span> 平均 <span class="kw">FROM</span> sc
   <span class="kw">GROUP BY</span> cno <span class="kw">ORDER BY</span> 平均 <span class="kw">DESC</span> <span class="kw">LIMIT</span> 3;</pre>
-  <div class="note">⚠️ 卷面常见扣分点：<b>关键字拼错</b>（GROUP BY 写成 GROUP、ORDER BY 写成 ORDER）、<b>子句顺序颠倒</b>（把 HAVING 写在 GROUP BY 前）、<b>逗号/引号漏写</b>、<b>非聚合列没进 GROUP BY</b>、<code>=</code> 写成 <code>==</code>、用 <code>WHERE grade = NULL</code>。写完按"FROM→WHERE→GROUP BY→HAVING→SELECT→ORDER BY→LIMIT"顺序默念一遍。</div>
+  <div class="note">⚠️ 卷面常见扣分点：<b>关键字拼错</b>（GROUP BY 写成 GROUP、ORDER BY 写成 ORDER）、<b>子句顺序颠倒</b>（把 HAVING 写在 GROUP BY 前）、<b>逗号/引号漏写</b>、<b>随意选取组内无法唯一确定的非聚合列</b>、<code>=</code> 写成 <code>==</code>、用 <code>WHERE grade = NULL</code>。写完按该逻辑顺序理解语义，但语句仍按 SELECT、FROM、WHERE、GROUP BY、HAVING、ORDER BY、LIMIT 的书写顺序检查。</div>
 </div>
 
 <h2 class="section" id="s11">十一、本章速记小结</h2>
 <div class="note">
-  <b>执行顺序：</b>FROM → WHERE → GROUP BY → HAVING → SELECT(→DISTINCT) → ORDER BY → LIMIT。<br>
+  <b>简化逻辑顺序：</b>FROM → WHERE → GROUP BY → HAVING → SELECT(→DISTINCT) → ORDER BY → LIMIT；不代表实际物理执行步骤。<br>
   <b>投影：</b><code>DISTINCT</code> 放列清单前、作用于整行；<code>AS</code> 改列标题；表达式可算列值。<br>
   <b>选择：</b>BETWEEN 是<b>闭</b>区间；空值只能 <code>IS NULL</code>；LIKE 用 % 和 _，REGEXP 用正则且<b>子串匹配</b>即真。<br>
-  <b>分组：</b>WHERE 不能放聚合、HAVING 专管组；非聚合列必须进 GROUP BY；<code>COUNT(列)</code> 忽略 NULL、<code>COUNT(*)</code> 不忽略。<br>
+  <b>分组：</b>WHERE 不能直接使用本层聚合、HAVING 筛组；按“分组列 + 聚合”写最稳，其他非聚合列须在组内可唯一确定；<code>COUNT(列)</code> 忽略 NULL、<code>COUNT(*)</code> 不忽略。<br>
   <b>连接：</b>内连只留匹配；外连保留不匹配补 NULL（左保左、右保右，MySQL 无全外）；自连接同表起两别名；<b>ON 决定连接匹配，WHERE 筛选连接结果</b>；WHERE 若排除补 NULL 行，才会失去保留未匹配行的效果。<br>
   <b>子查询：</b>多值配 IN、单值配比较运算符、判存在用 EXISTS（返回真假、常写 SELECT *）；<code>&gt; ALL</code>＝比最大值、<code>&gt; ANY</code>＝比最小值。<br>
   <b>联合：</b>列数相同、类型相容、列名取第一个、默认去重（ALL 不去重）、整体 ORDER BY/LIMIT 在 UNION 末尾；局部子查询须加括号。<br>
