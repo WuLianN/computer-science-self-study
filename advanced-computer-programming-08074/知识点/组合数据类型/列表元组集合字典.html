@@ -23,6 +23,9 @@
   pre.py .cm{color:#94a3b8}
   pre.py .kw{color:#7dd3fc}
   pre.py .st{color:#86efac}
+  .combo-figure{margin:16px 0;min-width:0}
+  .combo-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .combo-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -80,16 +83,16 @@
 a.append(9)         <span class="cm"># [3,1,4,1,5,9]</span>
 a.remove(1)         <span class="cm"># 删掉第一个 1</span>
 a.sort()            <span class="cm"># 原地升序</span>
-<span class="kw">print</span>(<span class="st">len</span>(a), <span class="st">max</span>(a), a[0], a[-1])</pre>
+<span class="kw">print</span>(<span class="st">len</span>(a), <span class="st">max</span>(a), a[0], a[-1])  <span class="cm"># 5 9 1 9</span></pre>
 </div>
 
 <h2 class="section" id="s2">二、元组 tuple</h2>
 <div class="rule">
   <div class="kd"><span class="lvl b">领会</span> 创建、访问、切片、操作。</div>
-  元组<b>创建后不能增删改</b>（不可变），访问/切片与列表相同。单元素元组要加逗号：<code>t=(5,)</code>（写 <code>(5)</code> 只是整数 5）。<br>
+  元组<b>创建后不能增删元素，也不能给某个位置重新赋值</b>（不可变），访问/切片与列表相同。若元组中放了列表，那个列表的内容仍可修改。单元素元组要加逗号：<code>t=(5,)</code>（写 <code>(5)</code> 只是整数 5）。<br>
   <code>count(x)</code>、<code>index(x)</code> 可用；没有 append/sort 等修改类方法。<b>可迭代解包</b>：<code>a,b,c=(1,2,3)</code>。
   <pre class="py">t = (1, 2, 3)
-<span class="kw">print</span>(t[0], t[-1], <span class="st">len</span>(t))
+<span class="kw">print</span>(t[0], t[-1], <span class="st">len</span>(t))  <span class="cm"># 1 3 3</span>
 x, y, z = t          <span class="cm"># 解包 → x=1,y=2,z=3</span>
 <span class="cm"># t[0]=9  → ✗ TypeError：元组不可变</span></pre>
 </div>
@@ -97,7 +100,7 @@ x, y, z = t          <span class="cm"># 解包 → x=1,y=2,z=3</span>
 <h2 class="section" id="s3">三、集合 set</h2>
 <div class="rule">
   <div class="kd"><span class="lvl b">领会</span> 创建、访问、操作；<span class="lvl d">综合应用</span>。</div>
-  集合<b>无序、元素唯一</b>，最常用于<b>去重</b>和<b>集合运算</b>。空集合只能用 <code>set()</code>（<code>{}</code> 是空字典）。
+  集合<b>无序、元素唯一</b>，最常用于<b>去重</b>和<b>集合运算</b>。空集合只能用 <code>set()</code>（<code>{}</code> 是空字典）。集合不支持下标或切片，不能用 <code>s[0]</code> 取“第一个”；可用 <code>in</code> 判断成员、用 <code>for</code> 遍历。
   <pre class="py">s = {1, 2, 2, 3}     <span class="cm"># 自动去重 → {1,2,3}</span>
 s.add(4)             <span class="cm"># 增</span>
 s.discard(2)         <span class="cm"># 删（不存在也不报错）</span>
@@ -105,12 +108,34 @@ a, b = {1,2,3}, {2,3,4}
 <span class="kw">print</span>(a & b)   <span class="cm"># 交集 {2,3}</span>
 <span class="kw">print</span>(a | b)   <span class="cm"># 并集 {1,2,3,4}</span>
 <span class="kw">print</span>(a - b)   <span class="cm"># 差集 {1}</span></pre>
+  <p>集合的显示顺序不保证；上面的结果只表示包含哪些元素。</p>
 </div>
 
 <h2 class="section" id="s4">四、字典 dict ⭐</h2>
 <div class="rule">
   <div class="kd"><span class="lvl b">领会</span> 创建、访问、操作；<span class="lvl d">综合应用</span>。</div>
-  字典是<b>键:值</b>的映射，<b>键唯一且必须不可变</b>（可用 str/int/tuple，不能是 list）。
+  字典是<b>键:值</b>的映射，<b>键唯一且必须可哈希</b>：常用字符串、整数；元组也可作键，但其中的每个元素也必须可哈希，含列表的元组就不行。列表、字典、集合不能作键。
+  <div class="fig combo-figure" id="ch4-dict-figure">
+    <svg class="combo-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="256" viewBox="0 0 660 256" role="img" aria-labelledby="ch4-dict-title ch4-dict-desc" font-size="16" fill="#334155">
+      <title id="ch4-dict-title">字典按键查值，不按位置查值</title>
+      <desc id="ch4-dict-desc">字典 stu 有两个键值对：字符串键 name 对应小明，字符串键 age 对应整数 20。用 stu 中的 name 键查到小明。左列为键，右列为值，箭头表示对应关系。</desc>
+      <defs><marker id="ch4-dict-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2563eb"/></marker></defs>
+      <text x="330" y="28" text-anchor="middle" font-size="18">stu = {"name": "小明", "age": 20}</text>
+      <text x="160" y="65" text-anchor="middle">键 key</text><text x="500" y="65" text-anchor="middle">值 value</text>
+      <rect x="70" y="82" width="180" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="160" y="110" text-anchor="middle" fill="#1d4ed8">"name"</text>
+      <path d="M270 104H390" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ch4-dict-arrow)"/>
+      <rect x="410" y="82" width="180" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="500" y="110" text-anchor="middle" fill="#1d4ed8">"小明"</text>
+      <rect x="70" y="146" width="180" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="160" y="174" text-anchor="middle">"age"</text>
+      <path d="M270 168H390" fill="none" stroke="#94a3b8" stroke-width="2" marker-end="url(#ch4-dict-arrow)"/>
+      <rect x="410" y="146" width="180" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="500" y="174" text-anchor="middle">20</text>
+      <text x="330" y="232" text-anchor="middle" font-size="18" fill="#1d4ed8">stu["name"] → "小明"</text>
+    </svg>
+    <div class="cap">键是查找用的“名字”。<code>stu[0]</code> 查的是整数键 0，不是“第一个键值对”；本例没有键 0，会报 <code>KeyError</code>。</div>
+  </div>
   <div class="tscroll"><table class="law">
     <tr><th>操作</th><th>写法</th></tr>
     <tr><td class="nm">取值</td><td><code>d[key]</code>（键不存在报 KeyError）· <code>d.get(key, 默认值)</code>（更安全）</td></tr>
@@ -127,12 +152,30 @@ stu[<span class="st">"age"</span>] = 21              <span class="cm"># 改</spa
 
 <h2 class="section" id="s5">五、切片与推导式</h2>
 <div class="rule">
-  <b>切片（列表/元组/字符串通用）：</b><code>seq[start:stop:step]</code>，<b>含头不含尾</b>，可为负、可省略。
+  <b>切片（列表/元组/字符串通用）：</b><code>seq[start:stop:step]</code>，<b>含头不含尾</b>；下标和步长可为负，也可省略，但步长 <code>step</code> 不能为 0。
   <pre class="py">a = [0,1,2,3,4,5]
 a[1:4]     <span class="cm"># [1,2,3]</span>
 a[:3]      <span class="cm"># [0,1,2]（省略 start 从头）</span>
 a[::2]     <span class="cm"># [0,2,4]（步长 2）</span>
 a[::-1]    <span class="cm"># [5,4,3,2,1,0]（反转，高频！）</span></pre>
+  <div class="fig combo-figure" id="ch4-slice-figure">
+    <svg class="combo-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="256" viewBox="0 0 660 256" role="img" aria-labelledby="ch4-slice-title ch4-slice-desc" font-size="16" fill="#334155">
+      <title id="ch4-slice-title">列表切片 a[1:4]：取下标 1、2、3，不取下标 4</title>
+      <desc id="ch4-slice-desc">列表 a 为 0、1、2、3、4、5。上方一行标明从 0 开始的下标，下方方格表示对应的元素值。蓝色格子为下标 1、2、3 的三个元素。切片 a[1:4] 返回新列表 1、2、3，起点 1 包含，终点 4 不包含。</desc>
+      <text x="330" y="28" text-anchor="middle" font-size="18">a = [0, 1, 2, 3, 4, 5]</text>
+      <text x="30" y="70">下标</text>
+      <g text-anchor="middle" fill="#64748b"><text x="132" y="70">0</text><text x="216" y="70">1</text><text x="300" y="70">2</text><text x="384" y="70">3</text><text x="468" y="70">4</text><text x="552" y="70">5</text></g>
+      <text x="30" y="117">元素</text>
+      <rect x="96" y="84" width="72" height="54" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+      <g fill="#eff6ff" stroke="#2563eb"><rect x="180" y="84" width="72" height="54" rx="7"/><rect x="264" y="84" width="72" height="54" rx="7"/><rect x="348" y="84" width="72" height="54" rx="7"/></g>
+      <g fill="#f8fafc" stroke="#cbd5e1"><rect x="432" y="84" width="72" height="54" rx="7"/><rect x="516" y="84" width="72" height="54" rx="7"/></g>
+      <g text-anchor="middle" font-size="18"><text x="132" y="118">0</text><text x="216" y="118" fill="#1d4ed8">1</text><text x="300" y="118" fill="#1d4ed8">2</text><text x="384" y="118" fill="#1d4ed8">3</text><text x="468" y="118">4</text><text x="552" y="118">5</text></g>
+      <path d="M180 148V157H420V148" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <text x="330" y="195" text-anchor="middle" font-size="18" fill="#1d4ed8">a[1:4] → [1, 2, 3]</text>
+      <text x="330" y="231" text-anchor="middle">起点 1 取到；终点 4 不取（蓝色格子才是结果）。</text>
+    </svg>
+    <div class="cap">先找“下标”，再确定取哪些元素。此例的值恰好等于下标；换成其他值，切片仍按下标选取。</div>
+  </div>
   <b>列表推导式</b>（一行造列表，设计题神器）：<code>[表达式 for 变量 in 序列 if 条件]</code>
   <pre class="py">sq = [x*x <span class="kw">for</span> x <span class="kw">in</span> <span class="st">range</span>(1, 6)]        <span class="cm"># [1,4,9,16,25]</span>
 ev = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="st">range</span>(10) <span class="kw">if</span> x%2==0]   <span class="cm"># [0,2,4,6,8]</span></pre>
@@ -152,10 +195,10 @@ ev = [x <span class="kw">for</span> x <span class="kw">in</span> <span class="st
 <div style="font-weight:700;color:var(--brand);margin:14px 0 6px">▸ 2026.1 卷 · 本章呼应 2 题</div>
 <div class="tscroll"><table class="law qtab">
   <tr><th>题号</th><th>题型·答案</th><th>考点一句话</th></tr>
-  <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q19">第 19 题</a></td><td>选择 · 答案 C</td><td><b>字典</b>是 Python 唯一的映射类型</td></tr>
+  <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q19">第 19 题</a></td><td>选择 · 答案 C</td><td><b>字典</b>是 Python 唯一的内置映射类型</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q20">第 20 题</a></td><td>选择 · 答案 B</td><td>集合特性：元素<b>无序且唯一</b></td></tr>
 </table></div>
-  ⚠️ 切片边界是唯一易错点：<code>[n:]</code> 含下标 n、<code>[:n]</code> 恰为前 n 个，详见第五节。
+  ⚠️ 切片边界是主要易错点：<code>[n:]</code> 含下标 n、<code>[:n]</code> 恰为前 n 个（这里 n 为 0 到列表长度之间的整数），详见第五节。
 </div>
 
 <div class="gotos plain" aria-label="上下章节切换">

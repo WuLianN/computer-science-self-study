@@ -63,7 +63,7 @@
 <h2 class="section" id="s1">一、numpy：ndarray 数组</h2>
 <div class="rule">
   <div class="kd"><span class="lvl a">识记</span> ndarray 基本属性。</div>
-  <b>numpy</b>（Numerical Python）核心对象是 <b>ndarray</b>（N 维数组）：同类型元素、比列表快、支持向量化运算。
+  <b>numpy</b>（Numerical Python）核心对象是 <b>ndarray</b>（N 维数组）：元素采用统一的数据类型 <code>dtype</code>，支持向量化运算。
   <div class="tscroll"><table class="law">
     <tr><th>属性</th><th>含义</th></tr>
     <tr><td class="nm"><code>arr.ndim</code></td><td>维度数</td></tr>
@@ -75,7 +75,7 @@
 a = np.array([[1,2,3],[4,5,6]])
 <span class="kw">print</span>(a.ndim, a.shape, a.size)  <span class="cm"># 2  (2, 3)  6</span></pre>
 <!-- NumPy：二维数组与属性。 -->
-<div class="fig sci-figure">
+<div class="fig sci-figure" id="sci-array-figure">
   <svg class="sci-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330" role="img" aria-labelledby="sci-array-title sci-array-desc" font-size="16" fill="#334155">
     <title id="sci-array-title">二维数组：行、列、形状和元素个数</title>
     <desc id="sci-array-desc">数组 a 的两行分别是 1、2、3 和 4、5、6。shape 为 2、3，表示两行三列；ndim 为 2；len(a) 为 2；a.size 为 6。行列下标都从 0 开始，a[0,1] 是 2，a[:,1] 取第二列，得到 2、5。</desc>
@@ -119,7 +119,10 @@ a = np.array([[1,2,3],[4,5,6]])
     <tr><td class="nm"><code>np.array(列表)</code></td><td>由列表建数组</td></tr>
     <tr><td class="nm"><code>np.arange(n)</code></td><td>0..n-1（类似 range）</td></tr>
     <tr><td class="nm"><code>np.linspace(a,b,n)</code></td><td>a 到 b 取 n 个等距数（默认含两端）</td></tr>
-    <tr><td class="nm"><code>np.zeros/zeros_like/ones/eye(n)</code></td><td>全 0 / 全 1 / 单位阵</td></tr>
+    <tr><td class="nm"><code>np.zeros((2, 3))</code></td><td>2 行 3 列的全 0 数组</td></tr>
+    <tr><td class="nm"><code>np.ones((2, 3))</code></td><td>2 行 3 列的全 1 数组</td></tr>
+    <tr><td class="nm"><code>np.zeros_like(a)</code></td><td>与数组 a 的形状和数据类型相同的全 0 数组</td></tr>
+    <tr><td class="nm"><code>np.eye(3)</code></td><td>3 行 3 列的单位阵：主对角线为 1，其余为 0</td></tr>
     <tr><td class="nm"><code>np.random.rand(d0, d1, ..., dn)</code></td><td>指定形状的随机浮点数组，元素在 <code>[0, 1)</code> 上均匀分布（含 0、不含 1）</td></tr>
     <tr><td class="nm"><code>np.random.randint(low, high, size)</code></td><td>生成 <code>[low, high)</code> 内的随机整数；<code>size</code> 指定输出形状，如 <code>10</code> 表示长度为 10 的一维数组</td></tr>
   </table></div>
@@ -215,9 +218,10 @@ s = pd.Series([90, 85, 78], index=[<span class="st">"语文"</span>,<span class=
     <span class="st">"成绩"</span>: [88, 95]
 })
 <span class="kw">print</span>(df[<span class="st">"成绩"</span>])          <span class="cm"># 取一列（Series）</span>
-<span class="kw">print</span>(df.loc[0])           <span class="cm"># 按标签取第 0 行</span>
+<span class="kw">print</span>(df.loc[0])           <span class="cm"># 按行标签 0 取一行，不是按位置编号</span>
 <span class="kw">print</span>(df.describe())       <span class="cm"># 统计摘要</span>
-df.sort_values(<span class="st">"成绩"</span>, ascending=<span class="st">False</span>)   <span class="cm"># 按列排序</span></pre>
+ranked = df.sort_values(<span class="st">"成绩"</span>, ascending=<span class="st">False</span>)  <span class="cm"># 返回新表，原 df 不变</span>
+<span class="kw">print</span>(ranked[<span class="st">"姓名"</span>].tolist())   <span class="cm"># ['小红', '小明']</span></pre>
 <div class="fig sci-figure">
   <svg class="sci-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="470" viewBox="0 0 660 470" role="img" aria-labelledby="sci-frame-title sci-frame-desc" font-family="Microsoft YaHei, PingFang SC, system-ui, sans-serif" font-size="16" fill="#334155">
     <title id="sci-frame-title">DataFrame：行索引、列名与取行取列</title>
@@ -276,9 +280,9 @@ df.sort_values(<span class="st">"成绩"</span>, ascending=<span class="st">Fals
     <tr><th>操作</th><th>方法</th></tr>
     <tr><td class="nm">查看</td><td><code>head() / shape / columns / index</code></td></tr>
     <tr><td class="nm">取数据</td><td><code>df["列名"]</code> · <code>df.loc[行标]</code> · <code>df.iloc[行号]</code></td></tr>
-    <tr><td class="nm">统计</td><td><code>describe() / mean() / sum() / count()</code></td></tr>
-    <tr><td class="nm">排序</td><td><code>sort_values(列, ascending=)</code></td></tr>
-    <tr><td class="nm">读文件</td><td><code>read_csv() / to_csv()</code></td></tr>
+    <tr><td class="nm">统计</td><td><code>df.describe()</code> 看数值列摘要；选中数值列后用 <code>df["成绩"].mean()</code> 等方法统计</td></tr>
+    <tr><td class="nm">排序</td><td><code>df.sort_values("成绩", ascending=False)</code> 按成绩降序返回新表</td></tr>
+    <tr><td class="nm">CSV 读写</td><td><code>pd.read_csv("data.csv")</code> 读入；<code>df.to_csv("out.csv", index=False)</code> 写出且不附带行索引</td></tr>
   </table></div>
 </div>
 

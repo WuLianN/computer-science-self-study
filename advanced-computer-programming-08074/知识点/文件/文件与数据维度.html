@@ -23,6 +23,10 @@
   pre.py .cm{color:#94a3b8}
   pre.py .kw{color:#7dd3fc}
   pre.py .st{color:#86efac}
+  .ch7-figure{margin:16px 0;min-width:0}
+  .ch7-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .ch7-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  @media print{.ch7-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -58,7 +62,7 @@
   <div class="kd"><span class="lvl a">识记</span> 文件类型、基本处理流程。</div>
   <div class="note"><b>路径与编码：</b>相对路径相对于当前工作目录，而非自动相对于源码目录。题目要求读取源码旁的文件时，可用 <code>Path(__file__).resolve().parent / "data.txt"</code> 定位（先 <code>from pathlib import Path</code>）；示例文本按 UTF-8 保存并指定 encoding。</div>
   <b>三步流程：</b><code>打开（open） → 读写（read/write） → 关闭（close）</code>。<br>
-  <b>文件分类：</b>按数据形式分 <b>文本文件</b>（字符，如 .txt/.csv，读写用字符串）和 <b>二进制文件</b>（字节，如图片、.dat，模式带 b）。文本文件是本章重点。
+  <b>文件分类：</b>按数据形式分 <b>文本文件</b>（字符，如 .txt/.csv，读写用字符串）和 <b>二进制文件</b>（字节，如图片，模式带 b）。文本文件是本章重点；扩展名本身不能决定文件类型。
 </div>
 
 <h2 class="section" id="s2">二、打开模式 r / w / a ⭐</h2>
@@ -78,17 +82,68 @@
 <h2 class="section" id="s3">三、读文件三种方式 ⭐</h2>
 <div class="rule">
   <div class="kd"><span class="lvl d">综合应用</span> 文件打开、关闭、读写方法。</div>
+  <p><b>先看读取位置：</b>三种方法都从文件当前位置读取，不会自动回到开头。下方三种调用是替代选择；分别试验时应重新打开文件，或先执行 <code>f.seek(0)</code> 回到开头。</p>
   <pre class="py">f = <span class="st">open</span>(<span class="st">"data.txt"</span>, <span class="st">"r"</span>, encoding=<span class="st">"utf-8"</span>)
-content = f.read()          <span class="cm"># ① 一次读全部 → 一个字符串</span>
-<span class="cm"># line = f.readline()     # ② 读一行 → 字符串（带末尾换行）</span>
-<span class="cm"># lines = f.readlines()   # ③ 读全部行 → 列表，每行是元素</span>
+content = f.read()          <span class="cm"># ① 从当前位置读到末尾 → 一个字符串</span>
+<span class="cm"># line = f.readline()     # ② 读一行 → 字符串（若有行末换行则保留）</span>
+<span class="cm"># lines = f.readlines()   # ③ 从当前位置读到末尾 → 各行字符串的列表</span>
 f.close()
 
 <span class="cm"># 最推荐：with 自动关闭 + for 逐行遍历</span>
 <span class="kw">with</span> <span class="st">open</span>(<span class="st">"data.txt"</span>, <span class="st">"r"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
     <span class="kw">for</span> line <span class="kw">in</span> f:
         <span class="kw">print</span>(line.strip())   <span class="cm"># strip 去掉两端空白；仅去行末换行可用 rstrip("\r\n")</span></pre>
-  <div class="th">区分：<code>read()</code>→整串；<code>readline()</code>→一行；<code>readlines()</code>→行的列表。</div>
+  <div class="th">区分：<code>read()</code>→字符串；<code>readline()</code>→一行字符串；<code>readlines()</code>→行的列表。到达文件末尾后，前两者返回 <code>""</code>，后者返回 <code>[]</code>。</div>
+  <div class="fig ch7-figure" id="ch7-read-figure">
+    <svg class="ch7-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="350" viewBox="0 0 660 350" role="img" aria-labelledby="ch7-read-title ch7-read-desc" font-size="16" fill="#334155">
+      <title id="ch7-read-title">文件三种读取方法的返回值</title>
+      <desc id="ch7-read-desc">自拟 data.txt 包含 a、b 两行，每行都以换行符结束。每个示例都重新打开文件。read 返回字符串 a 换行 b 换行；readline 只返回第一行的字符串 a 换行；readlines 返回含两行字符串的列表。</desc>
+      <text x="24" y="30" font-size="18" font-weight="700" fill="#0369a1">同一个 data.txt：三种读法，三种结果</text>
+      <rect x="24" y="75" width="148" height="168" rx="10" fill="#fff" stroke="#cbd5e1"/>
+      <path d="M34 75H162Q172 75 172 85V116H24V85Q24 75 34 75Z" fill="#e0f2fe"/>
+      <path d="M24 116H172" fill="none" stroke="#cbd5e1"/>
+      <text x="98" y="102" text-anchor="middle" font-size="15" font-weight="700">自拟 data.txt</text>
+      <text x="98" y="157" text-anchor="middle" font-size="18">a\n</text><text x="98" y="205" text-anchor="middle" font-size="18">b\n</text>
+      <text x="24" y="280" font-size="15">两行均含换行符</text>
+      <text x="24" y="307" font-size="15">每次都从开头读</text>
+      <text x="225" y="92" font-size="17" font-weight="700" fill="#0369a1">read()</text>
+      <rect x="350" y="61" width="286" height="50" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
+      <text x="493" y="93" text-anchor="middle" font-size="17">"a\nb\n"</text>
+      <text x="225" y="135" font-size="15">str：从当前位置读到末尾</text>
+      <text x="225" y="182" font-size="17" font-weight="700" fill="#0369a1">readline()</text>
+      <rect x="350" y="151" width="286" height="50" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+      <text x="493" y="183" text-anchor="middle" font-size="17">"a\n"</text>
+      <text x="225" y="225" font-size="15">str：只读一行，若有换行则保留</text>
+      <text x="225" y="272" font-size="17" font-weight="700" fill="#0369a1">readlines()</text>
+      <rect x="350" y="241" width="286" height="50" rx="8" fill="#f0fdfa" stroke="#5eead4"/>
+      <text x="493" y="273" text-anchor="middle" font-size="17">["a\n", "b\n"]</text>
+      <text x="225" y="315" font-size="15">list：各行字符串组成的列表</text>
+    </svg>
+    <div class="cap">图中写出的 <code>\n</code> 表示换行符。三个例子均重新打开文件作比较；若在同一个文件对象上连续调用，读取位置会继续向后移动。</div>
+  </div>
+  <div class="fig ch7-figure" id="ch7-cursor-figure">
+    <svg class="ch7-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="410" viewBox="0 0 660 410" role="img" aria-labelledby="ch7-cursor-title ch7-cursor-desc" font-size="16" fill="#334155">
+      <title id="ch7-cursor-title">连续 readline 调用与文件读取位置</title>
+      <desc id="ch7-cursor-desc">同一个打开的 data.txt 包含 a 换行和 b 换行。第一次 readline 返回 a 换行，下一次从 b 开始；第二次返回 b 换行，位置到文件末尾；第三次返回空字符串。for line in f 也从当前位置逐行读到文件末尾，seek(0) 或重新打开文件可回到开头。</desc>
+      <text x="24" y="30" font-size="18" font-weight="700" fill="#0369a1">连续读取：读过的内容不会自动再读一遍</text>
+      <text x="24" y="112">文件顺序</text>
+      <text x="270" y="65" text-anchor="middle" font-size="15">第 1 行</text><text x="450" y="65" text-anchor="middle" font-size="15">第 2 行</text>
+      <rect x="180" y="80" width="180" height="50" rx="8" fill="#e0f2fe" stroke="#7dd3fc"/>
+      <rect x="360" y="80" width="180" height="50" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+      <path d="M270 80V130 M450 80V130" fill="none" stroke="#cbd5e1"/>
+      <g text-anchor="middle" font-size="18"><text x="225" y="112">a</text><text x="315" y="112">\n</text><text x="405" y="112">b</text><text x="495" y="112">\n</text></g>
+      <text x="570" y="112" font-size="15">末尾</text>
+      <text x="24" y="160">同一个打开的文件，连续调用：</text>
+      <g font-size="15" fill="#64748b"><text x="24" y="191">调用</text><text x="295" y="191">返回值</text><text x="440" y="191">下一次从哪里读</text></g>
+      <text x="24" y="225">第 1 次 readline()</text><text x="295" y="225" font-weight="700" fill="#0369a1">"a\n"</text><text x="440" y="225">从 b 开始</text>
+      <text x="24" y="267">第 2 次 readline()</text><text x="295" y="267" font-weight="700" fill="#0e7490">"b\n"</text><text x="440" y="267">已到文件末尾</text>
+      <text x="24" y="309">第 3 次 readline()</text><text x="295" y="309" font-weight="700">""</text><text x="440" y="309">仍在文件末尾</text>
+      <path d="M24 331H636" fill="none" stroke="#e2e8f0"/>
+      <text x="24" y="360" font-size="15">for line in f：从当前位置逐行读取，直到文件末尾。</text>
+      <text x="24" y="390" font-size="15">重新从头读：f.seek(0)，或重新打开文件。</text>
+    </svg>
+    <div class="cap">空行通常返回 <code>"\n"</code>，文件末尾返回 <code>""</code>，两者不同。最后一行若没有换行符，<code>readline()</code> 不会替它补上。</div>
+  </div>
 </div>
 
 <h2 class="section" id="s4">四、写文件与 with 语句</h2>
@@ -96,9 +151,9 @@ f.close()
   <div class="kd"><span class="lvl d">综合应用</span> 写入。</div>
   <pre class="py"><span class="kw">with</span> <span class="st">open</span>(<span class="st">"out.txt"</span>, <span class="st">"w"</span>, encoding=<span class="st">"utf-8"</span>) <span class="kw">as</span> f:
     f.write(<span class="st">"第一行\n"</span>)       <span class="cm"># write 不会自动换行，需自己加 \n</span>
-    f.writelines([<span class="st">"a\n"</span>, <span class="st">"b\n"</span>])</pre>
+    f.writelines([<span class="st">"a\n"</span>, <span class="st">"b\n"</span>]) <span class="cm"># writelines 也不会自动加换行</span></pre>
   <b>with</b> 的好处：代码块结束<b>自动 close</b>，即使中途异常也保证关闭，推荐替代手写 close。<br>
-  <b>文件定位</b>：<code>tell()</code> 当前指针位置、二进制模式下 <code>seek(n)</code> 定位到第 n 字节；文本模式应使用 <code>tell()</code> 返回的位置或允许的零偏移定位、<code>flush()</code> 刷新缓冲。
+  <b>文件定位</b>：<code>tell()</code> 返回当前位置；二进制模式下 <code>seek(n)</code> 定位到距开头 n 字节的位置。文本模式应使用 <code>tell()</code> 返回的位置或允许的零偏移定位，如 <code>seek(0)</code> 回到开头。<code>flush()</code> 用于刷新写入缓冲，不是定位方法。
 </div>
 
 <h2 class="section" id="s5">五、数据维度：一维 / 二维 / 高维</h2>

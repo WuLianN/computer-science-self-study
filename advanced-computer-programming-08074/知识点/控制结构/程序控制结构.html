@@ -23,6 +23,10 @@
   pre.py .cm{color:#94a3b8}
   pre.py .kw{color:#7dd3fc}
   pre.py .st{color:#86efac}
+  .control-exception-figure{margin:16px 0;min-width:0}
+  .control-exception-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .control-exception-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  @media print{.control-exception-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -82,7 +86,7 @@
 <span class="kw">else</span>:               g = <span class="st">"D"</span></pre>
   <ul>
     <li>条件后面必须有<b>冒号 <code>:</code></b>，分支体靠<b>缩进</b>区分。</li>
-    <li>任何非零数、非空对象作条件都视为 <b>True</b>；0、空串、空列表为 False。</li>
+    <li>常见内置类型中，非零数、非空容器作条件视为 <b>True</b>；0、<code>None</code>、空串、空列表等为 False。</li>
     <li>三目写法：<code>大 if 条件 else 小</code>，如 <code>m = a if a&gt;b else b</code>（取较大值）。</li>
   </ul>
 </div>
@@ -93,7 +97,7 @@
   <div class="tscroll"><table class="law">
     <tr><th>循环</th><th>语法</th><th>适用</th></tr>
     <tr><td class="nm">while</td><td><code>while 条件: 循环体</code></td><td>次数未知、靠条件控制</td></tr>
-    <tr><td class="nm">for</td><td><code>for 变量 in 序列: 循环体</code></td><td>遍历序列 / 已知次数（配 range）</td></tr>
+    <tr><td class="nm">for</td><td><code>for 变量 in 可迭代对象: 循环体</code></td><td>遍历元素 / 已知次数（配 range）</td></tr>
   </table></div>
   <pre class="py"><span class="cm"># while：累加 1~100</span>
 s, i = 0, 1
@@ -101,7 +105,7 @@ s, i = 0, 1
     s += i
     i += 1
 
-<span class="cm"># for：等价写法</span>
+<span class="cm"># for：同样累加 1~100（循环结束后的 i 值与上例不同）</span>
 s = 0
 <span class="kw">for</span> i <span class="kw">in</span> <span class="st">range</span>(1, 101):   <span class="cm"># 1..100</span>
     s += i
@@ -118,12 +122,12 @@ s = 0
   <div class="kd"><span class="lvl c">简单应用</span> break、continue、else 语句在循环中的使用。</div>
   <div class="tscroll"><table class="law">
     <tr><th>关键字</th><th>作用</th></tr>
-    <tr><td class="nm">break</td><td><b>立即跳出整个循环</b>（离开循环体，执行循环后面的语句）</td></tr>
+    <tr><td class="nm">break</td><td><b>立即退出所在的最内层循环</b>；多重循环中不会一次退出所有层，且跳过该层循环的 else</td></tr>
     <tr><td class="nm">continue</td><td>跳过<b>本次</b>循环体剩余语句，进入下一次迭代</td></tr>
-    <tr><td class="nm">循环的 else</td><td>循环<b>正常结束（没有被 break）</b>时才执行 else 块；被 break 打断则不执行</td></tr>
+    <tr><td class="nm">循环的 else</td><td><b>for 迭代耗尽或 while 条件变假</b>时执行，循环体一次也没执行也可能进入 else；被 break 打断则不执行</td></tr>
   </table></div>
   <pre class="py"><span class="kw">for</span> i <span class="kw">in</span> <span class="st">range</span>(1, 6):
-    <span class="kw">if</span> i == 3: <span class="kw">break</span>       <span class="cm"># 到 3 就整个退出 → 只打印 1 2</span>
+    <span class="kw">if</span> i == 3: <span class="kw">break</span>       <span class="cm"># 到 3 就退出当前循环 → 只打印 1 2</span>
     <span class="kw">print</span>(i)
 
 <span class="kw">for</span> i <span class="kw">in</span> <span class="st">range</span>(1, 6):
@@ -134,46 +138,94 @@ s = 0
 <h2 class="section" id="s5">五、异常处理 try…except</h2>
 <div class="rule">
   <div class="kd"><span class="lvl a">识记</span> 异常的分类；<span class="lvl c">简单应用</span> try…except / else / finally。</div>
-  <b>异常</b>是运行时发生的错误（如除零、类型错、文件找不到），不处理就程序崩溃。四种写法层层加强：
-  <pre class="py"><span class="cm"># ① 基本：捕获异常</span>
+  <b>异常</b>是运行时发生的错误（如除零、类型错、文件找不到）；未被捕获时通常会终止程序并显示回溯。下面用完整形式对照四个子句：
+  <pre class="py"><span class="cm"># 完整形式：捕获异常，并区分正常路径与清理操作</span>
 <span class="kw">try</span>:
     x = <span class="st">int</span>(<span class="st">input</span>(<span class="st">"输入："</span>))
     <span class="kw">print</span>(10 / x)
 <span class="kw">except</span> <span class="st">ValueError</span>:        <span class="cm"># 转换失败</span>
-    <span class="kw">print</span>(<span class="st">"不是数字"</span>)
+    <span class="kw">print</span>(<span class="st">"不是整数"</span>)
 <span class="kw">except</span> <span class="st">ZeroDivisionError</span>:  <span class="cm"># 除零</span>
     <span class="kw">print</span>(<span class="st">"不能除 0"</span>)
-<span class="kw">else</span>:                      <span class="cm"># 没出异常才执行</span>
+<span class="kw">else</span>:                      <span class="cm"># try 正常执行完才执行</span>
     <span class="kw">print</span>(<span class="st">"成功"</span>)
-<span class="kw">finally</span>:                   <span class="cm"># 无论如何都执行（常做收尾/关文件）</span>
+<span class="kw">finally</span>:                   <span class="cm"># 离开该结构前执行（常做收尾/关文件）</span>
     <span class="kw">print</span>(<span class="st">"结束"</span>)</pre>
-  <div class="th">主动抛异常用 <code>raise</code>；常见异常类型：<code>ZeroDivisionError、ValueError、TypeError、IndexError、FileNotFoundError、KeyError</code>。</div>
+  <div class="fig control-exception-figure" id="ch3-exception-figure">
+    <svg class="control-exception-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="430" viewBox="0 0 660 430" role="img" aria-labelledby="ch3-exception-title ch3-exception-desc" font-size="16" fill="#334155">
+      <title id="ch3-exception-title">同一段异常处理代码的三条执行路径</title>
+      <desc id="ch3-exception-desc">输入字符串 2 时，int 转换成功，10 除以 2 打印 5.0，try 正常完成后进入 else 打印成功。输入 0 时，除法引发 ZeroDivisionError，匹配 except 后打印不能除 0，不进入 else。输入 abc 时，int 转换引发 ValueError，匹配 except 后打印不是整数，不进入 else。三条路径最后都执行 finally，打印结束。</desc>
+      <defs>
+        <marker id="ch3-exception-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#0891b2"/></marker>
+      </defs>
+      <text x="20" y="30" font-size="18" font-weight="700" fill="#0e7490">同一段 try 代码，输入不同，走不同路径</text>
+      <rect x="20" y="57" width="190" height="47" rx="9" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="115" y="87" text-anchor="middle" font-size="17" font-weight="700">输入 "2"</text>
+      <rect x="235" y="57" width="190" height="47" rx="9" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="330" y="87" text-anchor="middle" font-size="17" font-weight="700">输入 "0"</text>
+      <rect x="450" y="57" width="190" height="47" rx="9" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="545" y="87" text-anchor="middle" font-size="17" font-weight="700">输入 "abc"</text>
+      <path d="M115 104V121" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <path d="M330 104V121" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <path d="M545 104V121" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <rect x="20" y="129" width="190" height="90" rx="9" fill="#fff" stroke="#cbd5e1"/>
+      <text x="115" y="158" text-anchor="middle" font-size="17">10 / 2 → 5.0</text>
+      <text x="115" y="188" text-anchor="middle" font-size="15" fill="#0e7490">try 正常完成</text>
+      <rect x="235" y="129" width="190" height="90" rx="9" fill="#fff" stroke="#cbd5e1"/>
+      <text x="330" y="158" text-anchor="middle" font-size="17">10 / 0</text>
+      <text x="330" y="188" text-anchor="middle" font-size="15" fill="#4338ca">ZeroDivisionError</text>
+      <rect x="450" y="129" width="190" height="90" rx="9" fill="#fff" stroke="#cbd5e1"/>
+      <text x="545" y="158" text-anchor="middle" font-size="17">int('abc')</text>
+      <text x="545" y="188" text-anchor="middle" font-size="16" fill="#4338ca">ValueError</text>
+      <path d="M115 219V233" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <path d="M330 219V233" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <path d="M545 219V233" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <rect x="20" y="241" width="190" height="86" rx="9" fill="#ecfeff" stroke="#67e8f9"/>
+      <text x="115" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#0e7490">else</text>
+      <text x="115" y="303" text-anchor="middle" font-size="16">打印“成功”</text>
+      <rect x="235" y="241" width="190" height="86" rx="9" fill="#eef2ff" stroke="#a5b4fc"/>
+      <text x="330" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#4338ca">except</text>
+      <text x="330" y="303" text-anchor="middle" font-size="16">打印“不能除 0”</text>
+      <rect x="450" y="241" width="190" height="86" rx="9" fill="#eef2ff" stroke="#a5b4fc"/>
+      <text x="545" y="269" text-anchor="middle" font-size="18" font-weight="700" fill="#4338ca">except</text>
+      <text x="545" y="303" text-anchor="middle" font-size="16">打印“不是整数”</text>
+      <path d="M115 327V362" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <path d="M330 327V362" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <path d="M545 327V362" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ch3-exception-arrow)"/>
+      <rect x="20" y="370" width="620" height="44" rx="9" fill="#ecfeff" stroke="#67e8f9"/>
+      <text x="330" y="399" text-anchor="middle" font-size="17" font-weight="700" fill="#0e7490">finally：三条路径都打印“结束”</text>
+    </svg>
+    <div class="cap">图中只对照上方代码的三种输入；异常被捕获后不会再执行 else。参见 <a class="inline" href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">Python 官方文档：异常处理</a>。</div>
+  </div>
+  <div class="th"><code>except</code> 只处理匹配的异常；<code>else</code> 只在 try 正常执行完后运行。没有匹配的处理分支时，执行 finally 后异常仍会向外传播。主动抛异常用 <code>raise</code>；常见类型：<code>ZeroDivisionError、ValueError、TypeError、IndexError、FileNotFoundError、KeyError</code>。</div>
 </div>
 
 <h2 class="section" id="s6">六、典型设计题套路</h2>
 <div class="rule">
-  考纲"简单设计题"样例：<b>输出 1000 以内所有完数</b>（完数=各因子之和等于自身，如 28=1+2+4+7+14）。这是"循环 + 求因子 + 判断"的标准组合：
-  <pre class="py"><span class="kw">for</span> n <span class="kw">in</span> <span class="st">range</span>(2, 1000):
+  考纲"简单设计题"样例：<b>输出 1000 以内所有完数的个数</b>（完数是所有正真因子之和等于自身的正整数，真因子不含自身；如 28=1+2+4+7+14）。这是"循环 + 求因子 + 判断 + 计数"的标准组合：
+  <pre class="py">count = 0
+<span class="kw">for</span> n <span class="kw">in</span> <span class="st">range</span>(2, 1001):
     s = 0
     <span class="kw">for</span> i <span class="kw">in</span> <span class="st">range</span>(1, n):        <span class="cm"># 找真因子</span>
         <span class="kw">if</span> n % i == 0:
             s += i
     <span class="kw">if</span> s == n:
-        <span class="kw">print</span>(n)                <span class="cm"># 6 28 496</span></pre>
-  <b>可复用套路：</b>① 素数判断（内层试除到 √n）；② 水仙角/完数（拆位或求因子）；③ 累加累乘、计数；④ 穷举（百钱买百鸡）。都是"for 循环 + if 判断 + 计数器/累加器"。
+        count += 1
+<span class="kw">print</span>(count)                   <span class="cm"># 3：6、28、496 这三个完数</span></pre>
+  <b>可复用套路：</b>① 素数判断（内层试除到 √n）；② 水仙花数/完数（拆位或求因子）；③ 累加累乘、计数；④ 穷举（百钱买百鸡）。都是"for 循环 + if 判断 + 计数器/累加器"。
 </div>
 
 <h2 class="section" id="s7">七、本章速记小结</h2>
 <div class="note">
-  <b>答题硬规则：</b>条件/循环行末的<b>冒号别漏</b>、循环体<b>缩进要对</b>、Python <b>没有 do-while</b>、没有 switch（多分支用 if-elif-else）。<br>
-  <b>三个易混：</b>break 退整个循环、continue 跳本次、else 在"没被 break"时执行。<br>
-  <b>异常四段式：</b>try（冒险做）→ except（出错补救）→ else（没出错才做）→ finally（一定做）。
+  <b>答题硬规则：</b>条件/循环行末的<b>冒号别漏</b>、循环体<b>缩进要对</b>、Python <b>没有 do-while 语句</b>；本章多分支用 if-elif-else。<br>
+  <b>三个易混：</b>break 退最内层循环、continue 跳本次、循环 else 在迭代耗尽或条件变假时执行，break 会跳过它。<br>
+  <b>异常四段式：</b>try（尝试执行）→ except（匹配异常才处理）/ else（try 正常完成才执行）→ finally（离开结构前清理）。
 </div>
 
 <h2 class="section" id="s8">八、本章真题呼应（2026.4 + 2026.1 广东卷）</h2>
 <div class="rule"><div style="font-weight:700;color:var(--brand);margin:2px 0 6px">▸ 2026.4 卷 · 本章呼应 6 题</div><div class="tscroll"><table class="law qtab">
   <tr><th>题号</th><th>题型·答案/分值</th><th>考点一句话</th></tr>
-  <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q16">第 16 题</a></td><td>选择 · 答案 A</td><td><code>not E</code> 等价于 <code>E==0</code></td></tr>
+  <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q16">第 16 题</a></td><td>选择 · 答案 A</td><td>题设 <b>E 为整数</b>，因此 <code>not E</code> 等价于 <code>E==0</code>；不要推广到所有对象</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q17">第 17 题</a></td><td>选择 · 答案 B</td><td><code>if -1:</code> 非 0 即真→打印 Hi</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q18">第 18 题</a></td><td>选择 · 答案 D</td><td>if-elif-else 只能执行一个分支</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q19">第 19 题</a></td><td>选择 · 答案 C</td><td>流程图菱形框 = 判断</td></tr>
@@ -184,7 +236,7 @@ s = 0
 <div class="tscroll"><table class="law qtab">
   <tr><th>题号</th><th>题型·答案</th><th>考点一句话</th></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q16">第 16 题</a></td><td>选择 · 答案 A</td><td><code>k=10;while k:</code> 递减到 0，循环体执行 10 次</td></tr>
-  <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q17">第 17 题</a></td><td>选择 · 答案 D</td><td><code>break</code> 结束整个循环、<code>continue</code> 只结束本次</td></tr>
+  <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q17">第 17 题</a></td><td>选择 · 答案 D</td><td><code>break</code> 退出所在最内层循环、<code>continue</code> 跳过本次剩余语句</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q18">第 18 题</a></td><td>选择 · 答案 C</td><td>循环<b>正常结束（未 break）</b>才执行 else 子句</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q26">第 26 题</a></td><td>设计</td><td>倒序 <code>range(200,0,-1)</code>+break 找最大 9 倍数→198</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q27">第 27 题</a></td><td>设计</td><td>累乘 <code>fact</code> 递推求 0!+1!+…+n!（n=3→10）</td></tr>

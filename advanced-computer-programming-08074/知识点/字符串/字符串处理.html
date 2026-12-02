@@ -23,6 +23,10 @@
   pre.py .cm{color:#94a3b8}
   pre.py .kw{color:#7dd3fc}
   pre.py .st{color:#86efac}
+  .ch6-figure{margin:16px 0;min-width:0}
+  .ch6-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .ch6-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  @media print{.ch6-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -68,9 +72,9 @@
   <div class="kd"><span class="lvl a">识记</span> 常见转义字符的含义。</div>
   <div class="tscroll"><table class="law">
     <tr><th>转义符</th><th>含义</th><th>转义符</th><th>含义</th></tr>
-    <tr><td class="nm"><code>\\n</code></td><td>换行</td><td class="nm"><code>\\t</code></td><td>制表符 Tab</td></tr>
-    <tr><td class="nm"><code>\\\\</code></td><td>反斜杠本身</td><td class="nm"><code>\\'</code></td><td>单引号</td></tr>
-    <tr><td class="nm"><code>\\"</code></td><td>双引号</td><td class="nm"><code>\\r</code></td><td>回车</td></tr>
+    <tr><td class="nm"><code>\n</code></td><td>换行</td><td class="nm"><code>\t</code></td><td>制表符 Tab</td></tr>
+    <tr><td class="nm"><code>\\</code></td><td>反斜杠本身</td><td class="nm"><code>\'</code></td><td>单引号</td></tr>
+    <tr><td class="nm"><code>\"</code></td><td>双引号</td><td class="nm"><code>\r</code></td><td>回车</td></tr>
   </table></div>
 </div>
 
@@ -85,6 +89,26 @@
 <span class="kw">print</span>(s[1])          <span class="cm"># e（下标从 0）</span>
 <span class="kw">print</span>(s[1:4])        <span class="cm"># ell（切片含头不含尾）</span>
 <span class="kw">print</span>(s[::-1])       <span class="cm"># olleH（反转）</span></pre>
+  <div class="fig ch6-figure" id="ch6-index-figure">
+    <svg class="ch6-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="330" viewBox="0 0 660 330" role="img" aria-labelledby="ch6-slice-title ch6-slice-desc" font-size="16" fill="#334155">
+      <title id="ch6-slice-title">Hello 的下标、切片和反转</title>
+      <desc id="ch6-slice-desc">字符串 Hello 的正向下标是 0 到 4，倒数下标是负 5 到负 1。下标 1 的字符是 e；切片 1 到 4 取下标 1、2、3，不取下标 4，结果是 ell；步长为负 1 时倒序取出，得到 olleH。</desc>
+      <text x="24" y="30" font-size="18" font-weight="700" fill="#4f46e5">s = "Hello"：下标找字符，切片取一段</text>
+      <text x="24" y="78">正向下标</text><text x="24" y="128">字符</text><text x="24" y="178">倒数下标</text>
+      <rect x="190" y="92" width="350" height="56" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <rect x="260" y="92" width="210" height="56" fill="#e0e7ff"/>
+      <path d="M260 92V148 M330 92V148 M400 92V148 M470 92V148" fill="none" stroke="#cbd5e1"/>
+      <g text-anchor="middle">
+        <text x="225" y="78">0</text><text x="295" y="78">1</text><text x="365" y="78">2</text><text x="435" y="78">3</text><text x="505" y="78">4</text>
+        <text x="225" y="128" font-size="18">H</text><text x="295" y="128" font-size="18" font-weight="700" fill="#4338ca">e</text><text x="365" y="128" font-size="18" font-weight="700" fill="#4338ca">l</text><text x="435" y="128" font-size="18" font-weight="700" fill="#4338ca">l</text><text x="505" y="128" font-size="18">o</text>
+        <text x="225" y="178">-5</text><text x="295" y="178">-4</text><text x="365" y="178">-3</text><text x="435" y="178">-2</text><text x="505" y="178">-1</text>
+      </g>
+      <text x="24" y="225" font-weight="700">s[1] → "e"</text><text x="320" y="225">下标 1 是第 2 个字符</text>
+      <text x="24" y="265" font-weight="700" fill="#4338ca">s[1:4] → "ell"</text><text x="320" y="265">取下标 1、2、3，不取 4</text>
+      <text x="24" y="305" font-weight="700" fill="#0e7490">s[::-1] → "olleH"</text><text x="320" y="305">步长 -1，倒着取</text>
+    </svg>
+    <div class="cap">切片含起点、不含终点。图中着色的是 <code>s[1:4]</code> 取出的三个字符；切片不会修改原字符串。</div>
+  </div>
 </div>
 
 <h2 class="section" id="s4">四、字符串处理内置函数（领会）</h2>
@@ -99,19 +123,50 @@
   <div class="tscroll"><table class="law">
     <tr><th>用途</th><th>方法</th><th>例子</th></tr>
     <tr><td class="nm">拆分 / 连接</td><td><code>split(sep)</code> · <code>join(seq)</code></td><td><code>"a,b,c".split(",")→['a','b','c']</code>；<code>"-".join(['a','b'])→"a-b"</code></td></tr>
-    <tr><td class="nm">查找</td><td><code>find(sub)</code> · <code>count(sub)</code></td><td>find 返回下标（找不到 -1）；count 出现次数</td></tr>
+    <tr><td class="nm">查找</td><td><code>find(sub)</code> · <code>count(sub)</code></td><td>find 返回下标（找不到 -1）；count 统计不重叠出现次数</td></tr>
     <tr><td class="nm">替换</td><td><code>replace(old,new)</code></td><td><code>"aaa".replace("a","b")→"bbb"</code></td></tr>
-    <tr><td class="nm">测试串</td><td><code>startswith / endswith / isdigit / isalpha / isalnum</code></td><td>返回 True/False；isdigit 判是否全数字</td></tr>
-    <tr><td class="nm">去空白</td><td><code>strip() / lstrip() / rstrip()</code></td><td>strip 去两端空格（读文件行常用）</td></tr>
-    <tr><td class="nm">大小写</td><td><code>upper() / lower() / title() / swapcase()</code></td><td>全大写 / 全小写 / 每词首字母 / 大小写互换</td></tr>
+    <tr><td class="nm">测试串</td><td><code>startswith / endswith / isdigit / isdecimal / isalpha / isalnum</code></td><td>返回 True/False；isdigit 判非空且全为数字字符，十进制数字字符可用 isdecimal</td></tr>
+    <tr><td class="nm">去空白</td><td><code>strip() / lstrip() / rstrip()</code></td><td>默认去两端 / 左端 / 右端空白（包括空格、换行等），不去中间空白</td></tr>
+    <tr><td class="nm">大小写</td><td><code>upper() / lower() / title() / swapcase()</code></td><td>全大写 / 全小写 / 每词首字母大写、其余小写 / 大小写互换</td></tr>
     <tr><td class="nm">格式化</td><td><code>format()</code> · <code>f-string</code></td><td><code>f"{name}今年{age}岁"</code>（最常用）</td></tr>
+    <tr><td class="nm">字符映射</td><td><code>str.maketrans()</code> · <code>translate(映射表)</code></td><td>建立对应关系后，按字符映射生成新串；如 <code>"2025"→"二零二五"</code></td></tr>
   </table></div>
   <pre class="py">line = <span class="st">"  Apple, Banana  "</span>
 parts = line.strip().split(<span class="st">","</span>)     <span class="cm"># ['Apple', ' Banana']</span>
+<span class="kw">print</span>(<span class="st">"-"</span>.join(parts))            <span class="cm"># Apple- Banana（第二项开头仍有空格）</span>
 <span class="kw">print</span>(<span class="st">"2024"</span>.isdigit())            <span class="cm"># True</span>
 <span class="kw">print</span>(<span class="st">"hi"</span>.upper())                <span class="cm"># HI</span>
 name, age = <span class="st">"小明"</span>, 20
-<span class="kw">print</span>(<span class="st">f"</span>{name}<span class="st">今年</span>{age}<span class="st">岁"</span>)          <span class="cm"># f-string 格式化</span></pre>
+<span class="kw">print</span>(<span class="st">f"</span>{name}<span class="st">今年</span>{age}<span class="st">岁"</span>)          <span class="cm"># 小明今年20岁</span>
+table = str.maketrans(<span class="st">"0123456789"</span>, <span class="st">"零一二三四五六七八九"</span>)
+<span class="kw">print</span>(<span class="st">"2025"</span>.translate(table))       <span class="cm"># 二零二五</span></pre>
+  <div class="fig ch6-figure" id="ch6-split-figure">
+    <svg class="ch6-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="390" viewBox="0 0 660 390" role="img" aria-labelledby="ch6-split-title ch6-split-desc" font-size="16" fill="#334155">
+      <title id="ch6-split-title">strip、split 和 join 各做哪一步</title>
+      <desc id="ch6-split-desc">原字符串在 Apple 前后共有外侧空格，逗号后还有一个空格。strip 只去两端空白，split 以逗号拆分，得到 Apple 和开头有一个空格的 Banana。用短横线 join 后得到 Apple- Banana。图中圆点表示空格，不是原字符串的点号。</desc>
+      <defs><marker id="ch6-split-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#4f46e5"/></marker></defs>
+      <text x="24" y="30" font-size="18" font-weight="700" fill="#4f46e5">拆分与连接：逗号后面的空格仍然保留</text>
+      <text x="24" y="59" font-size="15">图中 · 表示一个空格，不是字符串中的点号</text>
+      <text x="24" y="108">原字符串 line</text>
+      <rect x="250" y="79" width="386" height="46" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="443" y="108" text-anchor="middle">"··Apple,·Banana··"</text>
+      <path d="M443 127V143" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ch6-split-arrow)"/>
+      <text x="24" y="178" font-weight="700">line.strip()</text>
+      <rect x="250" y="149" width="386" height="46" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+      <text x="443" y="178" text-anchor="middle">"Apple,·Banana"</text>
+      <path d="M443 197V213" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ch6-split-arrow)"/>
+      <text x="24" y="252" font-weight="700">...split(",")</text>
+      <rect x="250" y="219" width="176" height="56" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+      <rect x="442" y="219" width="194" height="56" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+      <text x="338" y="253" text-anchor="middle">"Apple"</text><text x="539" y="253" text-anchor="middle" font-weight="700" fill="#0e7490">"·Banana"</text>
+      <path d="M443 277V299" fill="none" stroke="#4f46e5" stroke-width="1.5" marker-end="url(#ch6-split-arrow)"/>
+      <text x="24" y="334" font-weight="700">"-".join(parts)</text>
+      <rect x="250" y="305" width="386" height="46" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+      <text x="443" y="334" text-anchor="middle" font-weight="700" fill="#0e7490">"Apple-·Banana"</text>
+      <text x="24" y="380" font-size="15">strip 去两端空白；split(",") 按逗号拆分；join 用指定分隔符连接。</text>
+    </svg>
+    <div class="cap"><code>parts</code> 的第二项是 <code>" Banana"</code>，开头仍有空格。若需去掉每一项两端的空白，还要分别对各项调用 <code>strip()</code>。</div>
+  </div>
 </div>
 
 <h2 class="section" id="s6">六、本章速记小结</h2>
@@ -134,7 +189,7 @@ name, age = <span class="st">"小明"</span>, 20
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q11">第 11 题</a></td><td>选择 · 答案 D</td><td>字符串 × 整数 = 把该串重复 n 次</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q28">第 28 题</a></td><td>设计</td><td>逐字符 <code>isdecimal()</code> + 映射表把十进制数字换成中文数字（二零二五年五月二日）</td></tr>
 </table></div>
-  📌 字符串相关考点在本卷占 <b>17 分</b>（选择 1 + 两道设计题各 8），<code>find / replace / split / join / format</code> 是每道设计题的必经之路，第五节方法表要能默写。　⚠️ 正则（6.3）不考，别超纲。
+  📌 上述 <b>2026.4 卷</b> 相关题目按题面分值合计 <b>17 分</b>（选择 1 + 两道设计题各 8；第 14 题题面疑点见链接）。<code>find / replace / split / join / format</code> 要分清用途和返回值。　⚠️ 正则（6.3）不考，别超纲。
 </div>
 
 <div class="gotos plain" aria-label="上下章节切换">

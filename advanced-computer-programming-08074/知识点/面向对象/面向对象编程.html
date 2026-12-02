@@ -70,13 +70,13 @@
     <tr><td class="nm">继承</td><td>子类复用父类的属性与方法，可扩展新功能</td></tr>
     <tr><td class="nm">多态</td><td>同一方法名，不同对象调用产生不同行为</td></tr>
   </table></div>
-  <div class="note">📝 <b>简答模板（面向对象和面向过程的区别）：</b>面向过程自顶向下、逐步分解为函数调用，性能高但缺少复用；面向对象以对象为单位、有<b>封装、继承、多态</b>，更易维护、复用、扩展，可读性好、适合大型程序。</div>
+  <div class="note">📝 <b>简答模板（面向对象和面向过程的区别）：</b>面向过程以步骤和函数为中心，自顶向下逐步分解任务，也可以复用函数；面向对象以对象为单位，结合<b>封装、继承、多态</b>组织数据和行为，便于维护、复用与扩展。执行效率取决于算法和具体实现，不能仅按这两种编程方式判断高低。</div>
 </div>
 
 <h2 class="section" id="s2">二、类与实例、构造方法 __init__ ⭐</h2>
 <div class="rule">
   <div class="kd"><span class="lvl b">领会</span> 类的定义方法、构造方法、实例创建与访问方法。</div>
-  <pre class="py"><span class="kw">class</span> Student:                 <span class="cm"># 类名大写开头</span>
+  <pre class="py"><span class="kw">class</span> Student:                 <span class="cm"># 类名首字母大写是常用命名约定</span>
     school = <span class="st">"示例学校"</span>           <span class="cm"># 类属性，见第三节</span>
     <span class="kw">def</span> __init__(self, name, age):   <span class="cm"># 构造方法，创建实例时自动调用</span>
         self.name = name          <span class="cm"># 实例属性</span>
@@ -98,10 +98,10 @@ t = Student(<span class="st">"小红"</span>, 19)         <span class="cm"># 同
 <span class="kw">print</span>(s.intro())               <span class="cm"># 调用方法</span></pre>
   <ul>
     <li><code>__init__</code> 是<b>构造方法</b>，创建对象时<b>自动执行</b>，用来初始化属性。</li>
-    <li><code>self</code> 代表<b>实例对象本身</b>，是方法的第一个参数；调用时不用手动传。</li>
+    <li><code>self</code> 代表<b>实例对象本身</b>，是实例方法的第一个参数；通过实例调用方法时自动传入。</li>
     <li>对象的结构 = <b>属性（数据） + 方法（行为）</b>。</li>
   </ul>
-<div class="fig oop-figure">
+<div class="fig oop-figure" id="oop-class-instance-figure">
   <svg class="oop-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="440" viewBox="0 0 660 440" role="img" aria-labelledby="oop-instances-title oop-instances-desc" font-size="16" fill="#334155">
     <title id="oop-instances-title">同一个 Student 类，创建两个不同实例</title>
     <desc id="oop-instances-desc">Student 类定义初始化方法和 intro 方法。s = Student('小明',20) 与 t = Student('小红',19) 分别创建实例，并自动调用初始化方法。执行初始化或实例方法时，self 代表当前实例。s 的姓名、年龄是小明、20，t 的姓名、年龄是小红、19。调用 s.intro() 时，self 对应 s 指向的实例。</desc>
@@ -140,7 +140,7 @@ t = Student(<span class="st">"小红"</span>, 19)         <span class="cm"># 同
   <div class="kd"><span class="lvl c">简单应用</span> 类属性成员定义、实例属性访问、实例方法。</div>
   <div class="tscroll"><table class="law">
     <tr><th>成员</th><th>定义位置</th><th>归属</th></tr>
-    <tr><td class="nm">实例属性</td><td><code>__init__</code> 里 <code>self.x=…</code></td><td>每个对象各有一份</td></tr>
+    <tr><td class="nm">实例属性</td><td><code>self.x=…</code>（常在 <code>__init__</code> 中初始化）</td><td>每个对象各有一份</td></tr>
     <tr><td class="nm">类属性</td><td>类体内直接 <code>x=…</code></td><td>保存在类中，实例默认<b>共享读取</b></td></tr>
     <tr><td class="nm">实例方法</td><td>第一个参数是 <code>self</code></td><td>操作本对象数据</td></tr>
   </table></div>
@@ -379,7 +379,7 @@ a = Account(100)
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q24">第 24 题</a></td><td>简答</td><td>实例方法第一个形参 <code>self</code>：指向调用实例、自动绑定</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考08074《计算机高级程序设计》真题/真题详解.html#q31">第 31 题</a></td><td>设计</td><td>Book 为基类，Novel/Textbook 为同级子类：<code>__init__</code>·<code>class Novel(Book)</code>·<code>super()</code></td></tr>
 </table></div>
-  ⚠️ 子类构造里漏写 <code>super().__init__(species, age)</code> 则属性未初始化，直接丢分。
+  ⚠️ 若子类重写 <code>__init__</code>，而 <code>species、age</code> 由父类初始化，应调用 <code>super().__init__(species, age)</code> 或自行完成相应初始化。子类没有重写 <code>__init__</code> 时，会继承父类的初始化方法。
 </div>
 
 <div class="gotos plain" aria-label="上下章节切换">

@@ -24,6 +24,10 @@
   pre.py .kw{color:#7dd3fc}
   pre.py .st{color:#86efac}
   pre.out{background:#f8fafc;border:1px dashed #94a3b8;border-radius:8px;padding:8px 12px;font-family:Consolas,Monaco,monospace;font-size:13px;margin:6px 0;color:#0f172a;white-space:pre;overflow-x:auto}
+  .intro-import-figure{margin:16px 0;min-width:0}
+  .intro-import-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .intro-import-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  @media print{.intro-import-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -70,10 +74,10 @@
   <div class="kd"><span class="lvl a">识记</span> IDLE 中 Python 程序的运行方式。</div>
   <b>高级语言的两种翻译/执行方式：</b>
   <ol class="steps" style="margin:8px 0 8px 1.4em;padding:0">
-    <li><b>编译执行</b>：一次性把整个源程序翻译成目标代码再运行（C 语言属此类，先生成 .exe）。</li>
-    <li><b>解释执行</b>：逐行读入、逐行翻译执行，不生成独立目标文件。<b>Python 是解释型语言</b>。</li>
+    <li><b>编译执行</b>：先把源程序翻译成目标代码，再运行（如 C 语言通常先编译、链接，再执行）。</li>
+    <li><b>解释执行</b>：由解释器执行程序，不要求先生成独立的机器码可执行文件。<b>Python 通常归为解释型语言</b>；常见的 CPython 实现会先编译为字节码，再由解释器执行。</li>
   </ol>
-  <div class="th">Python 程序支持<b>两种运行方式</b>：① <b>交互式</b>（在 REPL/IDLE 提示符 <code>&gt;&gt;&gt;</code> 下逐句输入立即看得果）；② <b>脚本式</b>（写成 <code>.py</code> 文件，整体运行）。</div>
+  <div class="th">Python 程序支持<b>两种运行方式</b>：① <b>交互式</b>（在 REPL/IDLE 提示符 <code>&gt;&gt;&gt;</code> 下逐句输入，立即看结果）；② <b>脚本式</b>（写成 <code>.py</code> 文件，整体运行）。</div>
   <pre class="py"><span class="cm"># 交互式：>>> 后输入，回车立即出结果</span>
 <span class="kw">&gt;&gt;&gt;</span> print(1 + 2)
 3
@@ -85,7 +89,7 @@
   <div class="kd"><span class="lvl b">领会</span> 注释、标识符、关键字、强制缩进、多行语句、同一行执行多条语句。</div>
   <div class="tscroll"><table class="law">
     <tr><th>规则</th><th>要点（背这几条就够）</th></tr>
-    <tr><td class="nm">注释</td><td>单行用 <code>#</code>；多行/文档注释用三引号 <code>'''…'''</code> 或 <code>"""…"""</code>。</td></tr>
+    <tr><td class="nm">注释</td><td>真正的注释用 <code>#</code>。三引号 <code>'''…'''</code> 或 <code>"""…"""</code> 界定可跨行字符串；放在模块、类、函数开头时可作文档字符串。学习资料常称单独的三引号字符串为“多行注释”，但它仍是字符串。</td></tr>
     <tr><td class="nm">标识符（变量名）</td><td>由<b>字母、数字、下划线</b>组成，<b>不能以数字开头</b>，<b>区分大小写</b>，不能用关键字。</td></tr>
     <tr><td class="nm">关键字</td><td>系统保留、有专门含义、不能作标识符（如 <code>if for while def class return import True None</code>）。可用 <code>import keyword; print(keyword.kwlist)</code> 查看全部。</td></tr>
     <tr><td class="nm">强制缩进</td><td>用缩进表示语句块（相当于 C 的 <code>{}</code>）。<b>同一层级缩进必须一致</b>，推荐 4 个空格。缩进错误会报 <code>IndentationError</code>。</td></tr>
@@ -99,24 +103,50 @@ _abc = 3      <span class="cm"># ✓ 合法（下划线开头可以）</span>
 if  = 5       <span class="cm"># ✗ if 是关键字</span>
 a*b = 2       <span class="cm"># ✗ 含非法字符 *</span>
 
-<span class="cm"># 强制缩进：if 块内三句必须同缩进</span>
+<span class="cm"># 强制缩进：if 块内两句必须同缩进</span>
 <span class="kw">if</span> sum2 &gt; 5:
     print(<span class="st">"大"</span>)
     x = sum2 * 2</pre>
-  <div class="note">📌 考纲题型举例里就有："下列正确的变量名是（）A.2sum B.if C.sum2 D.a*b" —— 答案 <b>C. sum2</b>。记忆口诀：<b>字母下划线开头、不用关键字、不混大小写</b>。</div>
+  <div class="note">📌 考纲题型举例里就有："下列正确的变量名是（）A.2sum B.if C.sum2 D.a*b" —— 答案 <b>C. sum2</b>。记忆口诀：<b>字母下划线开头、不用关键字、大小写有区别</b>。</div>
 </div>
 
 <h2 class="section" id="s4">四、Python 模块与扩展库</h2>
 <div class="rule">
   <div class="kd"><span class="lvl a">识记</span> 模块的概念、扩展库安装；<span class="lvl b">领会</span> 模块的导入和使用。</div>
-  <b>模块（module）</b>：一个 <code>.py</code> 文件就是一节模块，把函数、变量、类组织起来便于<b>复用</b>。分标准库模块（随 Python 安装即有）和第三方扩展库（需额外安装）。
+  <b>模块（module）</b>：可以把一个 <code>.py</code> 文件组织为模块，将函数、变量、类放在一起便于<b>复用</b>。常用模块分标准库模块（随 Python 提供）和第三方扩展库（需额外安装），也可以自己编写模块。
   <pre class="py"><span class="cm"># 三种导入方式</span>
 <span class="kw">import</span> math                <span class="cm"># 用 math.sqrt(x)</span>
 <span class="kw">from</span> math <span class="kw">import</span> sqrt      <span class="cm"># 直接用 sqrt(x)</span>
-<span class="kw">from</span> math <span class="kw">import</span> *         <span class="cm"># 导入全部成员（不推荐）</span>
+<span class="kw">from</span> math <span class="kw">import</span> *         <span class="cm"># 导入公开成员（不推荐，易重名）</span>
 
 <span class="cm"># 安装第三方扩展库：在命令行（不是 IDLE 里）用 pip</span>
 <span class="cm"># pip install 库名      例：pip install numpy</span></pre>
+  <div class="fig intro-import-figure" id="ch1-import-figure">
+    <svg class="intro-import-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="310" viewBox="0 0 660 310" role="img" aria-labelledby="ch1-import-title ch1-import-desc" font-size="16" fill="#334155">
+      <title id="ch1-import-title">两种导入方式，对应两种调用写法</title>
+      <desc id="ch1-import-desc">import math 导入模块名称 math，因此用 math.sqrt(16) 调用函数。from math import sqrt 直接导入成员名称 sqrt，因此可以写 sqrt(16)。两种写法调用同一个平方根函数，结果都是 4.0。</desc>
+      <defs>
+        <marker id="ch1-import-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#0284c7"/></marker>
+      </defs>
+      <text x="20" y="30" font-size="18" font-weight="700" fill="#0369a1">模块导入：名称写法要和导入方式匹配</text>
+      <rect x="20" y="65" width="260" height="77" rx="10" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="150" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#0369a1">import math</text>
+      <text x="150" y="124" text-anchor="middle" font-size="15">导入模块名 math</text>
+      <path d="M280 104H325" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#ch1-import-arrow)"/>
+      <rect x="334" y="65" width="306" height="77" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="487" y="96" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">math.sqrt(16)</text>
+      <text x="487" y="124" text-anchor="middle" font-size="15">模块名.成员名</text>
+      <rect x="20" y="180" width="260" height="77" rx="10" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="150" y="211" text-anchor="middle" font-size="17" font-weight="700" fill="#0369a1">from math import sqrt</text>
+      <text x="150" y="239" text-anchor="middle" font-size="15">直接导入成员名 sqrt</text>
+      <path d="M280 219H325" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#ch1-import-arrow)"/>
+      <rect x="334" y="180" width="306" height="77" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+      <text x="487" y="211" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">sqrt(16)</text>
+      <text x="487" y="239" text-anchor="middle" font-size="15">直接使用已导入的成员名</text>
+      <text x="20" y="294">两条写法调用同一函数，结果都是 4.0。</text>
+    </svg>
+    <div class="cap">先看当前作用域导入了哪个名称，再决定是否加模块名前缀。参见 <a class="inline" href="https://docs.python.org/3/tutorial/modules.html">Python 官方文档：模块</a>。</div>
+  </div>
 </div>
 
 <h2 class="section" id="s5">五、math 模块与 random 模块</h2>
@@ -125,10 +155,10 @@ a*b = 2       <span class="cm"># ✗ 含非法字符 *</span>
   <div class="tscroll"><table class="law">
     <tr><th>math 模块</th><th>作用</th><th>random 模块</th><th>作用</th></tr>
     <tr><td class="nm"><code>math.sqrt(x)</code></td><td>开平方</td><td class="nm"><code>random.random()</code></td><td>返回 [0,1) 的随机浮点数</td></tr>
-    <tr><td class="nm"><code>math.pow(x,y)</code></td><td>x 的 y 次方</td><td class="nm"><code>randint(a,b)</code></td><td>[a,b] 闭区间随机整数</td></tr>
-    <tr><td class="nm"><code>math.ceil(x)</code></td><td>向上取整</td><td class="nm"><code>choice(seq)</code></td><td>从序列随机取一个元素</td></tr>
-    <tr><td class="nm"><code>math.floor(x)</code></td><td>向下取整</td><td class="nm"><code>shuffle(x)</code></td><td>原地打乱列表</td></tr>
-    <tr><td class="nm"><code>math.pi / math.e</code></td><td>常量 π / e</td><td class="nm"><code>uniform(a,b)</code></td><td>[a,b] 随机浮点数</td></tr>
+    <tr><td class="nm"><code>math.pow(x,y)</code></td><td>x 的 y 次方</td><td class="nm"><code>random.randint(a,b)</code></td><td>[a,b] 闭区间随机整数</td></tr>
+    <tr><td class="nm"><code>math.ceil(x)</code></td><td>向上取整</td><td class="nm"><code>random.choice(seq)</code></td><td>从非空序列随机取一个元素</td></tr>
+    <tr><td class="nm"><code>math.floor(x)</code></td><td>向下取整</td><td class="nm"><code>random.shuffle(x)</code></td><td>原地打乱列表，返回 None</td></tr>
+    <tr><td class="nm"><code>math.pi / math.e</code></td><td>常量 π / e</td><td class="nm"><code>random.uniform(a,b)</code></td><td>a 到 b 之间的随机浮点数；端点 b 能否取到受浮点舍入影响</td></tr>
   </table></div>
   <pre class="py"><span class="kw">import</span> math, random
 print(math.sqrt(16))       <span class="cm"># 4.0</span>
@@ -147,9 +177,9 @@ print(random.randint(1,6)) <span class="cm"># 1~6 的随机整数（掷骰子）
   <tr><th>题号</th><th>题型·答案/分值</th><th>考点一句话</th></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q1">第 1 题</a></td><td>选择 · 答案 B</td><td>Python 支持<b>命令式</b>与<b>函数式</b>两种编程范式（另有三项均错）</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q2">第 2 题</a></td><td>选择 · 答案 D</td><td>语言按层次分三类：机器 / 汇编 / 高级</td></tr>
-  <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q3">第 3 题</a></td><td>选择 · 答案 B</td><td>单行注释 <code>#</code>，多行注释三引号</td></tr>
+  <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q3">第 3 题</a></td><td>选择 · 答案 B</td><td>单行注释 <code>#</code>；题目所称“多行注释”用三引号，严格说是多行字符串</td></tr>
   <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q5">第 5 题</a></td><td>选择 · 答案 B</td><td>第三方包需 <code>pip install</code> 安装后才能用（标准库才自带）</td></tr>
-  <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q21">第 21 题</a></td><td>简答 · 6 分</td><td>高级语言须<b>翻译</b>后执行；背「解释＝逐句翻译不保存 vs 编译＝整体翻译出目标程序」</td></tr>
+  <tr><td class="q"><a class="qref" href="../../广东2026年4月自考08074《计算机高级程序设计》真题/真题详解.html#q21">第 21 题</a></td><td>简答 · 6 分</td><td>高级语言须<b>翻译</b>后执行；区分“由解释器执行”与“先编译成目标代码再运行”，不要把 CPython 的字节码缓存误认成独立机器码程序</td></tr>
 </table></div>
 <div style="font-weight:700;color:var(--brand);margin:14px 0 6px">▸ 2026.1 卷 · 本章呼应 4 题</div>
 <div class="tscroll"><table class="law qtab">
