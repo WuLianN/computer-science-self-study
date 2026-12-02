@@ -23,6 +23,10 @@
   pre.py .cm{color:#94a3b8}
   pre.py .kw{color:#7dd3fc}
   pre.py .st{color:#86efac}
+  .oop-figure{margin:16px 0;min-width:0}
+  .oop-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:inherit}
+  .oop-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  @media print{.oop-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -73,13 +77,23 @@
 <div class="rule">
   <div class="kd"><span class="lvl b">领会</span> 类的定义方法、构造方法、实例创建与访问方法。</div>
   <pre class="py"><span class="kw">class</span> Student:                 <span class="cm"># 类名大写开头</span>
+    school = <span class="st">"示例学校"</span>           <span class="cm"># 类属性，见第三节</span>
     <span class="kw">def</span> __init__(self, name, age):   <span class="cm"># 构造方法，创建实例时自动调用</span>
         self.name = name          <span class="cm"># 实例属性</span>
         self.age = age
     <span class="kw">def</span> intro(self):              <span class="cm"># 实例方法</span>
         <span class="kw">return</span> <span class="st">f"我叫</span>{self.name}<span class="st">，</span>{self.age}<span class="st">岁"</span>
 
+    <span class="kw">@classmethod</span>                  <span class="cm"># 类方法，见第四节</span>
+    <span class="kw">def</span> get_school(cls):
+        <span class="kw">return</span> cls.school
+
+    <span class="kw">@staticmethod</span>                 <span class="cm"># 静态方法，见第四节</span>
+    <span class="kw">def</span> is_adult(age):
+        <span class="kw">return</span> age &gt;= 18
+
 s = Student(<span class="st">"小明"</span>, 20)         <span class="cm"># 创建实例（实例化），self 不用传</span>
+t = Student(<span class="st">"小红"</span>, 19)         <span class="cm"># 同一个类，再创建一个实例</span>
 <span class="kw">print</span>(s.name)                  <span class="cm"># 访问属性 → 小明</span>
 <span class="kw">print</span>(s.intro())               <span class="cm"># 调用方法</span></pre>
   <ul>
@@ -87,6 +101,38 @@ s = Student(<span class="st">"小明"</span>, 20)         <span class="cm"># 创
     <li><code>self</code> 代表<b>实例对象本身</b>，是方法的第一个参数；调用时不用手动传。</li>
     <li>对象的结构 = <b>属性（数据） + 方法（行为）</b>。</li>
   </ul>
+<div class="fig oop-figure">
+  <svg class="oop-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="440" viewBox="0 0 660 440" role="img" aria-labelledby="oop-instances-title oop-instances-desc" font-size="16" fill="#334155">
+    <title id="oop-instances-title">同一个 Student 类，创建两个不同实例</title>
+    <desc id="oop-instances-desc">Student 类定义初始化方法和 intro 方法。s = Student('小明',20) 与 t = Student('小红',19) 分别创建实例，并自动调用初始化方法。执行初始化或实例方法时，self 代表当前实例。s 的姓名、年龄是小明、20，t 的姓名、年龄是小红、19。调用 s.intro() 时，self 对应 s 指向的实例。</desc>
+    <defs>
+      <marker id="oop-instances-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0L8 4L0 8Z" fill="#1d4ed8"/>
+      </marker>
+    </defs>
+    <rect x="180" y="14" width="300" height="70" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="330" y="43" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Student 类：共同的模板</text>
+    <text x="330" y="69" text-anchor="middle">定义 __init__、intro 等方法</text>
+    <path d="M330 84V103 M170 119V103H490V119" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="170" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">s = Student("小明", 20)</text>
+    <text x="490" y="143" text-anchor="middle" font-size="17" font-weight="700" fill="#0e7490">t = Student("小红", 19)</text>
+    <text x="170" y="173" text-anchor="middle" font-size="15">自动执行 __init__，初始化属性</text>
+    <text x="490" y="173" text-anchor="middle" font-size="15">自动执行 __init__，初始化属性</text>
+    <path d="M170 183V207" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-instances-arrow)"/>
+    <path d="M490 183V207" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-instances-arrow)"/>
+    <rect x="35" y="216" width="270" height="126" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="170" y="245" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">s 指向的实例</text>
+    <text x="170" y="281" text-anchor="middle">name = "小明"</text>
+    <text x="170" y="313" text-anchor="middle">age = 20</text>
+    <rect x="355" y="216" width="270" height="126" rx="12" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="490" y="245" text-anchor="middle" font-size="18" font-weight="700" fill="#0e7490">t 指向的实例</text>
+    <text x="490" y="281" text-anchor="middle">name = "小红"</text>
+    <text x="490" y="313" text-anchor="middle">age = 19</text>
+    <text x="330" y="378" text-anchor="middle" font-weight="700" fill="#1d4ed8">self 表示当前实例；两次初始化操作的是两个不同对象。</text>
+    <text x="330" y="415" text-anchor="middle">s.intro() 可理解为 Student.intro(s)：实例 s 自动传给 self。</text>
+  </svg>
+  <div class="cap">调用类创建实例时，先创建对象，再自动执行 <code>__init__</code> 初始化属性。调用 <code>s.intro()</code> 时，<code>self</code> 对应 <code>s</code> 指向的对象。<small>宽图显示不全时，可在图内左右滑动。</small></div>
+</div>
 </div>
 
 <h2 class="section" id="s3">三、对象成员：属性与方法</h2>
@@ -95,19 +141,51 @@ s = Student(<span class="st">"小明"</span>, 20)         <span class="cm"># 创
   <div class="tscroll"><table class="law">
     <tr><th>成员</th><th>定义位置</th><th>归属</th></tr>
     <tr><td class="nm">实例属性</td><td><code>__init__</code> 里 <code>self.x=…</code></td><td>每个对象各有一份</td></tr>
-    <tr><td class="nm">类属性</td><td>类体内直接 <code>x=…</code></td><td>所有对象<b>共享</b></td></tr>
+    <tr><td class="nm">类属性</td><td>类体内直接 <code>x=…</code></td><td>保存在类中，实例默认<b>共享读取</b></td></tr>
     <tr><td class="nm">实例方法</td><td>第一个参数是 <code>self</code></td><td>操作本对象数据</td></tr>
   </table></div>
+<pre class="py"><span class="kw">print</span>(s.name, t.name)       <span class="cm"># 小明 小红：各自的实例属性</span>
+<span class="kw">print</span>(s.school, t.school)   <span class="cm"># 示例学校 示例学校：读取同一个类属性</span></pre>
+<div class="fig oop-figure">
+  <svg class="oop-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="380" viewBox="0 0 660 380" role="img" aria-labelledby="oop-attributes-title oop-attributes-desc" font-size="16" fill="#334155">
+    <title id="oop-attributes-title">实例属性各有一份，类属性在类中保存</title>
+    <desc id="oop-attributes-desc">Student 类中定义类属性 school，值为示例学校。s 实例的 name 是小明、age 是 20，t 实例的 name 是小红、age 是 19，各自保存自己的实例属性。两个实例自身都没有 school 属性，读取 s.school 或 t.school 时，都会到 Student 类中查找同一份类属性。</desc>
+    <defs>
+      <marker id="oop-attributes-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0L8 4L0 8Z" fill="#1d4ed8"/>
+      </marker>
+    </defs>
+    <rect x="165" y="18" width="330" height="86" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="330" y="49" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">Student 类：类属性在这里</text>
+    <text x="330" y="82" text-anchor="middle" font-size="18">school = "示例学校"</text>
+    <path d="M165 177L255 109" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-attributes-arrow)"/>
+    <path d="M495 177L405 109" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-attributes-arrow)"/>
+    <text x="100" y="137" text-anchor="middle" font-size="15" fill="#1d4ed8">向类中查找</text>
+    <text x="560" y="137" text-anchor="middle" font-size="15" fill="#1d4ed8">向类中查找</text>
+    <rect x="35" y="185" width="260" height="110" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="165" y="214" text-anchor="middle" font-size="18" font-weight="700" fill="#1d4ed8">s 实例：自己的属性</text>
+    <text x="165" y="249" text-anchor="middle">name = "小明"</text>
+    <text x="165" y="278" text-anchor="middle">age = 20</text>
+    <rect x="365" y="185" width="260" height="110" rx="12" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="495" y="214" text-anchor="middle" font-size="18" font-weight="700" fill="#0e7490">t 实例：自己的属性</text>
+    <text x="495" y="249" text-anchor="middle">name = "小红"</text>
+    <text x="495" y="278" text-anchor="middle">age = 19</text>
+    <text x="165" y="329" text-anchor="middle" font-size="17" fill="#1d4ed8">s.school → "示例学校"</text>
+    <text x="495" y="329" text-anchor="middle" font-size="17" fill="#0e7490">t.school → "示例学校"</text>
+    <text x="330" y="365" text-anchor="middle">name、age 各自保存；school 默认共享读取。</text>
+  </svg>
+  <div class="cap">两个实例各有自己的姓名、年龄。读取 <code>school</code> 时，实例自身没有该属性，就继续到类中查找。<small>若给 <code>s.school</code> 单独赋值，会创建同名实例属性，遮蔽类属性；不会改变 <code>t.school</code>。</small></div>
+</div>
 </div>
 
 <h2 class="section" id="s4">四、公有私有、类方法/静态方法</h2>
 <div class="rule">
   <div class="kd"><span class="lvl a">识记</span> 私有方法与公有方法；<span class="lvl b">领会</span> 类方法、静态方法。</div>
   <ul>
-    <li><b>私有成员</b>：名字前加<b>双下划线 <code>__</code></b>（如 <code>__score</code>），外部不能直接访问——这就是<b>封装</b>。要读写就提供公有方法（getter/setter）。</li>
+    <li><b>私有成员</b>：名字以<b>双下划线 <code>__</code> 开头、但不以双下划线结尾</b>（如 <code>__score</code>），外部不能按原名直接访问，是<b>封装</b>的一种实现方式。要读写就提供公有方法（getter/setter）。</li>
     <li><b>公有成员</b>：普通名字，外部可访问。</li>
     <li><b>类方法</b> <code>@classmethod</code>：第一个参数是类 <code>cls</code>，操作类属性。</li>
-    <li><b>静态方法</b> <code>@staticmethod</code>：不带 self/cls，只是逻辑上归到类里，不用实例数据。</li>
+    <li><b>静态方法</b> <code>@staticmethod</code>：不自动接收 self/cls，可以有普通参数；逻辑上归到类里，本例用传入的年龄判断是否成年。</li>
   </ul>
   <pre class="py"><span class="kw">class</span> Account:
     <span class="kw">def</span> __init__(self, bal):
@@ -117,6 +195,97 @@ s = Student(<span class="st">"小明"</span>, 20)         <span class="cm"># 创
 a = Account(100)
 <span class="kw">print</span>(a.get_balance())     <span class="cm"># ✓ 100</span>
 <span class="cm"># print(a.__balance)       # ✗ 私有，外部报错</span></pre>
+<div class="fig oop-figure">
+  <svg class="oop-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="380" viewBox="0 0 660 380" role="img" aria-labelledby="oop-encap-title oop-encap-desc" font-family="Microsoft YaHei, PingFang SC, system-ui, sans-serif" font-size="16" fill="#334155">
+    <title id="oop-encap-title">通过公有方法读取 Account 的内部属性</title>
+    <desc id="oop-encap-desc">a = Account(100) 创建实例 a。调用 a.get_balance() 进入公有方法，方法读取类内写作 self.__balance 的属性，返回 100。直接使用 a.__balance 按这个名称查找属性，会引发 AttributeError。本例的 __balance 会触发名称改写，用于避免意外访问。</desc>
+    <defs>
+      <marker id="oop-encap-arrow-call" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#1d4ed8"/>
+      </marker>
+      <marker id="oop-encap-arrow-return" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0 L8 4 L0 8 Z" fill="#0891b2"/>
+      </marker>
+    </defs>
+    <text x="22" y="30" font-size="18" font-weight="700" fill="#1d4ed8">a = Account(100)</text>
+    <rect x="258" y="57" width="380" height="169" rx="14" fill="#f0f9ff" stroke="#94a3b8"/>
+    <text x="278" y="82" font-size="16" font-weight="700" fill="#1d4ed8">对象 a（Account 实例）</text>
+    <rect x="22" y="101" width="200" height="76" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="122" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">a.get_balance()</text>
+    <text x="122" y="156" text-anchor="middle" font-size="15">调用公有方法</text>
+    <path d="M222 139 H267" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#oop-encap-arrow-call)"/>
+    <rect x="275" y="101" width="165" height="76" rx="10" fill="#fff" stroke="#93c5fd"/>
+    <text x="357" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#1d4ed8">get_balance()</text>
+    <text x="357" y="156" text-anchor="middle" font-size="15">公有方法</text>
+    <path d="M440 139 H481" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#oop-encap-arrow-call)"/>
+    <text x="464" y="120" text-anchor="middle" font-size="15" fill="#1d4ed8">读取</text>
+    <rect x="489" y="101" width="132" height="76" rx="10" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="555" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#0e7490">__balance</text>
+    <text x="555" y="157" text-anchor="middle" font-size="18" font-weight="700" fill="#0e7490">100</text>
+    <text x="555" y="203" text-anchor="middle" font-size="15" fill="#64748b">内部属性</text>
+    <path d="M357 177 V252 H122 V185" fill="none" stroke="#0891b2" stroke-width="2" marker-end="url(#oop-encap-arrow-return)"/>
+    <text x="240" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#0e7490">返回 100</text>
+    <rect x="22" y="290" width="616" height="72" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="40" y="318" font-size="17" font-weight="700" fill="#1d4ed8">a.__balance</text>
+    <text x="255" y="318" font-size="17" font-weight="700">→ AttributeError</text>
+    <text x="40" y="345" font-size="15">按 __balance 这个名称直接访问，会找不到该属性。</text>
+  </svg>
+  <div class="cap">通过公有方法读取内部属性。本例的 <code>__balance</code> 会触发名称改写，用于避免意外访问；<code>__init__</code> 这类前后都有双下划线的名称是特殊方法。</div>
+</div>
+  <p><b>用第二节 Student 类中的三个方法对照：</b></p>
+  <pre class="py"><span class="kw">print</span>(s.intro())                <span class="cm"># 我叫小明，20岁：self 是 s</span>
+<span class="kw">print</span>(Student.get_school())     <span class="cm"># 示例学校：cls 是 Student</span>
+<span class="kw">print</span>(Student.is_adult(20))     <span class="cm"># True：普通参数 age 接收 20</span></pre>
+<div class="fig oop-figure">
+  <svg class="oop-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="470" viewBox="0 0 660 470" role="img" aria-labelledby="oop-methods-title oop-methods-desc" font-family="Microsoft YaHei, PingFang SC, system-ui, sans-serif" font-size="16" fill="#334155">
+    <title id="oop-methods-title">实例方法、类方法、静态方法：调用时的参数绑定</title>
+    <desc id="oop-methods-desc">设 s 为 Student('小明',20)，Student.school 为示例学校。调用 s.intro() 时，实例 s 自动绑定为 self，本例读取 self.name 和 self.age。调用 Student.get_school() 时，Student 类自动绑定为 cls，本例读取 cls.school。调用 Student.is_adult(20) 时，只把显式实参 20 传给 age，本例判断 20 大于等于 18，返回 True；静态方法不自动接收 self 或 cls，但可以有普通参数。</desc>
+    <defs>
+      <marker id="oop-methods-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+        <path d="M0 0L8 4L0 8Z" fill="#1d4ed8"/>
+      </marker>
+    </defs>
+    <text x="24" y="31" font-size="18" font-weight="700" fill="#1d4ed8">三类方法：调用时自动传入什么？</text>
+
+    <text x="24" y="67" font-size="17" font-weight="700" fill="#1d4ed8">实例方法</text>
+    <text x="24" y="96" font-size="15">def intro(self)</text>
+    <text x="24" y="130" font-weight="700" fill="#1d4ed8">s.intro()</text>
+    <path d="M255 116H278" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-methods-arrow)"/>
+    <rect x="287" y="87" width="167" height="56" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="370" y="108" text-anchor="middle" font-size="15">自动传入</text>
+    <text x="370" y="132" text-anchor="middle" font-size="17" font-weight="700" fill="#1d4ed8">self = s</text>
+    <path d="M459 116H479" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-methods-arrow)"/>
+    <text x="493" y="103" font-size="15">读取 self.name</text>
+    <text x="493" y="130" font-size="15">和 self.age</text>
+    <path d="M24 181H636" fill="none" stroke="#e2e8f0"/>
+
+    <text x="24" y="199" font-size="17" font-weight="700" fill="#1d4ed8">类方法 @classmethod</text>
+    <text x="24" y="228" font-size="15">def get_school(cls)</text>
+    <text x="24" y="262" font-weight="700" fill="#1d4ed8">Student.get_school()</text>
+    <path d="M255 248H278" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-methods-arrow)"/>
+    <rect x="287" y="219" width="167" height="56" rx="9" fill="#eff6ff" stroke="#93c5fd"/>
+    <text x="370" y="240" text-anchor="middle" font-size="15">自动传入</text>
+    <text x="370" y="264" text-anchor="middle" font-weight="700" fill="#1d4ed8">cls = Student</text>
+    <path d="M459 248H479" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-methods-arrow)"/>
+    <text x="493" y="235" font-size="15">读取 cls.school</text>
+    <text x="493" y="262" font-size="15" fill="#1d4ed8">“示例学校”</text>
+    <path d="M24 313H636" fill="none" stroke="#e2e8f0"/>
+
+    <text x="24" y="331" font-size="17" font-weight="700" fill="#0e7490">静态方法 @staticmethod</text>
+    <text x="24" y="360" font-size="15">def is_adult(age)</text>
+    <text x="24" y="394" font-weight="700" fill="#0e7490">Student.is_adult(20)</text>
+    <path d="M255 380H278" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-methods-arrow)"/>
+    <rect x="287" y="351" width="167" height="56" rx="9" fill="#ecfeff" stroke="#67e8f9"/>
+    <text x="370" y="372" text-anchor="middle" font-size="15">只传显式实参</text>
+    <text x="370" y="396" text-anchor="middle" font-size="17" font-weight="700" fill="#0e7490">age = 20</text>
+    <path d="M459 380H479" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#oop-methods-arrow)"/>
+    <text x="493" y="367" font-size="15">20 &gt;= 18</text>
+    <text x="493" y="394" font-size="17" font-weight="700" fill="#0e7490">True</text>
+
+    <text x="24" y="454" font-size="15">静态方法可以有参数；它不会自动接收 self 或 cls。</text>
+  </svg>
+  <div class="cap">实例方法自动绑定调用它的实例，类方法自动绑定类；静态方法不自动绑定实例或类，普通参数按调用传入。图中读取属性和判断年龄的行为，分别对应本页三个示例方法的实现。</div>
+</div>
 </div>
 
 <h2 class="section" id="s5">五、继承与方法重写</h2>
@@ -136,6 +305,50 @@ a = Account(100)
 <div class="rule">
   <div class="kd"><span class="lvl a">识记</span> 多态概念、常用重载（特殊）方法。</div>
   <b>多态：</b>不同类的对象有同名方法，调用时按对象实际类型执行——配合继承自然实现。<br>
+  <pre class="py"><span class="kw">class</span> Cat(Animal):          <span class="cm"># 在第五节基础上补一个同级子类</span>
+    <span class="kw">def</span> speak(self):
+        <span class="kw">return</span> <span class="st">"喵喵"</span>
+
+<span class="kw">for</span> pet <span class="kw">in</span> (Dog(), Cat()):
+    <span class="kw">print</span>(pet.speak())      <span class="cm"># 同一句调用，依次输出：汪汪、喵喵</span></pre>
+<div class="fig oop-figure">
+    <svg class="oop-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="490" viewBox="0 0 660 490" role="img" aria-labelledby="oop-inherit-title oop-inherit-desc" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="16">
+      <title id="oop-inherit-title">继承、方法重写与多态：Animal、Dog 和 Cat</title>
+      <desc id="oop-inherit-desc">上方为 Animal 父类，下方的 Dog 和 Cat 是同级子类，连接线标明继承关系。Animal 的 speak 方法返回省略号；Dog 重新定义同名方法，返回汪汪；Cat 重新定义同名方法，返回喵喵，这叫重写。下半部分对 Dog 对象与 Cat 对象使用同一句 pet.speak()，分别返回汪汪与喵喵；同一调用按实际对象执行不同的方法，这叫多态。</desc>
+      <rect width="660" height="490" fill="#fff"/>
+
+      <rect x="230" y="14" width="200" height="84" rx="12" fill="#eff6ff" stroke="#cbd5e1"/>
+      <text x="330" y="44" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="700">Animal（父类）</text>
+      <text x="330" y="76" text-anchor="middle" fill="#334155" font-family="Consolas, 'Cascadia Mono', monospace">speak() → '…'</text>
+
+      <path d="M330 98V116 M168 142V116H492V142" fill="none" stroke="#94a3b8" stroke-width="2"/>
+      <text x="224" y="136" text-anchor="middle" fill="#475569">继承</text>
+      <text x="436" y="136" text-anchor="middle" fill="#475569">继承</text>
+
+      <rect x="36" y="142" width="264" height="90" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="168" y="174" text-anchor="middle" fill="#1d4ed8" font-size="18" font-weight="700">Dog（子类）</text>
+      <text x="168" y="208" text-anchor="middle" fill="#1d4ed8" font-family="Consolas, 'Cascadia Mono', monospace">speak() → '汪汪'</text>
+      <rect x="360" y="142" width="264" height="90" rx="12" fill="#ecfeff" stroke="#0891b2"/>
+      <text x="492" y="174" text-anchor="middle" fill="#0e7490" font-size="18" font-weight="700">Cat（子类）</text>
+      <text x="492" y="208" text-anchor="middle" fill="#0e7490" font-family="Consolas, 'Cascadia Mono', monospace">speak() → '喵喵'</text>
+
+      <text x="330" y="260" text-anchor="middle" fill="#334155">重写：子类重新定义父类的同名方法 speak()</text>
+      <line x1="36" y1="280" x2="624" y2="280" stroke="#e2e8f0"/>
+      <text x="330" y="310" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="700">同一句调用：pet.speak()</text>
+
+      <rect x="36" y="330" width="264" height="104" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="168" y="356" text-anchor="middle" fill="#334155">pet 是 Dog 对象</text>
+      <text x="168" y="386" text-anchor="middle" fill="#1d4ed8" font-family="Consolas, 'Cascadia Mono', monospace">pet.speak()</text>
+      <text x="168" y="416" text-anchor="middle" fill="#1d4ed8" font-weight="700">返回 '汪汪'</text>
+      <rect x="360" y="330" width="264" height="104" rx="12" fill="#ecfeff" stroke="#0891b2"/>
+      <text x="492" y="356" text-anchor="middle" fill="#334155">pet 是 Cat 对象</text>
+      <text x="492" y="386" text-anchor="middle" fill="#0e7490" font-family="Consolas, 'Cascadia Mono', monospace">pet.speak()</text>
+      <text x="492" y="416" text-anchor="middle" fill="#0e7490" font-weight="700">返回 '喵喵'</text>
+
+      <text x="330" y="470" text-anchor="middle" fill="#334155">多态：同一调用，按实际对象执行对应方法。</text>
+    </svg>
+    <div class="cap">Cat 是在上节 Dog 示例基础上补充的同级子类；两者都继承 Animal，并各自重写 <code>speak()</code>。</div>
+  </div>
   <b>常用特殊方法（双下划线 __xxx__）：</b>
   <div class="tscroll"><table class="law">
     <tr><th>特殊方法</th><th>触发时机</th></tr>
