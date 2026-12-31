@@ -140,7 +140,7 @@
     <tr><td class="nm">差</td><td><span class="m">R − S</span></td><td>属于 R 但<b>不属于</b> S</td><td><b>没借过书</b>的读者</td><td><span class="m">π<sub>借书证号</sub>(读者) − π<sub>借书证号</sub>(借阅)</span></td></tr>
     <tr><td class="nm">交</td><td><span class="m">R ∩ S</span></td><td>同时属于 R 与 S＝<span class="m">R − (R − S)</span></td><td>两条件<b>都满足</b></td><td><span class="m">R ∩ S</span></td></tr>
     <tr><td class="nm">笛卡尔积</td><td><span class="m">R × S</span></td><td>R 每个元组依次拼接 S 每个元组；结果<b>度=相加、基数=相乘</b></td><td>无条件全组合</td><td><span class="m">图书 × 借阅</span></td></tr>
-    <tr><td class="nm">θ 连接</td><td><span class="m">R ⋈<sub>A θ B</sub> S</span></td><td>先做 <span class="m">×</span>，再选<b>跨表属性满足关系运算 θ</b> 的元组</td><td>甲书比乙书便宜（两份图书关系分别更名为 A、B）</td><td><span class="m">A ⋈<sub>A.单价&lt;B.单价</sub> B</span></td></tr>
+    <tr><td class="nm">连接</td><td><span class="m">R ⋈<sub>A θ B</sub> S</span></td><td>先做 <span class="m">×</span>，再选<b>跨表属性满足关系运算 θ</b> 的元组</td><td>甲书比乙书便宜（两份图书关系分别更名为 A、B）</td><td><span class="m">A ⋈<sub>A.单价&lt;B.单价</sub> B</span></td></tr>
     <tr><td class="nm">除</td><td><span class="m">R ÷ S</span></td><td>找出与 S 中<b>全部</b>元组都有联系的 R 元组（答"所有/全部"就用它）</td><td><b>借遍了全部书</b>的读者</td><td><span class="m">π<sub>借书证号,条形码</sub>(借阅) ÷ π<sub>条形码</sub>(图书)</span></td></tr>
   </table></div>
   <div class="fig db-rel-figure" id="db-rel-select-figure">
