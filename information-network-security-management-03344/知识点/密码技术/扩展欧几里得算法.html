@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>03344 · 扩展欧几里得算法｜求 RSA 私钥 d 的通用解法</title>
+<meta name="description" content="信息与网络安全管理 03344 计算专题补充：扩展欧几里得算法求模逆元。从 RSA 的 e·d ≡ 1 (mod φ(n)) 出发，讲清 e·d + m·k = 1 的整数方程视角、欧几里得算法（辗转相除）与贝祖等式、递推公式 x = y₁、y = x₁ − q·y₁、四列表格手算法，并用 7d≡1 (mod 360) → d=103、13d≡1 (mod 60) → d=37（2026.1 广东卷第 33 题）、17d≡1 (mod 3120) → d=2753 三道例题逐步演示，附 Python 递归实现、pow(e,-1,m) 验算、易错点与考场策略。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261126b">
+<style>
+  header.hero{background:linear-gradient(135deg,#4f46e5,#0891b2)}
+  .lvl{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:0 8px;margin-right:6px;white-space:nowrap}
+  .lvl.a{background:#e0f2fe;color:#0369a1}
+  .lvl.b{background:#dcfce7;color:#15803d}
+  .lvl.c{background:#fef3c7;color:#b45309}
+  .lvl.d{background:#fce7f3;color:#be185d}
+  .fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:12px 0}
+  .fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+  .fig .cap{text-align:center;font-size:13px;color:var(--muted);margin-top:4px}
+  .calc{background:#f8fafc;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 10px 10px 0;padding:11px 15px;margin:11px 0;font-family:Consolas,"Cascadia Mono",Monaco,monospace;font-size:14px;line-height:1.9;overflow-x:auto}
+  .calc b{color:var(--brand)}
+  .calc .r{color:#b45309;font-weight:700}
+  .mono{font-family:Consolas,"Cascadia Mono",Monaco,monospace;font-size:14px;background:#f1f5f9;border-radius:4px;padding:1px 5px}
+  .eu{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  .eu th{background:var(--brand-soft);color:var(--brand);border:1px solid var(--line);padding:6px 8px;text-align:center}
+  .eu td{border:1px solid var(--line);padding:6px 8px;text-align:center;font-variant-numeric:tabular-nums;font-family:Consolas,"Cascadia Mono",Monaco,monospace}
+  .eu td.q{color:var(--muted)}
+  .eu td.y{color:#b45309;font-weight:700}
+  .eu td.x{color:#4338ca}
+  .eu tr.hit td{background:#fffbeb}
+  .eu tr.hit td.y{background:#fef3c7}
+  .eu tr.stop td{color:var(--muted)}
+  pre.code{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 15px;margin:11px 0;font-family:Consolas,"Cascadia Mono",Monaco,monospace;font-size:13.5px;line-height:1.7;overflow-x:auto}
+  pre.code .c{color:#94a3b8}
+  pre.code .k{color:#7dd3fc}
+  pre.code .s{color:#86efac}
+  .anim{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0}
+  .anim-h{font-weight:700;color:var(--brand);font-size:14.5px;margin-bottom:2px}
+  .anim-hint{font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.7}
+  .anim-hint i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 3px 0 6px;vertical-align:-1px}
+  .anim svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+  .anim .ghost{fill:#fff;stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+  .ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  button.btn{border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px;transition:.15s}
+  button.btn:hover{background:var(--brand);color:#fff}
+  .step-ind{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:2px}
+  .anim .status{margin-top:8px;font-size:13.5px;font-weight:600;color:var(--ink);min-height:20px}
+  .anim .log{margin-top:6px;font-size:13px;border-left:3px solid var(--line);padding:2px 0 2px 12px;color:var(--muted)}
+  .anim .log .ok{color:var(--ok);margin:3px 0}
+  /* 动画 SVG 内部 */
+  .anim svg text{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+  .anim .ttl{font-size:12px;fill:var(--muted);text-anchor:middle}
+  .anim .hcell{fill:var(--brand-soft);stroke:#c7d2fe;stroke-width:1}
+  .anim .hlabel{font-size:12px;font-weight:700;fill:#4338ca;text-anchor:middle}
+  .anim .cell{opacity:0;transition:opacity .32s ease}
+  .anim .cell.show{opacity:1}
+  .anim .crect{fill:#fff;stroke:var(--line);stroke-width:1;transition:fill .25s,stroke .25s,stroke-width .25s}
+  .anim .cell text{text-anchor:middle;font-size:16px;fill:var(--ink)}
+  .anim .cell .num{font-family:Consolas,"Cascadia Mono",Monaco,monospace;font-weight:700}
+  .anim .cell .cidx{font-size:12px;fill:#9ca3af}
+  .anim .cell .cq{font-size:14px;fill:#6b7280}
+  .anim .cell .cx{fill:#4338ca}
+  .anim .cell .cy{fill:#b45309}
+  .anim .cell.srcA .crect{fill:#eef2ff;stroke:#818cf8}
+  .anim .cell.srcB .crect{fill:#fffbeb;stroke:#f59e0b}
+  .anim .cell.target .crect{fill:#f0fdf4;stroke:#34d399}
+  .anim .cell.target.qnow .crect{fill:#fef3c7;stroke:#f59e0b}
+  .anim .cell.hit .crect{fill:#dcfce7;stroke:#15803d;stroke-width:2.2;animation:antPulse 1.2s ease-in-out infinite}
+  .anim .cell.hit text{fill:#166534}
+  @keyframes antPulse{0%,100%{fill:#dcfce7}50%{fill:#86efac}}
+  .anim .panelbox{margin-top:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:0 10px 10px 0;padding:9px 13px;font-size:13.5px;line-height:1.85}
+  .anim .panelbox .ln1{font-weight:700;color:var(--brand)}
+  .anim .panelbox .ln2{color:var(--ink);overflow-wrap:anywhere}
+  .anim .panelbox .ln3{color:#047857}
+  .anim .resbar{opacity:0;transition:opacity .35s}
+  .anim .resbar.show{opacity:1}
+  .anim .resbar rect{fill:#dcfce7;stroke:#15803d;stroke-width:1.6}
+  .anim .resbar text{font-size:13.5px;font-weight:700;fill:#166534;text-anchor:middle}
+  @media (max-width:640px){
+    .anim{padding:10px 10px}
+    .eu{font-size:13px}
+    .eu th,.eu td{padding:5px 3px}
+    pre.code{font-size:12.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>扩展欧几里得算法 · 求私钥 d 的通用解法</h1>
+  <p>RSA 密钥生成的最后一步是解 <b>e·d ≡ 1 (mod φ(n))</b>。p、q 很小时用"添倍数试探"就能撞出 d；一旦数字变大，就得靠<b>扩展欧几里得算法</b>——它在辗转相除求 gcd 的同时，顺手把逆元算出来，只需 O(log m) 步。</p>
+  <span class="pill">计算专题 · 第 4 章 RSA 延伸</span><span class="pill">前置：RSA 密钥生成第 ⑤ 步</span><span class="pill">方法：辗转相除 + 贝祖系数</span><span class="pill">3 道例题 + 手算表格</span>
+  <div class="gotos">
+    <a href="../../../index.html">🏠 首页</a>
+    <a href="../index.html">📚 知识点导航</a>
+    <a href="对称与公钥密码体制.html#s5">← 回第 4 章 RSA 计算</a>
+    <a href="../../考前抢分.html#rsa">🔥 考前抢分</a>
+  </div>
+</header>
+
+<div class="toc">
+  <div class="toc-h">专题目录</div>
+  <a href="#s1">一、它解决什么问题：RSA 里的乘法逆元</a>
+  <a href="#s2">二、前置：欧几里得算法（辗转相除）</a>
+  <a href="#s3">三、扩展欧几里得：同时求出贝祖系数 x、y</a>
+  <a href="#s4">四、手算表格法：r、q、x、y 一张表算到底</a>
+  <a href="#s5">五、例题一：7d ≡ 1 (mod 360)（考纲例）</a>
+  <a href="#s6">六、例题二：13d ≡ 1 (mod 60)（2026.1 真题）</a>
+  <a href="#s7">七、大数实例：17d ≡ 1 (mod 3120)</a>
+  <a href="#s8">八、代码实现与验算技巧</a>
+  <a href="#s9">九、易错点与考场策略</a>
+  <a href="#s10">十、速记小结</a>
+</div>
+
+<h2 class="section" id="s1">一、它解决什么问题：RSA 里的乘法逆元</h2>
+<div class="rule">
+  <div class="kd"><span class="lvl c">简单应用</span> 会用扩展欧几里得算法求<b>模逆元</b>——即解出 <span class="mono">e·d ≡ 1 (mod φ(n))</span> 中的 d（RSA 密钥生成第 ⑤ 步的通用解法）。</div>
+  <b>同余式 ⇄ 整数方程。</b>"e·d 除以 m 余 1"等价于"e·d − 1 是 m 的整数倍"，也就是存在某个整数 k 使
+  <div class="calc"><b>e·d ≡ 1 (mod m)</b>　⟺　存在整数 d、k，使　<b>e·d + m·k = 1</b>　（m = φ(n)）</div>
+  所以<b>求 d = 求方程 e·d + m·k = 1 里 d 的系数</b>，最后再对 m 取最小非负余数。换句话说，我们想找的是 <b>e 的系数</b>。
+  <div class="th"><b>为什么不总用"添倍数试探"？</b>试探法把式子改写成 <span class="mono">d = (1 + t·m) / e</span>，让 t = 1, 2, 3… 逐个试到整除为止。</div>
+  <div class="tscroll"><table class="law">
+    <tr><th>方法</th><th>做法</th><th>适用</th></tr>
+    <tr><td class="nm"><b>添倍数试探</b></td><td>枚举 t = 1, 2, 3…，找使 (1 + t·m) 能被 e 整除的 t</td><td>m、e 都是小数字时最快（如 7d ≡ 1 mod 360 试 2 次即中；60、13 要试到第 8 个倍数）；最坏要试到 t = e − 1，平均约 e/2 次——<b>e 一大就不现实</b></td></tr>
+    <tr><td class="nm"><b>扩展欧几里得</b></td><td>辗转相除，同时递推两个系数 x、y</td><td>任意大小；步数约 <b>O(log m)</b>，每步只有整除取商与减法，<b>且逐行可验算</b></td></tr>
+  </table></div>
+  <div class="note">🔑 一句话定位：<b>试探法是"猜 + 验"，扩展欧几里得是"算 + 证"</b>。自考真题给的 p、q、e 通常很小，试探法足够；本页是"数字变大时"的通用解法，也是理解"为什么逆元一定存在且唯一"的钥匙。</div>
+</div>
+
+<h2 class="section" id="s2">二、前置：欧几里得算法（辗转相除法）</h2>
+<div class="rule">
+  <b>欧几里得算法</b>用来求两个整数的最大公因数（gcd），依据一条等式：
+  <div class="calc"><b>gcd(a, b) = gcd(b, a mod b)</b>　　（a mod b = a 除以 b 的余数）</div>
+  反复"用大数除以小数取余"，<b>直到余数为 0</b>，此时<b>上一行的余数（也就是最后的除数）就是最大公因数</b>。
+  <div class="calc">
+    <b>【例 · 求 gcd(360, 7)】</b><br>
+    360 ÷ 7 = 51 …… 余 <span class="r">3</span>　　→　gcd(360, 7) = gcd(7, 3)<br>
+    &nbsp;&nbsp;7 ÷ 3 = 2 …… 余 <span class="r">1</span>　　→　gcd(7, 3) = gcd(3, 1)<br>
+    &nbsp;&nbsp;3 ÷ 1 = 3 …… 余 <span class="r">0</span>　　→　余数为 0，停！<b>gcd = 1</b>（上一行余数）
+  </div>
+  <div class="note">💡 为什么它快：每做一次除法，除数都严格变小（余数 &lt; 除数）；而且<b>每两步余数至少减半</b>——设相邻余数 rᵢ₋₁ &gt; rᵢ，下一步 rᵢ₊₁ = rᵢ₋₁ mod rᵢ：商 ≥ 2 时 rᵢ ≤ rᵢ₋₁/2；商 = 1 时 rᵢ₋₁ = rᵢ + rᵢ₊₁ 且 rᵢ₊₁ &lt; rᵢ，同样得 rᵢ₊₁ &lt; rᵢ₋₁/2。所以步数是<b>对数级 O(log a)</b>，哪怕几十位的大整数也只要百来步。这正是它比"逐个试除找公因数"高效的原因。</div>
+</div>
+
+<h2 class="section" id="s3">三、扩展欧几里得：同时求出贝祖系数 x、y</h2>
+<div class="rule">
+  <div class="th"><b>贝祖等式（裴蜀定理）：</b>对任意整数 a、b（不同时为 0），一定存在整数 <b>x、y</b>，使 <span class="mono">a·x + b·y = gcd(a, b)</span>。这两个系数 x、y 就叫<b>贝祖系数</b>。</div>
+  <b>扩展欧几里得算法</b>做的事：在辗转相除的每一步，把 x、y 也一起递推出来——<b>算术部分和欧几里得算法完全一样，只是多带两个系数列</b>。
+  <div class="th"><b>递推公式的推导（一行看懂）：</b></div>
+  <div class="calc">
+    设 a = q·b + r，即 r = a − q·b（q = ⌊a / b⌋，r = a mod b）<br>
+    假设下一层已经求出：<b>b·x₁ + r·y₁ = g</b>（g = gcd）<br>
+    把 r = a − q·b 代入：g = b·x₁ + (a − q·b)·y₁ = <b>a·y₁ + b·(x₁ − q·y₁)</b><br>
+    对照 a·x + b·y = g：<b>x = y₁</b>，<b>y = x₁ − q·y₁</b>
+  </div>
+  <div class="th"><b>递归边界：</b>b = 0 时 gcd(a, 0) = a，取 <span class="mono">x = 1，y = 0</span>，因为 a·1 + 0·0 = a。</div>
+  <div class="th"><b>为什么它正好能求逆元：</b>调用时把<b>模数 m 放前面、e 放后面</b>，得到 <span class="mono">m·x + e·y = gcd(m, e)</span>。只要 <span class="mono">gcd(m, e) = 1</span>，两边同时对 m 取模，<b>m·x 这一项消掉</b>：
+    <div class="calc">m·x + e·y = 1　⇒　<b>e·y ≡ 1 (mod m)</b>　⇒　<b>d = y mod m</b>　（<span class="r">y 是 e 的系数</span>）</div>
+  </div>
+  <div class="fig">
+    <svg viewBox="0 0 480 232" role="img" aria-label="扩展欧几里得求逆元流程：输入模数 m 与公钥指数 e，辗转相除逐行递推得到 m·x + e·y = gcd(m,e) = 1，两边对 m 取模得 e·y ≡ 1，故 d = y mod m">
+      <rect x="14" y="8" width="210" height="38" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="119" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">模数 m = φ(n)</text>
+      <rect x="256" y="8" width="210" height="38" rx="9" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+      <text x="361" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#4338ca">公钥指数 e</text>
+      <line x1="119" y1="46" x2="190" y2="66" stroke="#9ca3af" stroke-width="1.8" marker-end="url(#ar)"/>
+      <line x1="361" y1="46" x2="290" y2="66" stroke="#9ca3af" stroke-width="1.8" marker-end="url(#ar)"/>
+      <rect x="34" y="68" width="412" height="44" rx="9" fill="#fff" stroke="#64748b" stroke-width="1.8"/>
+      <text x="240" y="87" text-anchor="middle" font-size="14" font-weight="700" fill="#1f2430">辗转相除，逐行递推（表格法 / 递归）</text>
+      <text x="240" y="104" text-anchor="middle" font-size="12.5" fill="#6b7280">得到 m·x + e·y = gcd(m, e) = 1</text>
+      <line x1="240" y1="112" x2="240" y2="134" stroke="#9ca3af" stroke-width="1.8" marker-end="url(#ar)"/>
+      <rect x="34" y="136" width="412" height="36" rx="9" fill="#fff" stroke="#64748b" stroke-width="1.8"/>
+      <text x="240" y="159" text-anchor="middle" font-size="14" fill="#1f2430">两边同时对 m 取模：e·y ≡ 1 (mod m)</text>
+      <line x1="240" y1="172" x2="240" y2="190" stroke="#9ca3af" stroke-width="1.8" marker-end="url(#ar)"/>
+      <rect x="94" y="192" width="292" height="34" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+      <text x="240" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">d = y mod m　（y 是 e 的系数）</text>
+      <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9ca3af"/></marker></defs>
+    </svg>
+    <div class="cap">扩展欧几里得求逆元：<b>把"求逆元"变成"求贝祖系数 y"</b>（注意调用顺序：m 在前、e 在后）</div>
+  </div>
+</div>
+
+<h2 class="section" id="s4">四、手算表格法：r、q、x、y 一张表算到底</h2>
+<div class="rule">
+  考场上不用写递归，画一张几行的表就能算完。<b>只用三个量 r、q 和两个系数 x、y</b>，每行都可以用 <span class="mono">m·x + e·y = r</span> 当场验算；光看文字没感觉的话，先到 <a class="inline" href="#anim">例题一的动画演示</a> 跟着走一遍。
+  <div class="note">📌 <b>先看懂 r 列：它是一条"余数链"，不是每行都叫余数。</b>记 <span class="mono">r₀ = m</span>（模数）、<span class="mono">r₁ = e</span>（公钥指数），从第 2 行起才有 <span class="mono">r₂ = r₀ mod r₁</span>、<span class="mono">r₃ = r₁ mod r₂</span> …… 也就是说：<b>第 0、1 行填的其实是起手的"被除数"和"除数"，不是余数；第 2 行开始才是每次除出来的余数</b>。这三列（r、x、y）都满足同一个递推 <span class="mono">本行 = 上上行 − q × 上一行</span>。</div>
+  <div class="th"><b>五步流程（背下来照着填）：</b></div>
+  <ol class="steps">
+    <li><b>摆两行：</b>第 0 行 r = m（模数，大数，<b>这不是余数，是余数链的起点</b>），<span class="mono">x = 1，y = 0</span>；第 1 行 r = e（公钥指数，小数，<b>同样是起点项</b>），<span class="mono">x = 0，y = 1</span>。含义：m·1 + e·0 = m ✔，m·0 + e·1 = e ✔。</li>
+    <li><b>取整商：</b>从第 2 行起，新行的 <b>q = ⌊上上行 r ÷ 上一行 r⌋</b>（整除取整数商），新行 <b>r = 上上行 r − q × 上一行 r</b>（这才是"余数"，比如 360 − 51×7 = 3）。</li>
+    <li><b>同一个 q 同步算 x、y：</b>新行 x = 上上行 x − q × 上一行 x；新行 y = 上上行 y − q × 上一行 y。口诀：<b>"上上减 q 倍上一"</b>。</li>
+    <li><b>停：</b>某一行 r = 0 时停止；<b>它上一行的 r 就是 gcd</b>。若 gcd = 1 才有逆元（RSA 题目一定为 1，因为选 e 时就要求 gcd(e, φ) = 1）；若 gcd ≠ 1 说明 e 与 φ 不互质，无解。</li>
+    <li><b>取答案：</b>把<b>上一行的 y（e 的系数）</b>对 m 取最小非负余数，即 <span class="mono">d = y mod m</span>：y ≥ 0 时直接取；y &lt; 0 时表法所得 |y| 总小于 m，加一次 m 就转正（如 −23 → 37、−367 → 2753），即得私钥指数 d。</li>
+  </ol>
+  <div class="tscroll"><table class="law">
+    <tr><th>列</th><th>含义</th><th>初值（第 0 / 1 行）</th></tr>
+    <tr><td class="nm">r</td><td><b>余数链</b>：第 0、1 行是起手项 r₀ = m、r₁ = e；第 2 行起 rᵢ = rᵢ₋₂ mod rᵢ₋₁ 才是余数；上一行的 r 最后就是 gcd</td><td>m / e</td></tr>
+    <tr><td class="nm">q</td><td>整除商：上上行 r ÷ 上一行 r 取整，供本行同步算 <span class="mono">上上 − q×上一</span></td><td>— / —</td></tr>
+    <tr><td class="nm">x</td><td><b>m 的系数</b>（对 RSA 求 d 无用，但对求 m 的逆元有用）</td><td>1 / 0</td></tr>
+    <tr><td class="nm">y</td><td><b>e 的系数</b>——也就是要求的逆元 d 的候选值</td><td>0 / 1</td></tr>
+  </table></div>
+  <div class="note">⚠️ <b>失分之源：</b>写成"<b>上一行 − q × 上上行</b>"或 x、y 分开用不同的 q，整张表都会错；好在每行都有 <span class="mono">m·x + e·y = r</span> 这条验算，算完立刻代回去检查，错行马上能发现。</div>
+</div>
+
+<h2 class="section" id="s5">五、例题一：7d ≡ 1 (mod 360) —— 考纲例（d = 103）</h2>
+<div class="rule">
+  来自   <a class="inline" href="对称与公钥密码体制.html#s5">第 4 章 RSA 例题</a>：p = 13、q = 31 ⇒ n = 403、φ(n) = 12 × 30 = 360，e = 7，解 <span class="mono">7d ≡ 1 (mod 360)</span>。这里 <b>m = 360，e = 7</b>。先跟着下面的动画走一遍，再看表格。
+  <div class="anim" id="anim">
+    <div class="anim-h">🎬 动画演示：5 步走完 7d ≡ 1 (mod 360)</div>
+    <div class="anim-hint">每步先高亮两行来源：<i style="background:#eef2ff;border:1px solid #818cf8"></i>蓝＝上上行（被减）　<i style="background:#fffbeb;border:1px solid #f59e0b"></i>橙＝上一行（要乘 q）　<i style="background:#f0fdf4;border:1px solid #34d399"></i>绿＝新算出的行；三列都按「上上 − q×上一」同步算。</div>
+    <svg id="euSvg" viewBox="0 0 400 270" role="img" aria-label="扩展欧几里得算法动画演示：用表格法逐行求 7 关于模 360 的逆元，共 5 步，最终得到 d = 103"></svg>
+    <div class="panelbox">
+      <div class="ln1" id="animL1"></div>
+      <div class="ln2" id="animL2"></div>
+      <div class="ln3" id="animL3"></div>
+    </div>
+    <div class="ctrl">
+      <button class="btn" type="button" data-act="play">▶ 播放</button>
+      <button class="btn" type="button" data-act="next">⏭ 单步</button>
+      <button class="btn" type="button" data-act="reset">↺ 重置</button>
+      <span class="step-ind" id="animInd">1 / 5</span>
+    </div>
+    <div class="status" id="animStatus">第 1 / 5 步 · 摆两行起点</div>
+    <div class="log" id="animLog"></div>
+  </div>
+  <div class="tscroll"><table class="eu">
+    <tr><th>行</th><th>r（余数链）</th><th>q（商）</th><th>x（m 系数）</th><th>y（e 系数）</th></tr>
+    <tr><td>0</td><td>360</td><td class="q">—</td><td class="x">1</td><td class="y">0</td></tr>
+    <tr><td>1</td><td>7</td><td class="q">—</td><td class="x">0</td><td class="y">1</td></tr>
+    <tr><td>2</td><td>3</td><td class="q">51</td><td class="x">1</td><td class="y">−51</td></tr>
+    <tr class="hit"><td>3</td><td>1</td><td class="q">2</td><td class="x">−2</td><td class="y">103</td></tr>
+    <tr class="stop"><td>4</td><td>0</td><td class="q">3</td><td class="x">—</td><td class="y">—</td></tr>
+  </table></div>
+  <div class="calc">
+    <b>第 2 行</b>：q = ⌊360 ÷ 7⌋ = 51，r = 360 − 51×7 = 3<br>
+    &nbsp;&nbsp;x = 1 − 51×0 = 1　　y = 0 − 51×1 = −51　　（验算 360×1 + 7×(−51) = 360 − 357 = 3 ✔）<br>
+    <b>第 3 行</b>：q = ⌊7 ÷ 3⌋ = 2，r = 7 − 2×3 = 1<br>
+    &nbsp;&nbsp;x = 0 − 2×1 = −2　　y = 1 − 2×(−51) = <span class="r">103</span>　（验算 360×(−2) + 7×103 = −720 + 721 = 1 ✔）<br>
+    <b>第 4 行</b>：r = 0 停（q = ⌊3 ÷ 1⌋ = 3）。<br>
+    <b>取上一行（第 3 行）</b>：r = 1 = gcd ✔，e 的系数 y = <span class="r">103</span> ≥ 0，不用取模<br>
+    ∴ <b>d = 103</b>　　验算：7 × 103 = 721 = 2 × 360 + 1 ✔
+  </div>
+  <div class="th"><b>同一题的另一种写法（回代法，不用表格）：</b></div>
+  <div class="calc">
+    由带余除法 360 = 51×7 + 3，7 = 2×3 + 1，<br>
+    从最后一条等式起把余数逐层代回：<br>
+    1 = 7 − 2×3 = 7 − 2×(360 − 51×7) = <b>103×7 − 2×360</b><br>
+    ⇒ 7 的系数是 <span class="r">103</span> ⇒ <b>d = 103</b>（7×103 ≡ 1 mod 360 ✔）
+  </div>
+  <div class="note">💡 用试探法看这题：7d = 1 + 360t，t = 1 时 361 ÷ 7 不整除，t = 2 时 721 ÷ 7 = 103 整除——<b>只试 2 次</b>，所以这道题试探法更快；表格法胜在"不猜"，行数固定可预期。</div>
+</div>
+
+<h2 class="section" id="s6">六、例题二：13d ≡ 1 (mod 60) —— 2026.1 广东卷第 33 题（d = 37）</h2>
+<div class="rule">
+  <a class="inline" href="../../广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html#q33">2026.1 广东卷第 33 题</a>：公钥 (n, e) = (77, 13)，p = 7 ⇒ q = 11，φ(n) = 6 × 10 = 60，求 d 使 <span class="mono">13d ≡ 1 (mod 60)</span>。这里 <b>m = 60，e = 13</b>，欧几里得步数多一点，正好展示表格法。
+  <div class="tscroll"><table class="eu">
+    <tr><th>行</th><th>r（余数链）</th><th>q（商）</th><th>x（m 系数）</th><th>y（e 系数）</th></tr>
+    <tr><td>0</td><td>60</td><td class="q">—</td><td class="x">1</td><td class="y">0</td></tr>
+    <tr><td>1</td><td>13</td><td class="q">—</td><td class="x">0</td><td class="y">1</td></tr>
+    <tr><td>2</td><td>8</td><td class="q">4</td><td class="x">1</td><td class="y">−4</td></tr>
+    <tr><td>3</td><td>5</td><td class="q">1</td><td class="x">−1</td><td class="y">5</td></tr>
+    <tr><td>4</td><td>3</td><td class="q">1</td><td class="x">2</td><td class="y">−9</td></tr>
+    <tr><td>5</td><td>2</td><td class="q">1</td><td class="x">−3</td><td class="y">14</td></tr>
+    <tr class="hit"><td>6</td><td>1</td><td class="q">1</td><td class="x">5</td><td class="y">−23</td></tr>
+    <tr class="stop"><td>7</td><td>0</td><td class="q">2</td><td class="x">—</td><td class="y">—</td></tr>
+  </table></div>
+  <div class="calc">
+    <b>逐行要点</b>（每行都满足 60·x + 13·y = r）：<br>
+    行 2：q = 4，r = 60 − 4×13 = 8；x = 1 − 4×0 = 1；y = 0 − 4×1 = −4　　60×1 + 13×(−4) = 8 ✔<br>
+    行 3：q = ⌊13 ÷ 8⌋ = 1，r = 13 − 8 = 5；x = 0 − 1×1 = −1；y = 1 − 1×(−4) = 5　　60×(−1) + 13×5 = 5 ✔<br>
+    行 4：q = ⌊8 ÷ 5⌋ = 1，r = 3；x = 1 − 1×(−1) = 2；y = −4 − 1×5 = −9　　60×2 + 13×(−9) = 3 ✔<br>
+    行 5：q = ⌊5 ÷ 3⌋ = 1，r = 2；x = −1 − 1×2 = −3；y = 5 − 1×(−9) = 14　　60×(−3) + 13×14 = 2 ✔<br>
+    行 6：q = ⌊3 ÷ 2⌋ = 1，r = 1；x = 2 − 1×(−3) = 5；y = −9 − 1×14 = <span class="r">−23</span>　60×5 + 13×(−23) = 1 ✔<br>
+    行 7：r = 0 停。<b>取上一行（行 6）</b>：gcd = 1，y = −23（负数！）<br>
+    <b>转非负余数</b>：d = −23 + 60 = <span class="r">37</span>　　（−23 mod 60 = 37）<br>
+    验算：13 × 37 = 481 = 8 × 60 + 1 ✔　⇒ 私钥 (d, n) = (37, 77)
+  </div>
+  <div class="note">🔑 这题用试探法要试到 t = 8（13×37 = 481 = 1 + 8×60 才整除了），表格法只要 5 行递推、一步不猜——<b>而且"负系数 + m"这一步正是很多人丢分的地方</b>。</div>
+</div>
+
+<h2 class="section" id="s7">七、大数实例：17d ≡ 1 (mod 3120) —— 体会扩展欧几里得的威力</h2>
+<div class="rule">
+  经典 RSA 教材示例：p = 61、q = 53 ⇒ n = 3233，φ(n) = 60 × 52 = <b>3120</b>，取 e = 17，解 <span class="mono">17d ≡ 1 (mod 3120)</span>。这里 <b>m = 3120，e = 17</b>——若用试探法，最多要试 16 次、每次都是四五位数除法（本题恰好要试到 t = 15）；扩展欧几里得<b>只算 3 行递推</b>。
+  <div class="tscroll"><table class="eu">
+    <tr><th>行</th><th>r（余数链）</th><th>q（商）</th><th>x（m 系数）</th><th>y（e 系数）</th></tr>
+    <tr><td>0</td><td>3120</td><td class="q">—</td><td class="x">1</td><td class="y">0</td></tr>
+    <tr><td>1</td><td>17</td><td class="q">—</td><td class="x">0</td><td class="y">1</td></tr>
+    <tr><td>2</td><td>9</td><td class="q">183</td><td class="x">1</td><td class="y">−183</td></tr>
+    <tr><td>3</td><td>8</td><td class="q">1</td><td class="x">−1</td><td class="y">184</td></tr>
+    <tr class="hit"><td>4</td><td>1</td><td class="q">1</td><td class="x">2</td><td class="y">−367</td></tr>
+    <tr class="stop"><td>5</td><td>0</td><td class="q">8</td><td class="x">—</td><td class="y">—</td></tr>
+  </table></div>
+  <div class="calc">
+    行 2：q = ⌊3120 ÷ 17⌋ = 183（17×183 = 3111），r = 9；y = 0 − 183×1 = −183　　3120 − 3111 = 9 ✔<br>
+    行 3：q = 1，r = 17 − 9 = 8；y = 1 − 1×(−183) = 184　　17×184 − 3120 = 3128 − 3120 = 8 ✔<br>
+    行 4：q = 1，r = 9 − 8 = 1；y = −183 − 1×184 = <span class="r">−367</span>　　17×(−367) + 3120×2 = −6239 + 6240 = 1 ✔<br>
+    行 5：r = 0 停。<b>取上一行（行 4）</b>：gcd = 1，y = −367<br>
+    <b>转非负余数</b>：d = −367 + 3120 = <span class="r">2753</span><br>
+    验算：17 × 2753 = 46801 = 15 × 3120 + 1 ✔　⇒ 公钥 (17, 3233)，私钥 (2753, 3233)
+  </div>
+  <div class="note">💡 对比一下：试探法要枚举 t = 1, 2, …, 15，做 15 次四位数除法；表格法只做了 <b>3 行递推</b>减法与乘减，而且每行都能用 <span class="mono">3120x + 17y = r</span> 当场验算。数字越大，差距越悬殊。</div>
+</div>
+
+<h2 class="section" id="s8">八、代码实现与验算技巧</h2>
+<div class="rule">
+  把递推公式 <span class="mono">x = y₁，y = x₁ − q·y₁</span> 直接写成递归即可；<b>函数参数顺序与手算表保持一致</b>（模数 m 在前、e 在后），这样返回的 <span class="mono">y</span> 就是逆元候选。
+<pre class="code"><span class="c"># 返回 (g, x, y)，满足 a·x + b·y = g = gcd(a, b)</span>
+<span class="k">def</span> extgcd(a, b):
+    <span class="k">if</span> b == 0:
+        <span class="k">return</span> a, 1, 0              <span class="c"># 边界：gcd(a,0)=a，取 x=1, y=0</span>
+    g, x1, y1 = extgcd(b, a % b)
+    <span class="k">return</span> g, y1, x1 - (a // b) * y1   <span class="c"># x = y₁, y = x₁ − q·y₁</span>
+
+<span class="k">def</span> mod_inverse(e, m):
+    g, x, y = extgcd(m, e)          <span class="c"># 与手算表同序：m 在前、e 在后</span>
+    <span class="k">if</span> g != 1:
+        <span class="k">raise</span> ValueError(<span class="s">"e 与 m 不互质，逆元不存在"</span>)
+    <span class="k">return</span> y % m                   <span class="c"># y 是 e 的系数；Python 的 % 自动转非负</span>
+
+print(mod_inverse(7, 360))          <span class="c"># 103</span>
+print(mod_inverse(13, 60))          <span class="c"># 37</span>
+print(mod_inverse(17, 3120))        <span class="c"># 2753</span></pre>
+  <div class="th"><b>验算技巧（把答案代回去，3 秒确认）：</b></div>
+  <div class="calc">
+    ① 手算时：每行验 <b>m·x + e·y = r</b>，能定位到是哪一行算错；<br>
+    ② 得 d 后验 <b>e × d mod m = 1</b>（或 e·d − 1 能被 m 整除）；<br>
+    ③ 写程序时：<b>pow(e, -1, m)</b>（Python 3.8+ 内置）直接给出模逆元，可用来核对手算结果；<br>
+    ④ 若用 <b>extgcd(e, m)</b> 的调用顺序，逆元变成返回的 <b>x</b>（不是 y）——<b>换顺序就要换取哪一列</b>。
+  </div>
+  <div class="note">⚠️ 若 <span class="mono">gcd(e, m) ≠ 1</span>，比如 e = 6、m = 360（gcd = 6），方程 6y + 360x = 1 无解，函数会抛错——这正对应 RSA 选 e 的铁律：<b>gcd(e, φ(n)) 必须等于 1</b>。</div>
+</div>
+
+<h2 class="section" id="s9">九、易错点与考场策略</h2>
+<div class="rule">
+  <div class="note">⚠️ <b>六个高频易错点：</b><br>
+  ① <b>认错系数列：</b>按 <span class="mono">m·x + e·y = 1</span> 的顺序，逆元是 <b>y</b>（e 的系数）；x 是 m 的系数，对求 d 没用。<br>
+  ② <b>忘记负系数转正：</b>y = −23 时要写 d = 60 − 23 = <span class="r">37</span>，不能直接写 −23；一律用 <span class="mono">d = y mod m</span> 取到 0 ~ m−1 最保险（如 −367 → 2753）。<br>
+  ③ <b>停错行：</b>要取 <b>r = 0 的上一行</b>（即 r = gcd 那行），不是 r = 0 那行。<br>
+  ④ <b>递推方向错：</b>新行 = <b>上上行 − q × 上一行</b>（含 x、y 两列），q 是 <b>⌊上上行 r ÷ 上一行 r⌋</b>；写成"上一行减 q 倍上上行"或 x、y 用不同 q，必错。<br>
+  ⑤ <b>不先看 gcd：</b>g ≠ 1 时逆元根本不存在，继续算表没有意义——先确认 e 与 φ 互质。<br>
+  ⑥ <b>把 r 列前两行也当余数：</b>第 0、1 行的 r 是起点 m、e（被除数与除数），<b>第 2 行起才是余数</b>；递推时把 r、x、y 三列一视同仁——都用"上上减 q 倍上一"。
+  </div>
+  <div class="th"><b>考场策略：小数字试探，大数字列表</b></div>
+  <div class="tscroll"><table class="law">
+    <tr><th>场景</th><th>推荐方法</th><th>理由</th></tr>
+    <tr><td class="nm">φ、e 都很小<br>（如 φ = 60、e = 13）</td><td><b>添倍数试探</b>：d = (1 + t·φ)/e，t 从 1 起试到整除</td><td>心算几秒就中，写清同余式 + 验算即可拿满过程分；平均试 e/2 次</td></tr>
+    <tr><td class="nm">e 偏大或 φ 很大<br>（如 e = 17、φ = 3120）</td><td><b>扩展欧几里得表格法</b></td><td>行数 ≈ 欧几里得步数（≈ log），不猜、可逐行验算</td></tr>
+    <tr><td class="nm">任何场景</td><td>最后都做一次 <b>e × d mod φ = 1</b> 验算</td><td>1 次乘法换 100% 正确；错了立刻回表找负号或商错</td></tr>
+  </table></div>
+  <div class="th"><b>答题书写模板（应用题按这四行写）：</b></div>
+  <div class="calc">
+    由 e·d ≡ 1 (mod φ(n))，得 e·d + φ(n)·k = 1<br>
+    用扩展欧几里得（或试探）解得 e 的系数 d ≡ <span class="r">xxx</span> (mod φ(n))<br>
+    ∴ d = <span class="r">xxx</span>，私钥 = (<span class="r">xxx</span>, n)，公钥 = (e, n)<br>
+    验算：e × d = φ(n) × t + 1 ✔
+  </div>
+</div>
+
+<h2 class="section" id="s10">十、速记小结</h2>
+<div class="rule">
+  <ol class="steps">
+    <li><b>目标：</b>解 <span class="mono">e·d ≡ 1 (mod m)</span> ⟺ 在 <span class="mono">e·d + m·k = 1</span> 中求 <b>e 的系数 d</b>。</li>
+    <li><b>欧几里得：</b><span class="mono">gcd(a, b) = gcd(b, a mod b)</span>，余数为 0 停，上一行余数即 gcd。</li>
+    <li><b>扩展一句话：</b>在辗转相除基础上多带两列 x、y，递推 <b>x = y₁，y = x₁ − q·y₁</b>（q 为整除商），边界 b = 0 时 (x, y) = (1, 0)。</li>
+    <li><b>表格五步口诀：</b>摆两行（r 列前两行是起点 m、e，不是余数）→ 取整商 → <b>上上减 q 倍上一</b>（r、x、y 同算）→ 余 0 取上一行 → <b>负系数加模</b>。</li>
+    <li><b>取列：</b>m·x + e·y = 1 中 <b>y 是 e 的系数</b>，<span class="mono">d = y mod m</span>；每行可用 m·x + e·y = r 验算。</li>
+    <li><b>三个例子背下来：</b>7d≡1 (mod 360) → <b>d = 103</b>；13d≡1 (mod 60) → <b>d = 37</b>；17d≡1 (mod 3120) → <b>d = 2753</b>。</li>
+    <li><b>策略：</b>小数字试探、大数字列表；最后一定 <b>e × d mod φ = 1</b> 验算。</li>
+  </ol>
+  <div class="gotos plain">
+    <a href="对称与公钥密码体制.html#s5">← 回第 4 章 RSA 密钥生成</a>
+    <a href="../../广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html#q33">📝 第 33 题真题详解</a>
+    <a href="../../考前抢分.html#rsa">🔥 考前抢分 · RSA 四步</a>
+    <a href="../index.html">📚 回到知识点导航</a>
+  </div>
+</div>
+
+<footer class="footer">
+  信息与网络安全管理（03344）知识点速记卡 · 计算专题补充：扩展欧几里得算法 · 配套第 4 章《网络空间信息密码技术》RSA 密钥生成 · 指定教材《网络空间信息安全》苏永红、蒋天发 主编，电子工业出版社 2022 年第 2 版<br>
+  <div class="fl">
+    <a href="../../../index.html">🏠 返回首页</a>
+    <a href="../index.html">📚 知识点导航</a>
+    <a href="对称与公钥密码体制.html">🔐 第 4 章 密码技术</a>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("euSvg");
+  if(!svg) return;
+
+  /* 数据与上方例题一表格完全一致：m = 360，e = 7 */
+  var ROWS = [
+    {r:"360", q:"—",  x:"1",   y:"0"},
+    {r:"7",   q:"—",  x:"0",   y:"1"},
+    {r:"3",   q:"51", x:"1",   y:"−51"},
+    {r:"1",   q:"2",  x:"−2",  y:"103"},
+    {r:"0",   q:"3",  x:"—",   y:"—"}
+  ];
+  var STEPS = [
+    { label:"摆两行起点", delay:0, reveal:[0,1],
+      lines:["摆两行起点：第 0 行 r = m = 360，第 1 行 r = e = 7",
+             "x、y 初值：第 0 行 (1, 0)，第 1 行 (0, 1)（对应 m·x+e·y=r）",
+             "r 列前两行是起点（被除数、除数），第 2 行起才是余数"],
+      log:"起点：第 0 行 r=360（x=1，y=0）；第 1 行 r=7（x=0，y=1）" },
+    { label:"求第 2 行：q = ⌊360 ÷ 7⌋ = 51", delay:640, reveal:[2],
+      hi:{a:0,b:1,t:2,qnow:true},
+      lines:["第 2 行：q = ⌊360 ÷ 7⌋ = 51　→　r = 360 − 51×7 = 3",
+             "x = 1 − 51×0 = 1　　y = 0 − 51×1 = −51",
+             "验算：360×1 + 7×(−51) = 360 − 357 = 3 ✔"],
+      log:"第 2 行：q = 51 → r = 3，x = 1，y = −51（360×1 + 7×(−51) = 3 ✔）" },
+    { label:"求第 3 行：q = ⌊7 ÷ 3⌋ = 2", delay:640, reveal:[3],
+      hi:{a:1,b:2,t:3,qnow:true},
+      lines:["第 3 行：q = ⌊7 ÷ 3⌋ = 2　→　r = 7 − 2×3 = 1",
+             "x = 0 − 2×1 = −2　　y = 1 − 2×(−51) = 103",
+             "验算：360×(−2) + 7×103 = −720 + 721 = 1 ✔"],
+      log:"第 3 行：q = 2 → r = 1，x = −2，y = 103（360×(−2) + 7×103 = 1 ✔）" },
+    { label:"求第 4 行：q = ⌊3 ÷ 1⌋ = 3，r = 0 停", delay:640, reveal:[4],
+      hi:{a:2,b:3,t:4,qnow:true},
+      lines:["第 4 行：q = ⌊3 ÷ 1⌋ = 3　→　r = 3 − 3×1 = 0",
+             "r = 0 ⇒ 立即停止！取上一行（第 3 行）：r = 1 就是 gcd",
+             "gcd = 1 ⇒ e 与 φ(n) 互质，逆元存在 ✔"],
+      log:"第 4 行：q = 3 → r = 0，停止；上一行 r = 1 = gcd ✔" },
+    { label:"取 y 得 d = 103", delay:0, reveal:[],
+      hi:{t:3,hit:{row:3,col:4}},
+      lines:["取上一行的 y：第 3 行 y = 103 就是 e 的系数",
+             "d = y = 103（y ≥ 0，不必取模）　⇒　私钥 (103, 403)",
+             "验算：7 × 103 = 721 = 2 × 360 + 1 ✔"],
+      result:true,
+      log:"结论：d = y = 103；验算 7×103 = 721 = 2×360 + 1 ✔" }
+  ];
+
+  var COLS=[13,49,129,199,287,387], TOP=56, ROWH=32, HEADY=28, HEADH=28;
+  var HEADS=["行","r（余数链）","q（商）","x（m 系数）","y（e 系数）"];
+  var cx=[]; for(var j=0;j<5;j++) cx.push((COLS[j]+COLS[j+1])/2);
+  function mk(tag,attrs,parent){
+    var e=document.createElementNS(NS,tag);
+    for(var k in attrs) e.setAttribute(k,attrs[k]);
+    if(parent) parent.appendChild(e);
+    return e;
+  }
+
+  /* 顶部说明 */
+  var ttl=mk("text",{x:200,y:19,"class":"ttl"},svg);
+  ttl.textContent="例题一　m = φ(n) = 360，e = 7　→　解 7d ≡ 1 (mod 360)";
+
+  /* 表头 */
+  for(j=0;j<5;j++){
+    mk("rect",{x:COLS[j],y:HEADY,width:COLS[j+1]-COLS[j],height:HEADH,"class":"hcell"},svg);
+    var hl=mk("text",{x:cx[j],y:HEADY+18.5,"class":"hlabel"},svg);
+    hl.textContent=HEADS[j];
+  }
+
+  /* 虚线占位格：让还没算到的行位置先露出来 */
+  for(var gi=0;gi<ROWS.length;gi++){
+    for(var gc=0;gc<5;gc++){
+      mk("rect",{x:COLS[gc],y:TOP+gi*ROWH,width:COLS[gc+1]-COLS[gc],height:ROWH,"class":"ghost"},svg);
+    }
+  }
+
+  /* 数据行：每格一个 g，方便逐格淡入 */
+  var rowEls=[];
+  ROWS.forEach(function(row,i){
+    var top=TOP+i*ROWH, cells=[];
+    var vals=[String(i),row.r,row.q,row.x,row.y];
+    for(var c=0;c<5;c++){
+      var g=mk("g",{"class":"cell c"+c},svg);
+      mk("rect",{x:COLS[c],y:top,width:COLS[c+1]-COLS[c],height:ROWH,"class":"crect"},g);
+      var t=mk("text",{x:cx[c],y:top+21.5},g);
+      if(c===0) t.setAttribute("class","cidx");
+      else if(c===1) t.setAttribute("class","num");
+      else if(c===2) t.setAttribute("class","cq");
+      else if(c===3) t.setAttribute("class","num cx");
+      else t.setAttribute("class","num cy");
+      t.textContent=vals[c];
+      cells.push(g);
+    }
+    rowEls.push(cells);
+  });
+
+  /* 结论条（SVG 内） */
+  var resBar=mk("g",{"class":"resbar"},svg);
+  mk("rect",{x:35,y:228,width:330,height:34,rx:10},resBar);
+  var resTxt=mk("text",{x:200,y:250},resBar);
+  resTxt.textContent="d = 103　⇒　私钥 (103, 403)、公钥 (7, 403)";
+
+  /* 状态与日志 */
+  var l1=document.getElementById("animL1");
+  var l2=document.getElementById("animL2");
+  var l3=document.getElementById("animL3");
+  var statusEl=document.getElementById("animStatus");
+  var logEl=document.getElementById("animLog");
+  var indEl=document.getElementById("animInd");
+  var playBtn=document.querySelector('.anim [data-act="play"]');
+  var nextBtn=document.querySelector('.anim [data-act="next"]');
+  var resetBtn=document.querySelector('.anim [data-act="reset"]');
+
+  var cur=-1, playTimer=null, revealTimers=[];
+
+  function clearReveal(){ revealTimers.forEach(clearTimeout); revealTimers=[]; }
+  function stopPlay(){ if(playTimer){ clearInterval(playTimer); playTimer=null; } playBtn.textContent="▶ 播放"; }
+  function clearHi(){
+    rowEls.forEach(function(cells){
+      cells.forEach(function(c){ c.classList.remove("srcA","srcB","target","qnow","hit"); });
+    });
+  }
+  function applyHi(h){
+    if(!h) return;
+    if(h.a!=null) rowEls[h.a].forEach(function(c){ c.classList.add("srcA"); });
+    if(h.b!=null) rowEls[h.b].forEach(function(c){ c.classList.add("srcB"); });
+    if(h.t!=null) rowEls[h.t].forEach(function(c){ c.classList.add("target"); });
+    if(h.qnow && h.t!=null) rowEls[h.t][2].classList.add("qnow");
+    if(h.hit) rowEls[h.hit.row][h.hit.col].classList.add("hit");
+  }
+  function visibleUpTo(k){ return k<=0 ? 1 : Math.min(4,k+1); }
+  function ensureVisible(k){
+    var m=visibleUpTo(k);
+    for(var i=0;i<=m;i++) rowEls[i].forEach(function(c){ c.classList.add("show"); });
+  }
+
+  function enterStep(k){
+    var st=STEPS[k];
+    clearHi();
+    applyHi(st.hi);
+    l1.textContent=st.lines[0];
+    l2.textContent=st.lines[1];
+    l3.textContent=st.lines[2];
+    if(st.result) resBar.classList.add("show");
+    statusEl.textContent="第 "+(k+1)+" / "+STEPS.length+" 步 · "+st.label;
+    indEl.textContent=(k+1)+" / "+STEPS.length;
+    if(st.log){
+      var d=document.createElement("div");
+      d.className="ok";
+      d.textContent=st.log;
+      logEl.appendChild(d);
+    }
+    st.reveal.forEach(function(ri,n){
+      rowEls[ri].forEach(function(cell,j){
+        revealTimers.push(setTimeout(function(){ cell.classList.add("show"); }, (st.delay||0)+n*420+j*80));
+      });
+    });
+    cur=k;
+  }
+
+  function nextStep(){
+    if(cur>=STEPS.length-1) return;
+    clearReveal();
+    ensureVisible(cur);
+    enterStep(cur+1);
+  }
+
+  function resetAll(){
+    clearReveal();
+    stopPlay();
+    rowEls.forEach(function(cells){
+      cells.forEach(function(c){ c.classList.remove("show","srcA","srcB","target","qnow","hit"); });
+    });
+    resBar.classList.remove("show");
+    logEl.innerHTML="";
+    cur=-1;
+    enterStep(0);
+  }
+
+  function play(){
+    if(playTimer){ stopPlay(); return; }
+    if(cur>=STEPS.length-1) resetAll();
+    playBtn.textContent="⏸ 暂停";
+    playTimer=setInterval(function(){
+      if(cur>=STEPS.length-1){ stopPlay(); return; }
+      nextStep();
+    }, 3400);
+  }
+
+  playBtn.addEventListener("click", play);
+  nextBtn.addEventListener("click", function(){ stopPlay(); nextStep(); });
+  resetBtn.addEventListener("click", resetAll);
+
+  resetAll();
+})();
+</script>
+<script src="../../../assets/dock.js?v=20261126b" defer></script>
+</body>
+</html>
