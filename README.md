@@ -1,12 +1,12 @@
 # 🎓 自考本科 · 计算机科学与技术 学习笔记
 
-个人自学考试（专升本）备考资料仓库：纯静态 HTML/CSS/SVG/JavaScript，无构建、免登录，已托管 GitHub Pages，可在线直接浏览。
+个人自学考试（专升本）备考资料仓库：纯静态 HTML/CSS/SVG/JavaScript，无构建、免登录，已托管 GitHub Pages，在线浏览：<https://wuliann.github.io/computer-science-self-study/>
 
 | 入口 | 说明 |
 | --- | --- |
-| [index.html](index.html) | 站点首页：科目导航、最近阅读、上机练习入口 |
-| [考试进度.html](考试进度.html) | 21 门课程进度看板（已通过 7 门 · 下站 2027.1） |
-| [冲刺计划-2027年1月.html](冲刺计划-2027年1月.html) | 2027 年 1 月 9–10 日四门冲刺的逐日安排 |
+| [首页 index.html](https://wuliann.github.io/computer-science-self-study/index.html) | 站点首页：科目导航、最近阅读、上机练习入口 |
+| [考试进度.html](https://wuliann.github.io/computer-science-self-study/考试进度.html) | 21 门课程进度看板（已通过 7 门 · 下站 2027.1） |
+| [冲刺计划-2027年1月.html](https://wuliann.github.io/computer-science-self-study/冲刺计划-2027年1月.html) | 2027 年 1 月 9–10 日四门冲刺的逐日安排 |
 | [AGENTS.md](AGENTS.md) | 维护约定：新建/修改页面前先读 |
 
 > ⚠️ 本仓库内容仅供个人学习交流参考，真题版权归原命题机构所有。
@@ -59,7 +59,7 @@
 
 共 **21** 门（笔试 15 · 实践/论文 6）：已通过 **7** 门（笔试 7/15、实践 0/6，已修学分 29），待考 14 门；2027 年 1 月报考 03344、08074、13009、13011。
 
-进度数据与可视化都在 [考试进度.html](考试进度.html) 维护：改页内 `COURSES` 数组的 `passed` 即可（`term` 考期、`credit` 学分）；页面只展示过关状态，**不记录分数**。不要因新增目录自动勾选。
+进度数据与可视化都在 [考试进度.html](https://wuliann.github.io/computer-science-self-study/考试进度.html) 维护：改页内 `COURSES` 数组的 `passed` 即可（`term` 考期、`credit` 学分）；页面只展示过关状态，**不记录分数**。不要因新增目录自动勾选。
 
 ---
 
