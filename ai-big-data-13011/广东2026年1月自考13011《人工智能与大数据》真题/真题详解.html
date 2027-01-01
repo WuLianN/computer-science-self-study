@@ -6,7 +6,7 @@
 <title>2026年1月广东省考 13011《人工智能与大数据》真题详解</title>
 <meta name="description" content="2026年1月广东省高等教育自学考试 13011《人工智能与大数据》真题逐题详解：单选20题+名词解释5题+简答5题+综合分析2题（共32题），题干常显、答案折叠，可当卷子自测。含参考答案速查表与考点链回知识点速记卡。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
-<link rel="stylesheet" href="../../assets/theme.css?v=20261105h">
+<link rel="stylesheet" href="../../assets/theme.css?v=20261126b">
 <style>
 header.hero{background:linear-gradient(135deg,#be185d,#7c3aed)}  /* 13011 主题：玫红→紫，与考纲页一致 */
 .links{margin-top:12px}
@@ -155,9 +155,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <div class="opts"><span>A. 2级</span><span>B. 3级</span><span>C. 4级</span><span>D. 5级</span></div>
 </summary>
 <div class="body">
-  <div class="answer">答案：C</div>
-  <div class="sol"><span class="lab">解析：</span>本题按<b>指定教材（郏东耀主编《大数据与人工智能》2022 年版）的分级口径</b>作答。教材写"自动驾驶汽车包含五个级别的自主性"，逐条为：<b>0 级</b>人类要控制车辆的所有功能；<b>1 级</b>计算机可进行巡航控制或刹车等有限功能，<b>一次只能控制一个功能</b>；<b>2 级</b>汽车可自动执行两项功能；<b>3 级</b>汽车可自动执行所有安全功能，但出了问题司机可以进行干预；<b>4 级</b><b>汽车通常可以自动驾驶，但在某些情况下，人类必须参与其中</b>；<b>5 级</b>是最终目标，汽车完全自动驾驶。题干与<b>4 级</b>的表述几乎逐字一致，故选 C。</div>
-  <div class="note">⚠️ <b>口径提示（易错）：</b>若按<b>现行标准 SAE J3016 / 国标 GB/T 40429—2021</b>，"某些情况需人接管"属于 <b>L3（有条件自动驾驶）</b>，L4 在限定运行设计域内无需人接管，会得出 3 级（B）。但<b>自考以指定教材与考纲命题，本题只能答 4 级（C）</b>，切勿套用现行标准。两套口径的完整对照见下方考点链接。</div>
+  <div class="answer">答案：C（教材口径）</div>
+  <div class="sol"><span class="lab">解析：</span>按本页保留的<b>教材分级整理</b>，“汽车通常可以自动驾驶，但在某些情况下，人类必须参与其中”对应 <b>4 级</b>。题干与这一描述相符，因此本课程按教材口径选 <b>C</b>。</div>
+  <div class="note">📌 <b>两套口径要区分：</b>标准分级中的 L3 要求驾驶员响应接管请求，L4 在限定运行设计域内由系统完成驾驶与后援。本题参考答案依照上面的教材整理；标准对照作为拓展说明保留。</div>
   <a class="tag" href="../知识点/人工智能概念/人工智能的基本概念.html#s7-book">考点：自动驾驶智能分级（教材口径）</a>
 </div></details>
 
@@ -178,9 +178,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <div class="opts"><span>A. 标准化</span><span>B. 空间嵌入</span><span>C. 非线性扩展</span><span>D. 特征离散化</span></div>
 </summary>
 <div class="body">
-  <div class="answer">答案：A</div>
-  <div class="sol"><span class="lab">解析：</span><b>标准化（z-score/归一化）</b>只对每个特征做数值缩放，特征个数（空间维数）不变。空间嵌入会重映射到低/高维、非线性扩展（核/多项式）会升维、特征离散化常伴随独热展开使维数变化。故选 A。<br><span style="color:var(--muted);font-size:13px">注：若仅按"特征列数是否变化"理解，离散化本身也不增列，本题存在轻微争议；按教材"标准化不改变维数"的典型表述，取 A。</span></div>
-  <a class="tag" href="../知识点/特征提取/特征提取与图像特征.html">考点：特征变换与维数</a>
+  <div class="answer">参考答案：A（D 的含义需结合教材定义）</div>
+  <div class="sol"><span class="lab">解析：</span><b>标准化</b>对各特征做数值平移、缩放，特征列数不变，故保留 <b>A</b> 为参考答案。<br>
+  <b>离散化与编码要分开：</b>单纯分箱，例如把“年龄”变成“年龄段”，仍可保留为一列；分箱后若进一步做<b>独热编码</b>，则可能展开成多列。<br>
+  因此，不能笼统地说“特征离散化一定改变维数”。<b>D 是否应排除，需核对教材对该术语的具体定义</b>，不将单纯分箱与独热编码混为一步。</div>
+  <a class="tag" href="../知识点/特征提取/特征提取与图像特征.html#s2">考点：标准化、离散化与编码</a>
 </div></details>
 
 <details class="q" id="q12"><summary>
@@ -256,7 +258,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </summary>
 <div class="body">
   <div class="answer">答案：C</div>
-  <div class="sol"><span class="lab">解析：</span>云计算把硬件采购、基础架构、软件安装配置等交给云服务商，客户因此可<b>专注于自身业务与快速创新</b>。A/B/D 正是被云"接管"的部分。故选 C。</div>
+  <div class="sol"><span class="lab">解析：</span>云计算可减少客户自行采购和运维基础设施的负担，使其更能<b>专注于业务与快速创新，选 C</b>。但责任边界依 IaaS/PaaS/SaaS 而不同，例如 IaaS 客户通常仍需安装配置操作系统及应用，不能概括成云服务商接管全部软件配置。</div>
   <a class="tag" href="../知识点/云计算融合/云计算大数据与人工智能.html">考点：云计算价值</a>
 </div></details>
 
@@ -310,7 +312,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </summary>
 <div class="body">
   <div class="answer ref">参考答案</div>
-  <div class="sol"><span class="lab">要点：</span>BASE 是对关系数据库 ACID 强一致的反向取舍，是 NoSQL/分布式系统的设计原则，含义为：<b>Basically Available（基本可用）</b>、<b>Soft state（软状态，允许中间状态存在）</b>、<b>Eventually consistent（最终一致性）</b>。即牺牲即时强一致，换取高可用与可扩展，允许数据在一段时间内不一致，但<b>最终会达到一致状态</b>。</div>
+  <div class="sol"><span class="lab">要点：</span>BASE 是偏重可用性、允许暂时不一致的分布式系统设计思路（不是所有 NoSQL 的统一保证，也不等于否定 ACID 事务），含义为：<b>Basically Available（基本可用）</b>、<b>Soft state（软状态，允许中间状态存在）</b>、<b>Eventually consistent（最终一致性）</b>。即牺牲即时强一致，换取高可用与可扩展，允许数据在一段时间内不一致，在没有新更新、通信恢复且完成传播后，副本<b>最终趋于一致</b>。注意 ACID 的 C 是约束一致性，不能直接等同于 CAP 的副本线性一致性。</div>
   <a class="tag" href="../知识点/分布式与云数据库/NoSQL与云数据库.html">考点：BASE 原则</a>
 </div></details>
 
@@ -342,7 +344,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </summary>
 <div class="body">
   <div class="answer ref">参考答案</div>
-  <div class="sol"><span class="lab">要点（分条）：</span>①<b>基于内存计算</b>：中间结果驻留内存、不落盘，迭代与交互式计算比 MapReduce 快 10~100 倍；②<b>DAG 执行引擎</b>：以有向无环图优化调度，避免 MapReduce 多轮"落盘—再读"的开销；③<b>通用统一</b>：一套引擎同时支持批处理、流处理、SQL、机器学习（MLlib）、图计算（GraphX）；④<b>API 丰富、开发简洁</b>：支持 Scala/Java/Python/R，提供 RDD/DataFrame 等高阶算子，无需手写 Map/Reduce；⑤<b>容错高效</b>：靠 RDD 血缘（lineage）重算恢复，不必频繁写副本；并可运行在 HDFS/YARN 之上兼容生态。</div>
+  <div class="sol"><span class="lab">要点（分条）：</span>①<b>基于内存计算</b>：可缓存需要复用的数据，减少迭代与交互式计算中的重复磁盘 I/O；shuffle、溢写或磁盘持久化仍会落盘，提速幅度依任务和资源而定；②<b>DAG 执行引擎</b>：以有向无环图优化调度，避免 MapReduce 多轮"落盘—再读"的开销；③<b>通用统一</b>：一套引擎同时支持批处理、流处理、SQL、机器学习（MLlib）、图计算（GraphX）；④<b>API 丰富、开发简洁</b>：支持 Scala/Java/Python/R，提供 RDD/DataFrame 等高阶算子，无需手写 Map/Reduce；⑤<b>容错高效</b>：靠 RDD 血缘（lineage）重算恢复，不必频繁写副本；并可运行在 HDFS/YARN 之上兼容生态。</div>
   <a class="tag" href="../知识点/计算框架/MapReduce与Spark.html">考点：Spark 优势</a>
 </div></details>
 
@@ -352,7 +354,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </summary>
 <div class="body">
   <div class="answer ref">参考答案</div>
-  <div class="sol"><span class="lab">要点：</span>颜色特征全局、对旋转/平移/缩放不敏感，常用：<br>①<b>颜色直方图</b>：统计各颜色（bin）出现频率，反映整体颜色分布；②<b>颜色矩</b>：用每个颜色通道的均值、方差、三阶矩刻画分布；③<b>颜色聚合向量（CAV）</b>：表达颜色间的空间相关与聚合信息。<br><b>匹配（相似度量）方法</b>：直方图相交、巴氏距离（Bhattacharyya）、卡方距离、相关，以及经验式距离 <b>EMD</b>；提取前常在 HSV 等更符合感知的颜色空间进行。</div>
+  <div class="sol"><span class="lab">要点：</span>颜色特征全局、对旋转/平移/缩放不敏感，常用：<br>①<b>颜色直方图</b>：统计各颜色（bin）出现频率，反映整体颜色分布；②<b>颜色矩</b>：用每个颜色通道的均值、方差、三阶矩刻画分布；③<b>颜色聚合向量（CAV）</b>：表达颜色间的空间相关与聚合信息。<br><b>匹配（相似度量）方法</b>：直方图相交、巴氏距离（Bhattacharyya）、卡方距离、相关，以及<b>推土机距离 EMD（Earth Mover’s Distance）</b>；提取前常在 HSV 等更符合感知的颜色空间进行。</div>
   <a class="tag" href="../知识点/特征提取/特征提取与图像特征.html#s8">考点：颜色特征提取与匹配</a>
 </div></details>
 
@@ -407,7 +409,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 <div class="body">
   <div class="answer ref">参考答案</div>
   <div class="sol"><span class="lab">(1) 两类问题：</span>①<b>分类（Classification）</b>：目标变量是<b>离散的类别</b>，预测样本属于哪个类别；②<b>回归（Regression）</b>：目标变量是<b>连续的数值</b>，预测一个具体取值。<br>判断：<b>"预测单户住宅售价"</b>输出是连续金额 → <b>回归问题</b>；<b>"判断客户是否续订租赁订阅"</b>输出是"续订/不续订"两类 → <b>分类问题</b>。</div>
-  <div class="sol"><span class="lab">(2) 节点定义与剪枝：</span>①<b>根节点</b>：树最顶层的节点，包含全部训练样本，是第一次做特征分裂判断的起点（没有入边/父分支）；②<b>决策节点（内部节点）</b>：对应某个<b>特征（属性）的取值测试</b>，按不同取值把样本划分到各子分支；③<b>叶子节点</b>：树的终端节点，不再继续分裂，给出<b>最终预测结果</b>（分类的类别 或 回归的数值）。<br><b>剪枝（Pruning）</b>：在树生成后<b>去掉过于细分、对提升整体分类/预测精度作用不大的分支（子树）</b>，用其上层节点或叶替代（分预剪枝与后剪枝）。<b>核心作用</b>：抑制<b>过拟合</b>、降低模型复杂度、提高对未见数据的<b>泛化能力</b>，同时使树更小、预测更快、更易解释。</div>
+  <div class="sol"><span class="lab">(2) 节点定义与剪枝：</span>①<b>根节点</b>：树最顶层的节点，包含全部训练样本，是第一次做特征分裂判断的起点（没有入边/父分支）；②<b>决策节点（内部节点）</b>：对应某个<b>特征（属性）的取值测试</b>，按不同取值把样本划分到各子分支；③<b>叶子节点</b>：树的终端节点，不再继续分裂，给出<b>最终预测结果</b>（分类的类别 或 回归的数值）。<br><b>剪枝（Pruning）</b>：<b>预剪枝</b>在生长过程中按条件提前停止分裂；<b>后剪枝</b>在树生成后删减不利于泛化的分支（子树），以叶节点替代。<b>核心作用</b>：抑制<b>过拟合</b>、降低模型复杂度、提高对未见数据的<b>泛化能力</b>，同时使树更小、预测更快、更易解释。</div>
   <a class="tag" href="../知识点/机器学习/机器学习与深度学习.html">考点：决策树分类与回归</a><a class="tag" href="../知识点/算法实验/机器学习算法实验.html">考点：决策树实验与剪枝</a>
 </div></details>
 
@@ -417,13 +419,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <tr><th>题号</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
   <tr><td><b>答案</b></td><td><b>B</b></td><td><b>C</b></td><td><b>B</b></td><td><b>D</b></td><td><b>A</b></td><td><b>D</b></td><td><b>A</b></td><td><b>D</b></td><td><b>C</b></td><td><b>B</b></td></tr>
   <tr><th>题号</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th></tr>
-  <tr><td><b>答案</b></td><td><b>A</b></td><td><b>D</b></td><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>C</b></td><td><b>B</b></td></tr>
+  <tr><td><b>答案</b></td><td><b>A</b>⚠️</td><td><b>D</b></td><td><b>A</b></td><td><b>B</b></td><td><b>B</b></td><td><b>A</b></td><td><b>B</b></td><td><b>C</b></td><td><b>C</b></td><td><b>B</b></td></tr>
   <tr><th>题号</th><th colspan="10">21~32 主观题关键词</th></tr>
   <tr><td><b>答案</b></td><td colspan="10" style="text-align:left;font-size:13px">21 4V之多样Variety·类型来源繁多·半/非结构化 · 22 纠删码·k数据块+m校验块·低开销容错 · 23 基本可用·软状态·最终一致 · 24 机器从数据(经验)自动学规律改善性能·Mitchell T/E/P · 25 让计算机读懂语义·词法句法语义·NLP核心 · 26 内存计算·DAG·通用统一·API丰富·血缘容错 · 27 颜色直方图·颜色矩·相关图/CAV·相交/巴氏/EMD · 28 分类+定位·安防/自动驾驶/医疗/质检/零售 · 29 端点检测·特征提取·声学+语言模型·说话人噪声信道·大词汇歧义 · 30 任意·线性·结构层次·社会约定·模糊歧义·开放 · 31 合理(HDFS扩容/并行/生态) + Hive/HBase/Spark/ZK/Kafka/Sqoop · 32 分类(离散)vs回归(连续)·售价=回归·续订=分类·根/决策/叶节点·剪枝防过拟合</td></tr>
 </table>
 
 <div class="note">
-  ✍️ <b>答案可信度说明</b>：本卷为逐题整理收录，<b>无官方标准答案</b>。选择题 1~20 依据当期《考试大纲》与指定教材《大数据与人工智能》（郏东耀主编）内容逐题推定，第 11 题存在轻微争议（题内已标注）；<b>第 9 题按教材分级口径取 C（4 级）</b>，与现行 SAE J3016 / GB/T 40429—2021 的 L3 说法不同（题内已说明），考试时以教材为准；名词解释/简答/综合分析的参考答案给出的是<b>得分关键词与要点</b>，考试按点给分，意思到位、关键词齐全即可得分。
+  ✍️ <b>答案可信度说明</b>：本卷为逐题整理收录，<b>无官方标准答案</b>。选择题 1~20 依据当期《考试大纲》与指定教材《大数据与人工智能》（郏东耀主编）内容逐题推定，第 11 题保留 A 为参考，并补充单纯分箱与独热编码的区别，D 的具体定义待核教材；<b>第 9 题保留教材整理的口径，参考答案为 C（4 级）</b>，标准分级仅作拓展对照，详见题内说明；名词解释/简答/综合分析的参考答案给出的是<b>得分关键词与要点</b>，考试按点给分，意思到位、关键词齐全即可得分。
 </div>
 
 <footer>2026年1月广东省高等教育自学考试 · 人工智能与大数据（13011）真题详解 · 教材：郏东耀主编《大数据与人工智能》清华大学出版社 2022 第 1 版 · 仅供学习交流参考</footer>
@@ -446,6 +448,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   window.addEventListener('hashchange', openTarget);
 })();
 </script>
-<script src="../../assets/dock.js?v=20261105h" defer></script>
+<script src="../../assets/dock.js?v=20261126b" defer></script>
 </body>
 </html>

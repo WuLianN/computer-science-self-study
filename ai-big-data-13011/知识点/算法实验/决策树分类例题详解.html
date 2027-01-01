@@ -6,7 +6,7 @@
 <title>13011 · 决策树分类例题详解｜熵 · 条件熵 · 信息增益（教材图 15.22）</title>
 <meta name="description" content="逐手算讲解教材图 15.22 例题：30 名学生中 15 人闲暇打板球，给定性别、班级、身高三个变量，比较按性别与按班级划分的信息增益，选出决策树根节点。含对数速查、身高连续属性处理、易错点与答题模板。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
-<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261126b">
 <style>
   header.hero{background:linear-gradient(135deg,#4f46e5,#0e7490)}
   .fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;margin:12px 0}
@@ -28,12 +28,12 @@
 <header class="hero">
   <h1>决策树分类例题详解 · 信息增益 🌳</h1>
   <p>教材<b>图 15.22</b> 那道「<b>30 名学生打板球</b>」的题：性别、班级、身高三个变量，到底该拿谁当根节点？这道题把<b>熵 → 条件熵 → 信息增益</b>三件套完整走一遍。算完你会发现——班级看着能分，其实几乎没用。</p>
-  <span class="pill">考纲第 13 章 / 教材 15.3 节</span><span class="pill">综合应用·计算题</span><span class="pill">难度 ★★★</span><span class="pill">手算约 8 分钟</span>
+  <span class="pill">考纲第 13 章练习</span><span class="pill">综合应用·计算题</span><span class="pill">难度 ★★★</span><span class="pill">手算约 8 分钟</span>
   <div class="gotos">
     <a href="../../../index.html">🏠 首页</a>
     <a href="../index.html">📚 知识点导航</a>
     <a href="机器学习算法实验.html#s11">← 第 13 章 完整速记卡</a>
-    <a href="../../考纲.html#chapters">📋 本章考纲</a>
+    <a href="../../考纲.html#chapter-numbering-note">📋 本章考纲与编号说明</a>
   </div>
 </header>
 
@@ -183,7 +183,7 @@
   <div class="tree">根节点：性别（Gain = 0.14）
 ├─ 女（10 人，2 人打球 20%）→ 判为「不打球」（多数类）
 └─ 男（20 人，13 人打球 65%）→ 判为「打球」（多数类）</div>
-  <div class="note">⚠️ <b>严谨一点的说法：</b>两个子节点熵分别是 0.72 和 0.93，<b>仍然不纯</b>，理论上要拿剩余属性继续递归划分。但本题剩下的离散属性只有班级（Gain 仅 0.01），身高又未给分段分布，所以教材示意到这一层为止。若考卷追问"为何停止"，答"<b>剩余属性无法再显著降低不纯度</b>"即可。</div>
+  <div class="note">⚠️ <b>严谨一点的说法：</b>两个子节点熵分别是 0.72 和 0.93，<b>仍然不纯</b>，理论上要拿剩余属性继续递归划分。父节点上班级增益较低，<b>不代表它在子节点上的条件增益也低</b>。现有汇总数据没有性别与班级、身高和标签的联合分布，无法计算后续划分；本图仅演示第一层，不应凭此声称剩余属性无用。</div>
 </div>
 
 <h2 class="section" id="s8">八、易错点、答题模板与自测</h2>
@@ -207,9 +207,9 @@
   <details class="q" open>
     <summary><b>自测一题：</b>若女性 10 人中改为 5 人打球、5 人不打球，H(女) 与性别总增益如何变化？</summary>
     <div class="calc">
-      <p>女性变成 50/50 ⇒ <b>H(女)=1</b>（比原来的 0.72 更不纯）。男性不变仍为 0.93。</p>
-      <p><span class="m">H(D|性别) = (10/30)×1 + (20/30)×0.93 = 0.333 + 0.622 = 0.95</span>，<b>Gain = 1 − 0.95 = 0.05</b>。</p>
-      <p>相比原来的 0.14，<b>增益大幅下降</b>——因为女组不再能用性别区分是否打球了。但 0.05 仍大于班级的 0.01，根节点依然选性别。</p>
+      <p>女性变成 50/50 ⇒ <b>H(女)=1</b>。男性仍为 13 打 / 7 不打，H(男)≈0.934068。注意总体已变为 <b>18 打 / 12 不打</b>，父节点熵也必须重算。</p>
+      <p><span class="m">H(D) = −0.6log₂0.6−0.4log₂0.4 ≈ 0.970951</span>；<span class="m">H(D|性别) = (10/30)×1 + (20/30)×0.934068 ≈ 0.956045</span>，<b>Gain ≈ 0.014905</b>。</p>
+      <p>相比原来的约 0.136646，性别增益下降到约 <b>0.015</b>。标签已变更，班级各分支的类别计数也需更新；没有性别×班级×标签的联合数据，<b>不能沿用旧班级增益 0.01，也不能断言新根节点仍是性别</b>。</p>
     </div>
   </details>
   <div class="note">🔗 <b>配套练习：</b>本章另一个综合例题是考纲官方"水果分类"（颜色 / 形状 / 大小），见<a href="机器学习算法实验.html#s11">第 13 章速记卡·第十一节</a>。两题套路完全相同：<b>总熵 → 逐属性增益 → 取最大 → 不纯子集递归 → 画图写规则</b>。</div>
@@ -220,10 +220,10 @@
   <a href="../index.html">📚 返回知识点导航</a>
 </div>
 
-<footer>依据《大数据与人工智能》教材第 15 章 15.3 节图 15.22 例题整理；对数取两位小数，与教材口径一致。考纲第 13 章对应教材第 15 章 15.1—15.3 节（15.4 不考）。</footer>
+<footer>依据《大数据与人工智能》教材第 15 章 15.3 节图 15.22 例题整理；对数取两位小数，与教材口径一致。本例作为考纲第 13 章的算法练习，教材章页对应见<a class="inline" href="../../考纲.html#chapter-numbering-note">原纲编号说明</a>。</footer>
 
 </div>
 
-<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script src="../../../assets/dock.js?v=20261126b" defer></script>
 </body>
 </html>

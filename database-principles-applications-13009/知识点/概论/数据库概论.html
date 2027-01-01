@@ -6,7 +6,7 @@
 <title>13009 · 第 1 章 数据库概论｜DB/DBMS/DBS · 数据模型 · 三级模式 · 大数据</title>
 <meta name="description" content="数据库原理与技术 13009 第 1 章速记卡：DB、DBMS、DBS 三个概念与关系（选择必考），数据管理技术三个阶段，数据模型三要素与分类，概念模型与 E-R 图绘制，层次/网状/关系三种逻辑模型，三级模式两级映像与逻辑/物理独立性，大数据 4V+1C 特征与处理流程。建议 4 学时。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗄️</text></svg>">
-<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261126b">
 <style>
   header.hero{background:linear-gradient(135deg,#0ea5e9,#4f46e5)}
   .lvl{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:0 8px;margin-right:6px;white-space:nowrap}
@@ -29,6 +29,10 @@
   .law td.q{white-space:nowrap}
   .qtab th,.qtab td:nth-child(2){white-space:nowrap}
   @media (max-width:640px){.qtab{min-width:560px}}  /* 窄屏在 .tscroll 内横滑，不把「考点」列挤成一竖条 */
+  .db-schema-figure{margin:16px 0;min-width:0}
+  .db-schema-svg{display:block;width:100%;max-width:660px;height:auto;margin:0 auto;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  .db-schema-figure>.cap{margin-top:6px;font-size:13px;color:var(--muted)}
+  @media print{.db-schema-figure{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -182,7 +186,37 @@
     <tr><td class="nm">外模式 / 模式映像</td><td>外模式 ↔ 模式</td><td><b>逻辑独立性</b>——模式变了，改这份映像，外模式和应用程序不必变</td></tr>
     <tr><td class="nm">模式 / 内模式映像</td><td>模式 ↔ 内模式</td><td><b>物理独立性</b>——存储方式变了，改这份映像，模式与程序不必变</td></tr>
   </table></div>
-  <div class="note">🔑 记忆：<b>"三级"从下往上是 内模式（物理）→ 模式（全局逻辑）→ 外模式（用户局部）</b>；<b>映像夹在两层之间，谁被改动就改它下面那条映像</b>。选择题常问"保证逻辑独立性的是哪条映像"→ 外模式/模式映像。</div>
+  <div class="fig db-schema-figure" id="db-schema-figure">
+    <svg class="db-schema-svg" xmlns="http://www.w3.org/2000/svg" width="660" height="520" viewBox="0 0 660 520" role="img" aria-labelledby="db-schema-figure-title db-schema-figure-desc" font-size="16" fill="#334155">
+      <title id="db-schema-figure-title">三级模式与两级映像</title>
+      <desc id="db-schema-figure-desc">教务、财务两个外模式通过外模式与模式映像连接全局模式，此映像保证逻辑独立性。全局模式通过模式与内模式映像连接物理存储，此映像保证物理独立性。外模式可有多个，模式与内模式各一个。</desc>
+      <defs><marker id="db-schema-figure-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0284c7"/></marker></defs>
+      <text x="20" y="30" font-size="18" fill="#0369a1" text-anchor="start" font-weight="700">三级模式：用户看到的、整体逻辑、物理存储</text>
+<text x="20" y="64" font-size="16" fill="#0369a1" text-anchor="start" font-weight="700">外模式（可以有多个）</text>
+<rect x="70" y="78" width="220" height="65" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+<text x="180" y="104" font-size="17" fill="#0369a1" text-anchor="middle" font-weight="700">教务视图</text>
+<text x="180" y="130" font-size="15" fill="#334155" text-anchor="middle">学号、姓名、成绩</text>
+<rect x="370" y="78" width="220" height="65" rx="8" fill="#f0f9ff" stroke="#7dd3fc"/>
+<text x="480" y="104" font-size="17" fill="#0369a1" text-anchor="middle" font-weight="700">财务视图</text>
+<text x="480" y="130" font-size="15" fill="#334155" text-anchor="middle">学号、姓名、缴费</text>
+<path d="M180 144V232" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-schema-figure-arrow)"/>
+<path d="M480 144V232" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-schema-figure-arrow)"/>
+<text x="330" y="179" font-size="15" fill="#0369a1" text-anchor="middle" font-weight="700">外模式 / 模式映像</text>
+<text x="330" y="205" font-size="15" fill="#0369a1" text-anchor="middle">保证逻辑独立性</text>
+<rect x="70" y="235" width="520" height="65" rx="8" fill="#eef2ff" stroke="#a5b4fc"/>
+<text x="330" y="262" font-size="17" fill="#4338ca" text-anchor="middle" font-weight="700">模式：全局逻辑结构（1 个）</text>
+<text x="330" y="287" font-size="15" fill="#334155" text-anchor="middle">学生、课程、选课、缴费等基本表及其联系</text>
+<path d="M330 302V387" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#db-schema-figure-arrow)"/>
+<text x="370" y="334" font-size="15" fill="#0e7490" text-anchor="start" font-weight="700">模式 / 内模式映像</text>
+<text x="370" y="360" font-size="15" fill="#0e7490" text-anchor="start">保证物理独立性</text>
+<rect x="70" y="390" width="520" height="65" rx="8" fill="#ecfeff" stroke="#67e8f9"/>
+<text x="330" y="417" font-size="17" fill="#0e7490" text-anchor="middle" font-weight="700">内模式：物理存储结构（1 个）</text>
+<text x="330" y="442" font-size="15" fill="#334155" text-anchor="middle">数据文件、索引、记录的存放方式</text>
+<text x="20" y="493" font-size="15" fill="#334155" text-anchor="start">逻辑结构变化改外 / 模映像；存储方式变化改模 / 内映像。</text>
+    </svg>
+    <div class="cap">用同一套学生业务作示意。先认清三层分别描述什么，再把两种独立性对应到层间映像。</div>
+  </div>
+  <div class="note">🔑 记忆：<b>"三级"从下往上是 内模式（物理）→ 模式（全局逻辑）→ 外模式（用户局部）</b>；<b>模式的逻辑结构变化时，调整外模式/模式映像；物理存储结构变化时，调整模式/内模式映像</b>。选择题常问"保证逻辑独立性的是哪条映像"→ 外模式/模式映像。</div>
 </div>
 
 <h2 class="section" id="s7">七、大数据简介（识记 / 领会）</h2>
@@ -221,9 +255,14 @@
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考13009《数据库原理与技术》真题/真题详解.html#q16">第 16 题</a></td><td>简答 · 三层模型</td><td>数据模型按应用层次分<b>概念/逻辑/物理</b>三类模型</td></tr>
 </table></div>
 <div class="note">🔑 题号可点击跳到详解页对应题（题干常显、答案折叠）；锚点即本章正文对应小节。</div></div>
+<div class="gotos plain" aria-label="上下章节切换">
+  <a href="../关系模型/关系数据库系统模型.html">→ 下一节：第 2 章 · 关系数据库系统模型</a>
+  <a href="../index.html">📚 知识点导航</a>
+</div>
+
 <footer>数据库原理与技术 13009 · 第 1 章 数据库概论 · 指定教材《数据库原理与应用（基于 MySQL）》赵明渊主编，清华大学出版社 2022 年版</footer>
 </div>
 
-<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script src="../../../assets/dock.js?v=20261126b" defer></script>
 </body>
 </html>

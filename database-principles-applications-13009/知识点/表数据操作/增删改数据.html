@@ -6,7 +6,7 @@
 <title>13009 · 第 4 章 表数据操作｜INSERT / REPLACE / UPDATE / DELETE / TRUNCATE</title>
 <meta name="description" content="数据库原理与技术 13009 第 4 章速记卡：全列插入、指定列插入、多条记录插入、插入查询结果 INSERT...SELECT、REPLACE 语句，UPDATE 修改全部与指定记录，DELETE 删除指定/全部记录与 TRUNCATE 的区别，DML 与约束、外键级联动作的关系，含易错点与例题。建议 6 学时。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
-<link rel="stylesheet" href="../../../assets/theme.css?v=20261105h">
+<link rel="stylesheet" href="../../../assets/theme.css?v=20261126b">
 <style>
   header.hero{background:linear-gradient(135deg,#059669,#0891b2)}
   .lvl{display:inline-block;font-size:12.5px;font-weight:700;border-radius:6px;padding:0 8px;margin-right:6px;white-space:nowrap}
@@ -157,7 +157,7 @@
   <span class="kw">FOREIGN KEY</span>(sno) <span class="kw">REFERENCES</span> student(sno)
       <span class="kw">ON DELETE CASCADE ON UPDATE CASCADE</span>   <span class="cm">-- 学生删除时其选课记录一并删除</span>
 );</pre>
-  <div class="note">🔑 记牢：<b>默认动作是 RESTRICT（拒绝）</b>，不是级联。想让删父行时子行跟着变，必须显式写 <code>CASCADE</code> 或 <code>SET NULL</code>。而且这些动作<b>只有 InnoDB 引擎支持</b>。</div>
+  <div class="note">🔑 记牢：<b>默认动作是 RESTRICT（拒绝）</b>，不是级联。想让删父行时子行跟着变，必须显式写 <code>CASCADE</code> 或 <code>SET NULL</code>。实操须使用支持外键的引擎（本页采用 InnoDB；NDB 也支持外键）。</div>
 </div>
 
 <h2 class="section" id="s6">六、本章速记小结</h2>
@@ -177,9 +177,15 @@
   <tr><td class="q"><a class="qref" href="../../广东2026年1月自考13009《数据库原理与技术》真题/真题详解.html#q24">第 24 题</a></td><td>设计 · (3) 小问 2分</td><td><b>UPDATE</b> 修改指定学生的年龄</td></tr>
 </table></div>
 <div class="note">🔑 题号可点击跳到详解页对应题（题干常显、答案折叠）；锚点即本章正文对应小节。</div></div>
+<div class="gotos plain" aria-label="上下章节切换">
+  <a href="../MySQL数据库和表/建库与建表.html">← 上一节：第 3 章 · MySQL 数据库和表</a>
+  <a href="../数据查询/SELECT查询.html">→ 下一节：第 5 章 · 数据查询 ⭐⭐</a>
+  <a href="../index.html">📚 知识点导航</a>
+</div>
+
 <footer>数据库原理与技术 13009 · 第 4 章 表数据操作 · 指定教材《数据库原理与应用（基于 MySQL）》赵明渊主编，清华大学出版社 2022 年版</footer>
 </div>
 
-<script src="../../../assets/dock.js?v=20261105h" defer></script>
+<script src="../../../assets/dock.js?v=20261126b" defer></script>
 </body>
 </html>

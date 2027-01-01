@@ -6,7 +6,7 @@
 <title>2026年1月广东省考 03344《信息与网络安全管理》真题详解</title>
 <meta name="description" content="2026年1月广东省高等教育自学考试 03344《信息与网络安全管理》真题逐题详解：单选20题+名词解释5题+简答6题+案例分析1题+应用计算1题（RSA，共33题），题干常显、答案折叠，可当卷子自测。含参考答案速查表与考点链回知识点速记卡。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
-<link rel="stylesheet" href="../../assets/theme.css?v=20261105h">
+<link rel="stylesheet" href="../../assets/theme.css?v=20261126b">
 <style>
 header.hero{background:linear-gradient(135deg,#0d9488,#4f46e5)}  /* 03344 主题：青→靛，与知识点导航页一致 */
 .links{margin-top:12px}
@@ -172,7 +172,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
 </summary>
 <div class="body">
   <div class="answer">答案：D</div>
-  <div class="sol"><span class="lab">解析：</span>DSA（数字签名算法）基于离散对数，教材口径其密钥长度为 <b>1024 位</b>（512～1024 位可变，标准取 1024）。故选 D。</div>
+  <div class="sol"><span class="lab">解析：</span>DSA 基于离散对数。本题选项采用旧式 DSA 常见的 <b>1024 位参数长度口径，选 D</b>；这里通常指模数 p 的位数，不等于私钥整数本身固定为 1024 位。后续 DSA 规范还有 2048/3072 位参数组合，不能背成“所有 DSA 固定 1024 位”。</div>
   <a class="tag" href="../知识点/数字签名/数字签名与PKI验证.html#s3">考点：DSA 与 SHA</a>
 </div></details>
 
@@ -215,8 +215,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <div class="opts"><span>A. 第一级</span><span>B. 第二级</span><span>C. 第三级</span><span>D. 第四级</span></div>
 </summary>
 <div class="body">
-  <div class="answer">答案：B</div>
-  <div class="sol"><span class="lab">解析：</span>WLAN 安全性通常分为四级：第一级—采用扩频/跳频等物理层措施；<b>第二级—设置严密的用户口令及认证措施，防止非法用户入侵</b>；第三级—在前两级基础上附加第三方数据加密；第四级—网络隔离与网络认证。题目描述与第二级完全吻合。故选 B。（注：本卷知识点页未单列此分级，答案按 WLAN 通行四级定义推定复核。）</div>
+  <div class="answer">参考答案：C（第三级）</div>
+  <div class="sol"><span class="lab">按参考解析截图口径：</span><b>第三级安全措施</b>包括设置严格的用户口令及验证机制，以阻止非法入侵。题干与这一描述对应，因此本题参考答案为 <b>C</b>。<br>
+  本题采用所提供截图中的分级表述，见 <a class="inline" href="第14题参考解析.jpg">参考解析截图</a>。</div>
   <a class="tag" href="../知识点/无线网络/无线网络安全机制.html#s6">考点：防范无线网络入侵的安全策略</a>
 </div></details>
 
@@ -364,9 +365,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   <div class="stem">简述蠕虫的分类。</div>
 </summary>
 <div class="body">
-  <div class="answer ref">参考答案</div>
-  <div class="sol"><span class="lab">要点：</span>蠕虫一般按<b>传播媒介/依托平台</b>分类：①<b>电子邮件蠕虫</b>（借邮件附件/地址簿群发，如 Melissa、I-Worm 系列）；②<b>网络（IPC/系统漏洞）蠕虫</b>（扫描并利用系统服务漏洞自动传播，如冲击波、震荡波、"永恒之蓝"类）；③<b>P2P 蠕虫</b>（借点对点共享软件传播）；④<b>即时消息（IM）蠕虫</b>；⑤<b>移动设备/IRC 蠕虫</b>等。<br>
-  ⚠️ <b>存疑标注：</b>本课程知识点页未单列"蠕虫分类"的教材原文条目，以上为依通用分类整理，答案按规则推定，答题时以指定教材口径为准。</div>
+  <div class="answer ref">通用参考整理（教材分类原文待核）</div>
+  <div class="sol"><span class="lab">分类思路：</span><br>
+  ① <b>按传播途径举例：</b>电子邮件蠕虫、网络服务/系统漏洞蠕虫、P2P/文件共享蠕虫、即时消息（IM）/社交网络蠕虫等。<br>
+  ② <b>按目标平台说明：</b>例如移动设备蠕虫；这与传播途径是不同维度，两者可以交叉。<br>
+  以上仅用于理解分类思路，<b>不认定为教材的固定分类和数量</b>。本题教材分类原文待核，考试应以指定教材的表述为准。</div>
   <a class="tag" href="../知识点/病毒防范/计算机病毒与恶意代码.html#s2">考点：蠕虫与恶意代码分类</a>
 </div></details>
 
@@ -516,16 +519,16 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
     <td>单选</td>
     <td><b>A</b> <b>C</b> <b>D</b> <b>B</b> <b>D</b></td>
     <td><b>D</b> <b>B</b> <b>C</b> <b>D</b> <b>D</b></td>
-    <td><b>D</b> <b>A</b> <b>B</b> <b>B</b> <b>C</b></td>
+    <td><b>D</b> <b>A</b> <b>B</b> <b>C</b> <b>C</b></td>
     <td><b>B</b> <b>B</b> <b>A</b> <b>B</b> <b>B</b></td>
   </tr>
   <tr><th>题型</th><th colspan="4">要点速记</th></tr>
   <tr><td>名解</td><td colspan="4">21 附加数据/密码变换 · 22 嵌入程序触发才破坏 · 23 加解密密钥相同 · 24 CA 签发绑定公钥与身份 · 25 网络层按规则过滤报文</td></tr>
-  <tr><td>简答</td><td colspan="4">26 Email 六漏洞 · 27 蠕虫按平台分五类(存疑) · 28 定义+秘密/鉴别/完整/不可否认 · 29 协议功能五类 · 30 无线网六类 · 31 检测机制三类</td></tr>
+  <tr><td>简答</td><td colspan="4">26 Email 六漏洞 · 27 蠕虫传播途径举例、目标平台另列；教材分类待核 · 28 定义+秘密/鉴别/完整/不可否认 · 29 协议功能五类 · 30 无线网六类 · 31 检测机制三类</td></tr>
   <tr><td>案例</td><td colspan="4">32 服务端/维护终端 各防黑客·防病毒木马（黑客入侵页 s5、s6 清单）</td></tr>
   <tr><td>应用</td><td colspan="4">33 q=11, φ(n)=60, d=37, 私钥(37,77)</td></tr>
 </table>
-<div class="tip">⚠️ 本卷官方未公布标准答案，以上参考答案依据 03344《考试大纲》与指定教材《网络空间信息安全》（苏永红、蒋天发主编，电子工业出版社 2022 第 2 版）逐题推定复核；第 14、27 题知识点页未直接命中原文，已按通行/通用口径标注"存疑/推定"，请以教材为准。</div>
+<div class="tip">⚠️ 本仓库未附本卷官方标准答案，以上参考答案依据 03344《考试大纲》与指定教材《网络空间信息安全》（苏永红、蒋天发主编，电子工业出版社 2022 第 2 版）整理；第 14 题采用所提供参考解析截图的分级口径，取 C（第三级）；第 27 题教材分类仍待核。</div>
 
 <footer>
   <p>本卷共 33 题 · 满分 100 分 · 整理自考生回忆/小程序逐题截图 · 题干逐字转录、答案逐题核验。</p>
@@ -539,6 +542,6 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
   if(h&&h.length>2){var el=document.getElementById(h.slice(1));if(el&&el.tagName==='DETAILS'){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}}
 })();
 </script>
-<script src="../../assets/dock.js?v=20261105h" defer></script>
+<script src="../../assets/dock.js?v=20261126b" defer></script>
 </body>
 </html>
