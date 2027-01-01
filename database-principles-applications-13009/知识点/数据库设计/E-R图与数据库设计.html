@@ -93,7 +93,7 @@
   <div class="tscroll"><table class="law">
     <tr><th>要素</th><th>符号</th><th>说明</th></tr>
     <tr><td class="nm"><b>实体</b> Entity</td><td><b>矩形</b>，内写实体<b>型</b>名</td><td>客观存在并可相互区别的事物（可以是人、物、事、抽象概念）；<b>实体型</b>用实体名＋属性名描述，<b>实体集</b>是同一型实体的集合</td></tr>
-    <tr><td class="nm"><b>属性</b> Attribute</td><td><b>椭圆</b>，虚线与实体相连</td><td>实体拥有的性质。<b>主码（键）属性</b>在椭圆名下<b>画一条横线</b>；多值属性用<b>双线椭圆</b>；派生属性用<b>虚线椭圆</b></td></tr>
+    <tr><td class="nm"><b>属性</b> Attribute</td><td><b>椭圆</b>，实线与实体相连</td><td>实体拥有的性质。<b>主码（键）属性</b>在椭圆名下<b>画一条横线</b>；多值属性用<b>双线椭圆</b>；派生属性用<b>虚线椭圆</b></td></tr>
     <tr><td class="nm"><b>联系</b> Relationship</td><td><b>菱形</b>，实线连接相关实体，边上标 <b>1 / n / m</b></td><td>实体<b>型之间</b>的关联。同一实体集内部也可有联系（如"领导-被领导"）</td></tr>
   </table></div>
   <b>联系的类型（按参与实体集的个数与对应关系）：</b>
@@ -174,13 +174,13 @@
           <text x="698" y="92" text-anchor="middle" font-size="15" fill="#b45309" font-weight="700">n</text>
           <ellipse cx="95" cy="40" rx="58" ry="21" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
           <text x="95" y="46" text-anchor="middle" font-size="12.5" fill="#1f2430">科室名·地址·电话</text>
-          <line x1="95" y1="61" x2="95" y2="100" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <line x1="95" y1="61" x2="95" y2="100" stroke="#94a3b8" stroke-width="1.6"/>
           <ellipse cx="440" cy="220" rx="74" ry="21" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
           <text x="440" y="226" text-anchor="middle" font-size="12.5" fill="#1f2430">工作证号·姓名·职称·年龄</text>
-          <line x1="440" y1="199" x2="440" y2="160" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <line x1="440" y1="199" x2="440" y2="160" stroke="#94a3b8" stroke-width="1.6"/>
           <ellipse cx="785" cy="40" rx="58" ry="21" fill="#f1f5f9" stroke="#64748b" stroke-width="1.6"/>
           <text x="785" y="46" text-anchor="middle" font-size="12.5" fill="#1f2430">病历号·姓名·性别</text>
-          <line x1="785" y1="61" x2="785" y2="100" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <line x1="785" y1="61" x2="785" y2="100" stroke="#94a3b8" stroke-width="1.6"/>
         </svg>
         <div class="cap">本题两个联系都是 1:n，故不产生独立的关系模式（若出现 m:n 则必须单独成表）</div>
       </div>
