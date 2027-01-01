@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2027 年 1 月自考 · 7 天冲刺计划（1.1–1.10）</title>
+<meta name="description" content="2027 年 1 月 9–10 日四门自考（03344、08074、13009、13011）冲刺计划：2 个整白天 + 5 个晚上 + 通勤碎片时间怎么排，每科怎么保 60 分。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
+<link rel="stylesheet" href="assets/theme.css?v=20261126b">
+<style>
+  :root{
+    --bg:#f6f7fb; --card:#fff; --ink:#1f2430; --muted:#6b7280;
+    --brand:#0d9488; --brand-soft:#ccfbf1; --deep:#115e59;
+    --ok:#059669; --ok-soft:#ecfdf5; --warn:#d97706; --warn-soft:#fffbeb;
+    --line:#e5e7eb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:960px;margin:0 auto;padding:22px 16px 70px}
+  header.hero{background:linear-gradient(135deg,#0f766e,#4f46e5)}
+  .toolbar{display:flex;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+  .btn{border:1px solid var(--brand);background:var(--brand-soft);color:var(--deep);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px;font-weight:600;text-decoration:none}
+  .btn:hover{background:var(--brand);color:#fff}
+  h2.sec{margin:30px 0 12px;font-size:20px;border-left:5px solid var(--brand);padding-left:12px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px 18px}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--brand-soft);color:var(--deep);font-weight:700}
+  td.c,th.c{text-align:center}
+  .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
+  .tag.hot{background:var(--brand);color:#fff}
+  .tag.mid{background:var(--warn-soft);color:var(--warn)}
+  .tag.score{background:var(--ok-soft);color:var(--ok)}
+  .note{background:var(--warn-soft);border:1px solid #fde68a;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px}
+  .note b{color:var(--warn)}
+  .ok{background:var(--ok-soft);border:1px solid #a7f3d0;border-radius:10px;padding:12px 16px;margin:14px 0;font-size:14px}
+  .ok b{color:var(--ok)}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;background:#fff}
+  .card h3{margin:0 0 8px;font-size:16px;color:var(--deep)}
+  .card h3 .n{display:inline-block;background:var(--brand);color:#fff;border-radius:7px;min-width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:8px;padding:0 6px}
+  .tpl{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:10px 13px;font-size:14px;margin:8px 0}
+  .tpl b{color:var(--deep)}
+  ul.tips{padding-left:20px;font-size:14px}
+  ul.tips li{margin:6px 0}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .day{font-weight:700;color:var(--deep);white-space:nowrap}
+  .slot{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);font-size:13px}
+  .tscroll{overflow-x:auto}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
+  footer .fl{margin-bottom:8px}
+  footer .fl a{margin:0 6px}
+  @media (max-width:620px){.grid2{grid-template-columns:1fr}th,td{padding:7px 8px;font-size:13px}}
+  @media print{
+    body{background:#fff}
+    .toolbar,.gotos,footer .fl{display:none}
+    header.hero{border-radius:0}
+    .card,.note,.ok,table{box-shadow:none;break-inside:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>🗓️ 2027 年 1 月自考 · 7 天冲刺计划</h1>
+  <p>1 月 9 日（六）上午 03344 / 下午 08074 · 1 月 10 日（日）上午 13009 / 下午 13011。<br>前提：1.1–1.3 元旦假，1.4–1.8 上班（通勤地铁看手机 + 晚上最多 1 小时）。</p>
+  <span class="pill">2 个整白天</span><span class="pill">5 个晚上 × 1h</span><span class="pill">5 段通勤</span><span class="pill">03344 两卷已齐</span><span class="pill">目标：四门都过 60</span>
+  <div class="gotos">
+    <a href="index.html">🏠 首页</a>
+    <a href="#timetable">逐日安排</a>
+    <a href="#method">通勤/晚上怎么用</a>
+    <a href="#exam">考场两天</a>
+  </div>
+</header>
+
+<div class="ok">
+  <b>一句话策略：</b>两门背诵课（03344、13011）用「整块时间 + 间隔重复」攻，两门技术课（08074、13009）只靠底子 + 模板保底；<b>03344 最先考，所以先攻 03344；13011 最后考，所以每天都要碰一点</b>。两门技术课不在白天整块时间里占位，全部塞进晚上 1 小时和考前空档。
+</div>
+
+<h2 class="sec" id="budget">一、时间账与四门定位</h2>
+<div class="sub">可用时间合计约 <b>24–26 小时</b>：1/2、1/3 两个整白天（约 10h）＋ 1/4–1/8 五个晚上（约 5h）＋ 五段通勤（约 4–5h）＋ 1/9、1/10 午间与清晨机动（约 4h）。</div>
+<div class="tscroll"><table>
+  <tr><th>科目</th><th>考试</th><th>你手里的牌</th><th>目标</th><th class="c">投入</th></tr>
+  <tr>
+    <td><b>03344</b> 信息与网络安全管理</td>
+    <td>1/9 上午</td>
+    <td>2026.1 广东卷 + <b>2026.10 广东卷（33 题含解析，已核实、分值卷面确证）</b>+ 两卷版「考前抢分」+ 10 页速记卡</td>
+    <td><span class="tag hot">主攻 75+</span></td>
+    <td class="c">≈10h</td>
+  </tr>
+  <tr>
+    <td><b>13011</b> 人工智能与大数据</td>
+    <td>1/10 下午</td>
+    <td>2026.1 广东卷 + 考前抢分 + 13 章速记卡</td>
+    <td><span class="tag hot">主攻 70+</span></td>
+    <td class="c">≈8h</td>
+  </tr>
+  <tr>
+    <td><b>08074</b> 计算机高级程序设计</td>
+    <td>1/9 下午</td>
+    <td>2 套卷（2026.1 + 2026.4）+ 六个代码模板</td>
+    <td><span class="tag score">稳过 65+</span></td>
+    <td class="c">≈4h</td>
+  </tr>
+  <tr>
+    <td><b>13009</b> 数据库原理与技术</td>
+    <td>1/10 上午</td>
+    <td>2026.1 广东卷 + SQL 六模板 + 抢分</td>
+    <td><span class="tag score">稳过 65+</span></td>
+    <td class="c">≈4h</td>
+  </tr>
+</table></div>
+<div class="note">
+  <b>为什么这么排：</b>03344 的 单选 20 + 名解 15 + 简答 30 + 案例 15 + 应用 RSA 20 = 100 分（<b>2026.10 卷面已印明前四类分值</b>，两卷一致），其中 <b>80 分是背写题</b>、20 分是固定套路的 RSA；13011 的名解 20 + 简答 20 + 综合 20 = <b>60 分全是背模板</b>，单选 40 分靠易混概念。这两门不背过不了；08074、13009 你本身是程序员，靠模板和底子能到 65，边际收益低，不能挤占背诵课的整块时间。
+</div>
+
+<h2 class="sec" id="timetable">二、逐日安排（照做即可）</h2>
+<div class="sub">每个时段只写「做什么 + 用哪份材料」，不再临时决定。</div>
+<div class="tscroll"><table>
+  <tr><th class="c">日期</th><th>时段</th><th>任务（材料 → 动作）</th></tr>
+
+  <tr><td class="c day" rowspan="3">1/1 五<br><span class="tag mid">今晚</span></td>
+    <td class="slot">睡前 15 分钟</td><td><b>只做一件事：</b>手机浏览器把下面四份「考前抢分」收藏/添加到主屏（03344 那份已是两卷版，共 7 节）。今晚不开新卷子、不熬夜，23:30 前睡——睡够比多背 20 分钟值钱。</td></tr>
+  <tr><td class="slot">—</td><td>材料：<a href="information-network-security-management-03344/考前抢分.html">03344 抢分（两卷版）</a> · <a href="advanced-computer-programming-08074/考前抢分.html">08074 抢分</a> · <a href="database-principles-applications-13009/考前抢分.html">13009 抢分</a> · <a href="ai-big-data-13011/考前抢分.html">13011 抢分</a></td></tr>
+  <tr><td class="slot">—</td><td>03344 两套卷、08074 两套卷都在 <a href="information-network-security-management-03344/真题/index.html">03344 真题导航</a> / <a href="advanced-computer-programming-08074/真题/index.html">08074 真题导航</a> 里，明天直接从导航点开。</td></tr>
+
+  <tr><td class="c day" rowspan="6">1/2 六<br><span class="tag hot">03344 日</span></td>
+    <td class="slot">09:00–10:00</td><td>03344 抢分（两卷版）通读：先看「一、题型与复习重点」「二、两卷考点分布对照」，知道 100 分怎么分布（20/15/30/15/20）、哪些章两年都考。</td></tr>
+  <tr><td class="slot">10:00–10:45</td><td><a href="information-network-security-management-03344/2026年10月自考03344《信息与网络安全管理》真题/真题详解.html">2026.10 卷</a>：单选 1–20 限时 18 分钟（20 分，×1 分）→ 对答案，错题点开解析，易混点回抢分「六、选择题」。</td></tr>
+  <tr><td class="slot">11:00–12:00</td><td>同一套：名解 21–25（5×3 = 15 分）+ 简答 26–31（6×5 = 30 分），每题<b>只写关键词</b>（限时 45 分钟）→ 对答案。</td></tr>
+  <tr><td class="slot">14:00–14:45</td><td>同一套：案例 32（15 分，4 问 3+3+6+3）+ 应用 33 RSA（<b>20 分</b>，卷面未印、按满分补足），<b>手推</b>：公钥 (51,5)、q=3 → p=17 → φ=32 → 5d≡1 mod 32 → d=13，并验算 5×13=65≡1。</td></tr>
+  <tr><td class="slot">15:00–17:15</td><td>把 21–31 的答案抄成<b>一张 A4「关键词纸」</b>（只抄编号+关键词，不抄整句）→ 做 <a href="information-network-security-management-03344/广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html">2026.1 广东卷</a> 单选 20 题并核对（两卷有 7 个重合送分点，抢分页有清单）。</td></tr>
+  <tr><td class="slot">20:00–21:00</td><td>用 A4 自测：盖住答案口述 名解 5 + 简答 6 → 再手推两道 RSA：2026.1 卷 (77,13)、p=7 → q=11、φ=60、d=37；2026.10 卷 (51,5)、q=3 → p=17、φ=32、d=13 → A4 拍照存手机。结束。</td></tr>
+
+  <tr><td class="c day" rowspan="6">1/3 日<br><span class="tag hot">13011 日</span></td>
+    <td class="slot">09:00–10:00</td><td>13011 抢分一页纸通读（题型：单选 20×2 + 名解 5×4 + 简答 5×4 + 综合 2×10）。</td></tr>
+  <tr><td class="slot">10:00–10:50</td><td><a href="ai-big-data-13011/真题/index.html">13011 2026.1 卷</a>：单选 20 题限时 20 分钟（40 分，最值钱）→ 对答案，易混概念回抢分「五、选择题易混概念」。</td></tr>
+  <tr><td class="slot">11:00–12:00</td><td>同一套：名解 21–25 + 简答 26–30，只写关键词 → 对答案。</td></tr>
+  <tr><td class="slot">14:00–15:00</td><td>综合 31–32（Hadoop 选型、决策树）：先自己列要点/画树，再对照详解；把决策树的信息增益计算步骤默写一遍。</td></tr>
+  <tr><td class="slot">15:15–16:15</td><td>把 13011 名解 + 简答模板抄成<b>一张 A4「关键词纸」</b>（自己的话＋关键词）。</td></tr>
+  <tr><td class="slot">16:30–21:00</td><td>16:30–17:10 二刷 03344 的 A4（口述 21–31）；20:00–20:40 背 13011 A4；20:40–21:00 在两张 A4 底部各写「今天还不熟的 5 条」。</td></tr>
+
+  <tr><td class="c day" rowspan="3">1/4 一<br><span class="tag score">08074 晚</span></td>
+    <td class="slot">通勤</td><td>去程：03344 A4（名解+简答口述）；回程：13011 A4（名解+简答口述）。</td></tr>
+  <tr><td class="slot">20:00–21:00</td><td>08074：读抢分「六、六个代码模板」→ 合上答案，手写 <a href="advanced-computer-programming-08074/真题/index.html">2026.4 卷</a> 综合设计 30、31（文件 + 类与继承）→ 对照详解。</td></tr>
+  <tr><td class="slot">—</td><td>重点只记：<code>with open(..., encoding=...)</code> 按行读、<code>__init__</code> + <code>class 子类(父类)</code> + <code>super()</code>、路径用 <code>Path(__file__).resolve().parent</code>。</td></tr>
+
+  <tr><td class="c day" rowspan="3">1/5 二<br><span class="tag score">13009 晚</span></td>
+    <td class="slot">通勤</td><td>去程：13011 抢分「五、选择题易混概念」；回程：13009 抢分「三、简答题关键词」。</td></tr>
+  <tr><td class="slot">20:00–21:00</td><td>13009：读「五、SQL 写作六个模板」→ 做 <a href="database-principles-applications-13009/真题/index.html">2026.1 卷</a> 综合 22–25（限时 40 分钟，只写要点/SQL）→ 对答案；顺手看一遍「四、关系代数与规范化推导」。</td></tr>
+  <tr><td class="slot">—</td><td>重点只记：ER→关系模式转换规则、求属性闭包判 3NF/BCNF、GRANT/REVOKE、CREATE VIEW。</td></tr>
+
+  <tr><td class="c day" rowspan="2">1/6 三</td>
+    <td class="slot">通勤</td><td>去程：03344 简答 26–31 口述（两卷各 6 道，共 12 道，A4 两面）；回程：08074 抢分「四、简答题关键词」。</td></tr>
+  <tr><td class="slot">20:00–21:00</td><td>03344：二刷 2026.10 卷错题 + 口述默写 2026.1 卷名解/简答 → 手推 RSA 三遍：两卷真题各一遍（(77,13)/p=7 → d=37；(51,5)/q=3 → d=13）+ 考纲样题 p=13、q=31、e=7 求 d 一遍（练「给 p、q、e 求 d」的变式，此时 φ=12×30=360，7d≡1 mod 360 → d=103）。</td></tr>
+
+  <tr><td class="c day" rowspan="2">1/7 四<br><span class="tag score">08074 晚</span></td>
+    <td class="slot">通勤</td><td>去程：13011 名解 + 简答 A4；回程：13009 SQL 六模板。</td></tr>
+  <tr><td class="slot">20:00–21:00</td><td>08074：手写 2026.1 卷 简单设计 26–29（枚举/递归/字符串/切片，限时 30 分钟）→ 对答案；把六个模板各默写 3 行骨架。</td></tr>
+
+  <tr><td class="c day" rowspan="2">1/8 五<br><span class="tag mid">考前一晚</span></td>
+    <td class="slot">通勤</td><td>去程：03344 A4 全过；回程：08074 六个代码模板 + 13011 A4 前半。</td></tr>
+  <tr><td class="slot">20:00–21:00</td><td><b>只做两件事：</b>03344 两张卷「错题 + 还不熟的 5 条」过一遍（30 分钟）；08074 六个模板默写骨架（30 分钟）。22:30 前睡，不碰新题。</td></tr>
+
+  <tr><td class="c day" rowspan="2">1/9 六<br><span class="tag hot">考试日</span></td>
+    <td class="slot">06:50–08:20</td><td>03344：A4 全过 + 名解/简答口述 + 手推 1 道 RSA。</td></tr>
+  <tr><td class="slot">考后</td><td>09:00–11:30 考 03344 → 午休别对答案；<b>13:30–14:15 只翻 08074 六个代码模板 + 简答关键词</b>（11:30–14:30 有三个小时空档，够用）→ 14:30–17:00 考 08074 → 17:00–18:30 吃饭走动（半小时不看书）→ 18:30–20:00 13009：抢分一页纸 + SQL 模板 + 范式/ER 规则 → 20:00–21:30 13011：名解 + 简答 A4 + 决策树/信息增益步骤 → 22:30 睡。</td></tr>
+
+  <tr><td class="c day" rowspan="2">1/10 日<br><span class="tag hot">考试日</span></td>
+    <td class="slot">06:50–08:20</td><td>13009：SQL 六模板默写 + 抢分一页纸。</td></tr>
+  <tr><td class="slot">考后</td><td>09:00–11:30 考 13009 → 11:30–13:30 午饭午休；<b>13:30–14:15 13011 名解/简答/综合模板最后一遍</b> → 14:30–17:00 考 13011 → 收工。</td></tr>
+</table></div>
+
+<h2 class="sec" id="method">三、通勤 40–50 分钟 & 晚上 1 小时怎么用</h2>
+<div class="grid2">
+  <div class="card">
+    <h3><span class="n">1</span>通勤：只做「口述式回忆」</h3>
+    <ul class="tips">
+      <li><b>看题 → 盖答案 → 自己说 30 秒 → 对关键词。</b>地铁上不默写、不刷整卷。</li>
+      <li>只背「编号 + 关键词」：如「26 题 IP 威胁 = 欺骗 + 源路由 + 碎片；防备 = 入口/出口过滤 + 禁源路由 + 信任 + IPSec」。说出关键词就算过，整句考场再组织。</li>
+      <li><b>同一张 A4 反复三天</b>：1/2 写 → 1/4 通勤口述 → 1/6 再口述 → 1/8 过最后一遍（间隔重复，比一次背 3 小时牢）。</li>
+      <li>每段通勤只带 <b>1 门</b>：去程偏 03344，回程偏 13011，别贪多。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3><span class="n">2</span>晚上 60 分钟：20 / 25 / 15</h3>
+    <ul class="tips">
+      <li><b>20 分钟</b>：合上书做题（只做一类题，不求全卷）。</li>
+      <li><b>25 分钟</b>：对答案，把错因写成一句话。</li>
+      <li><b>15 分钟</b>：把今天漏的点抄到 A4 底部「不熟清单」。</li>
+      <li>到点就停。加班或太累时，只做「不熟清单」口述 10 分钟也算完成。</li>
+    </ul>
+  </div>
+</div>
+<div class="note">
+  <b>背不下来怎么办：</b>每道大题先背「条数 + 每条首字」。例：33 题 RSA 四步 =「求 p → 求 φ → 扩欧求 d → 验算」；32 题案例 4 问 =「原因 / 风险（4 条）/ 清除（6 条）/ 防范（4 条）」；29 题 SET 六实体 =「持卡人、商家、发卡行、收单行、支付网关、CA」。考场上按首字把句子补完，关键词到位就有分。
+</div>
+
+<h2 class="sec" id="exam">四、考场两天的答题节奏</h2>
+<div class="tscroll"><table>
+  <tr><th>科目</th><th>题型与拿分点</th><th>时间分配（150 分钟）</th></tr>
+  <tr><td><b>03344</b></td><td>单选 20×1 = 20 · 名解 5×3 = 15 · 简答 6×5 = 30 · 案例 1×15 = 15 · 应用 RSA 20（卷面未印、按满分 100−80 补足；<b>前四类分值 2026.10 卷面已印明</b>）。名解/简答按条写满，案例分问编号，RSA 写全步骤（求素数 → φ → 同余式 → 扩欧求 d → 验算 → 写 (d,n)）。</td><td>选择 15′ → 名解 20′ → 简答 45′ → 案例 25′ → RSA 20′ → 检查 25′</td></tr>
+  <tr><td><b>08074</b></td><td>单选 20×1 · 简答 5×6 · 简单设计 4×8 · 综合设计 2×9（文件 + 面向对象）。代码题先写骨架再补细节，题目要求的文件名/编码/异常别漏。</td><td>选择 15′ → 简答 35′ → 简单设计 40′ → 综合设计 40′ → 检查 20′</td></tr>
+  <tr><td><b>13009</b></td><td>单选 15×2 · 简答 6×5 · 综合 4×10（ER→关系模式→SQL→规范化）。SQL 写规范、关键字大写，范式题先求闭包再下结论。</td><td>选择 20′ → 简答 40′ → 综合 60′ → 检查 30′</td></tr>
+  <tr><td><b>13011</b></td><td>单选 20×2（40 分，易混概念）· 名解 5×4 · 简答 5×4 · 综合 2×10（选型 + 决策树）。单选每题 1 分钟，不确定的先标记。</td><td>选择 25′ → 名解 25′ → 简答 35′ → 综合 40′ → 检查 25′</td></tr>
+</table></div>
+
+<h2 class="sec" id="fallback">五、保底方案（加班/崩了的时候）</h2>
+<div class="card">
+  <p>如果某天完全没时间，<b>只做下面三件事</b>，其他全部放弃也不影响过线：</p>
+  <ol>
+    <li><b>03344 的两张 A4 + RSA 模板</b>（1/6、1/8 晚各 1 小时，必须保住；RSA 按 20 分大题准备：两套真题 (77,13)/p=7→d=37、(51,5)/q=3→d=13，加考纲样题 p=13、q=31、e=7→d=103）；</li>
+    <li><b>13011 的名解 + 简答 A4</b>（1/3 写好，之后全靠通勤口述）；</li>
+    <li><b>08074 / 13009 各六个模板</b>（1/4、1/5 晚各 1 小时，1/9 中午和 1/10 早上再各翻 40 分钟）。</li>
+  </ol>
+  <p>有余力再加：03344 抢分页「两卷重合必背点」、13011 2026.1 卷单选二刷、08074 2026.1 卷简单设计二刷。</p>
+</div>
+
+<h2 class="sec" id="papers">六、真题存量（不用再花时间找卷子）</h2>
+<div class="tscroll"><table>
+  <tr><th>科目</th><th>手上</th><th>公开渠道还能找到的</th></tr>
+  <tr><td>03344</td><td>2026.1 广东卷 + <b>2026.10 广东卷</b>（已核实卷源；前四类分值卷面印明，两卷一致）✔ 齐全，抢分页已按两卷重写</td><td>—</td></tr>
+  <tr><td>08074</td><td>2026.1 + 2026.4 ✔ 齐全</td><td>—（2026.10 未开考该课程）</td></tr>
+  <tr><td>13009</td><td>2026.1</td><td>2026.10 卷存在，仅见付费平台（考生网/原创力文档），无免费全文</td></tr>
+  <tr><td>13011</td><td>2026.1</td><td>2026.4 卷存在，免费仅能看到前 5 题（求学考场）＋甘肃卷前 6 题单选，其余需登录/VIP</td></tr>
+</table></div>
+<div class="note"><b>结论：</b>四门课 2026 年新计划以来各自只有 2 套卷，你缺的第二套里只有 03344 有免费全文（已入库，并已整理为两卷版抢分页）。<b>不要为找卷子再耗时间</b>——把手里的两套 03344、两套 08074、一套 13009、一套 13011 吃透，足够过线。03344 两卷互补：2026.10 多考「数据库安全 + 网络协议基础」，2026.1 多考「入侵检测机制 + 邮件漏洞」，都要背。</div>
+
+<h2 class="sec" id="links">七、常用入口</h2>
+<div class="ok">
+  <p><b>03344</b>：<a href="information-network-security-management-03344/考前抢分.html">考前抢分（两卷版）</a> · <a href="information-network-security-management-03344/真题/index.html">真题（2 套：2026.10 + 2026.1）</a> · <a href="information-network-security-management-03344/知识点/index.html">知识点</a><br>
+  <b>08074</b>：<a href="advanced-computer-programming-08074/考前抢分.html">考前抢分</a> · <a href="advanced-computer-programming-08074/真题/index.html">真题（2 套）</a> · <a href="advanced-computer-programming-08074/知识点/index.html">知识点</a><br>
+  <b>13009</b>：<a href="database-principles-applications-13009/考前抢分.html">考前抢分</a> · <a href="database-principles-applications-13009/真题/index.html">真题（1 套）</a> · <a href="database-principles-applications-13009/知识点/index.html">知识点</a><br>
+  <b>13011</b>：<a href="ai-big-data-13011/考前抢分.html">考前抢分</a> · <a href="ai-big-data-13011/真题/index.html">真题（1 套）</a> · <a href="ai-big-data-13011/知识点/index.html">知识点</a></p>
+</div>
+
+<footer>
+  <div class="fl">
+    <a href="index.html">🏠 返回首页</a>
+    <a href="#timetable">逐日安排</a>
+    <a href="#links">常用入口</a>
+  </div>
+  <div>2027 年 1 月自考冲刺计划 · 祝四门全过</div>
+</footer>
+</div>
+<script src="assets/dock.js?v=20261126b" defer></script>
+</body>
+</html>

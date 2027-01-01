@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>信息与网络安全管理 03344 · 考前抢分一页纸（目标 60+）</title>
-<meta name="description" content="基于 2026.1 广东真题卷逐题考点分布与考纲章节分析的信息与网络安全管理考前抢分页：RSA 应用计算 20 分必背推导模板、案例分析服务端/维护终端清单、名词解释与简答关键词、端口号送分表、选择题送分与陷阱、考场时间分配与复习安排，专为 60+ 冲刺设计。">
+<meta name="description" content="基于 2026.1 与 2026.10 两套广东真题卷逐题考点分布与考纲章节分析的信息与网络安全管理考前抢分页：RSA 应用计算 20 分两套题推导模板、案例分析两套模板（服务端/维护终端、短信木马链接）、两卷名词解释与简答关键词、端口与标准号送分表、选择题易混概念、考场时间分配，专为 60+ 冲刺设计。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
 <link rel="stylesheet" href="../assets/theme.css?v=20261126b">
 <style>
@@ -27,6 +27,7 @@
   th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
   th{background:var(--brand-soft);color:var(--deep);font-weight:700}
   td.c,th.c{text-align:center}
+  .tscroll{overflow-x:auto}
   .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:700}
   .tag.hot{background:var(--brand);color:#fff}
   .tag.mid{background:var(--warn-soft);color:var(--warn)}
@@ -38,6 +39,7 @@
   .card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;background:#fff}
   .card h3{margin:0 0 8px;font-size:16px;color:var(--deep)}
   .card h3 .n{display:inline-block;background:var(--brand);color:#fff;border-radius:7px;min-width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;margin-right:8px;padding:0 6px}
+  .card h3 .yr{display:inline-block;background:var(--brand-soft);color:var(--deep);border-radius:6px;font-size:12px;font-weight:700;padding:1px 7px;margin-left:6px;vertical-align:middle}
   .tpl{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:10px 13px;font-size:14px;margin:8px 0}
   .tpl b{color:var(--deep)}
   code,.mono{font-family:"SFMono-Regular",Consolas,monospace;background:#eef2ff;color:#4338ca;border-radius:4px;padding:1px 6px;font-size:.9em}
@@ -64,8 +66,8 @@
 
 <header class="hero">
   <h1>🔥 信息与网络安全管理 03344 · 考前抢分一页纸</h1>
-  <p>基于 <b>2026.1 广东真题卷逐题考点分布</b> ＋ 考纲章节分析 · 教材：苏永红、蒋天发主编《网络空间信息安全》电子工业社 2022 第 2 版</p>
-  <span class="pill">RSA 计算</span><span class="pill">简答与案例分析</span><span class="pill">2026.1 · 33 题</span>
+  <p>基于 <b>2026.1 与 2026.10 两套广东真题卷逐题考点分布</b> ＋ 考纲章节分析 · 教材：苏永红、蒋天发主编《网络空间信息安全》电子工业社 2022 第 2 版</p>
+  <span class="pill">2026.1 · 33 题</span><span class="pill">2026.10 · 33 题</span><span class="pill">RSA 计算</span><span class="pill">简答与案例分析</span>
   <div class="gotos">
     <a href="../index.html">🏠 首页</a>
     <a href="知识点/index.html">📚 知识点导航</a>
@@ -78,9 +80,9 @@
   <summary class="toc-h">本页目录 · 7 节</summary>
   <nav aria-label="本页目录">
     <a href="#overview">题型与复习重点</a>
-    <a href="#topics">2026.1 真题考点分布</a>
-    <a href="#rsa">RSA 计算：四步推导</a>
-    <a href="#cases">案例分析：服务端与维护终端</a>
+    <a href="#topics">两卷考点分布对照</a>
+    <a href="#rsa">RSA 计算：两套题四步推导</a>
+    <a href="#cases">案例分析：两套模板</a>
     <a href="#answers">名词解释与简答关键词</a>
     <a href="#choices">选择题：端口与易混概念</a>
     <a href="#strategy">答题顺序与时间分配</a>
@@ -89,52 +91,65 @@
 
 <div class="toolbar">
   <button class="btn" onclick="window.print()">🖨️ 打印 / 存 PDF</button>
-  <button class="btn" onclick="location.href='广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html'">📝 打开整套真题自测</button>
+  <button class="btn" onclick="location.href='2026年10月自考03344《信息与网络安全管理》真题/真题详解.html'">📝 2026.10 卷自测</button>
+  <button class="btn" onclick="location.href='广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html'">📝 2026.1 卷自测</button>
 </div>
 
 
 <h2 class="sec" id="overview">一、题型与复习重点</h2>
-<div class="sub">已收录试卷的题型与分值参考，复习时结合考纲检查覆盖范围。</div>
+<div class="sub">两套卷题型、分值、结构完全一致（33 题 / 100 分 / 150 分钟）：分值据 <b>2026.10 卷面明示</b>（单选 20×1、名解 5×3、简答 6×5、案例 1×15；应用按满分补足 20），2026.1 卷同结构，可当同一套模板准备。</div>
 <div class="tscroll"><table>
-  <tr><th>题型</th><th class="c">题量×分</th><th class="c">合计</th><th>复习重点</th></tr>
-  <tr><td>应用计算（RSA）33</td><td class="c">1×20</td><td class="c"><span class="tag hot">20 分</span></td><td>求 q、φ(n)、私钥 d，并写出同余推导</td></tr>
-  <tr><td>简答题 26–31</td><td class="c">6×5</td><td class="c"><span class="tag hot">30 分</span></td><td>按教材条目分点作答</td></tr>
-  <tr><td>案例分析 32</td><td class="c">1×15</td><td class="c"><span class="tag hot">15 分</span></td><td>区分服务端与维护终端，再分别列防护措施</td></tr>
-  <tr><td>名词解释 21–25</td><td class="c">5×3</td><td class="c">15 分</td><td>定义、作用与关键词</td></tr>
-  <tr><td>单项选择题 1–20</td><td class="c">20×1</td><td class="c">20 分</td><td>端口号、协议层次与概念辨析</td></tr>
+  <tr><th>题型</th><th class="c">题量×分</th><th class="c">合计</th><th>复习重点（两卷对照）</th></tr>
+  <tr><td>应用计算（RSA）33</td><td class="c">1×20</td><td class="c"><span class="tag hot">20 分</span></td><td>两卷都是「补出另一个素数 + 求私钥 d」：2026.1 给公钥 (77,13)、p=7 求 q 与 d；2026.10 给公钥 (51,5)、q=3 求 p 与 d</td></tr>
+  <tr><td>简答题 26–31</td><td class="c">6×5</td><td class="c"><span class="tag hot">30 分</span></td><td>纯教材条目题：<b>2026.1</b> 邮件漏洞/蠕虫/密码技术/安全协议/无线分类/检测机制；<b>2026.10</b> IP 威胁与欺骗/ RFID / 破译层次 / SET 实体 / 访问控制 / 数据库安全</td></tr>
+  <tr><td>案例分析 32</td><td class="c">1×15</td><td class="c"><span class="tag hot">15 分</span></td><td>2026.1：服务端 / 维护终端 × 防黑客 / 防病毒木马（四格）；2026.10：短信木马链接 4 问（原因 / 风险 / 清除 / 防范）</td></tr>
+  <tr><td>名词解释 21–25</td><td class="c">5×3</td><td class="c">15 分</td><td>一句话定义 + 2–3 个关键词（作用、组成、相对概念）</td></tr>
+  <tr><td>单项选择题 1–20</td><td class="c">20×1</td><td class="c">20 分</td><td>端口/协议分层、密码学分类、无线标准、恶意代码、防火墙与数据库备份</td></tr>
 </table></div>
-<div class="note"><b>收录说明：</b>本页据 <b>2026.1 广东卷</b>整理。该卷为回忆整理版，题型分值与参考答案为推定值；后续考试以当期卷面和指定教材为准。</div>
+<div class="note"><b>收录说明：</b>本页据 <b>2026.1 广东卷</b> 与 <b>2026.10 卷</b> 两套整理。2026.10 卷源为公众号「私塾学苑」（卷头未印省份，经核实为广东卷），两卷均<b>无官方标准答案</b>，答案与关键词按原卷解析 / 考纲教材整理，仅供复习参考。<br><b>分值互证：</b>2026.10 卷面印明「单选 20 小题、每小题 1 分，共 20 分」「名解每小题 3 分，共 15 分」「简答每小题 5 分，共 30 分」「案例共 15 分（4 问 3+3+6+3）」；应用题卷面只印题号未印分值，按 100−80 补足为 <b>20 分</b>（原解析该题只标了 3+2+5=10 分的分步分，属标注不全）。2026.1 卷按同结构推定，与之完全一致。</div>
 
-<h2 class="sec" id="topics">二、2026.1 真题考点分布</h2>
-<div class="sub">全卷按知识点归位——<b>密码技术（含 RSA）、黑客入侵、访问控制与防火墙、无线网络、病毒防范、安全协议</b>是出题主力。</div>
+<h2 class="sec" id="topics">二、两卷考点分布对照</h2>
+<div class="sub">两卷按知识点归位并排出处。<b>密码技术（含 RSA）、黑客入侵、访问控制与防火墙、无线网络、病毒防范、安全协议</b>在两年都是出题主力，其中「密码技术」两年都占 27 分以上。</div>
 <div class="tscroll"><table>
-  <tr><th>章 / 模块</th><th>本卷出处</th><th class="c">约分值</th><th>速记卡</th></tr>
-  <tr><td>密码技术</td><td>选择 8/9/18 · 名解 23 · 简答 28 · <b>计算 33（RSA）</b></td><td class="c">32</td><td><a href="知识点/密码技术/对称与公钥密码体制.html">对称与公钥密码体制</a></td></tr>
-  <tr><td>黑客入侵 / 远程控制</td><td>选择 4/5/6/7/16 · <b>案例 32</b></td><td class="c">20</td><td><a href="知识点/黑客入侵/远程控制与黑客入侵.html">远程控制与黑客入侵</a></td></tr>
-  <tr><td>访问控制与防火墙</td><td>选择 15/19 · 名解 25</td><td class="c">7</td><td><a href="知识点/访问控制/访问控制与防火墙.html">访问控制与防火墙</a></td></tr>
-  <tr><td>无线网络</td><td>选择 13/14/20 · 简答 30</td><td class="c">9</td><td><a href="知识点/无线网络/无线网络安全机制.html">无线网络安全机制</a></td></tr>
-  <tr><td>病毒防范 / 恶意代码</td><td>选择 2/3 · 名解 22 · 简答 27</td><td class="c">11</td><td><a href="知识点/病毒防范/计算机病毒与恶意代码.html">计算机病毒与恶意代码</a></td></tr>
-  <tr><td>数字签名 / PKI</td><td>选择 10 · 名解 21/24</td><td class="c">9</td><td><a href="知识点/数字签名/数字签名与PKI验证.html">数字签名与PKI验证</a></td></tr>
-  <tr><td>安全协议</td><td>选择 11/12 · 简答 29</td><td class="c">9</td><td><a href="知识点/安全协议/IPSec与SSL-TLS.html">IPSec与SSL-TLS</a></td></tr>
-  <tr><td>概论</td><td>选择 1 · 简答 26</td><td class="c">7</td><td><a href="知识点/概论/网络空间信息安全概论.html">网络空间信息安全概论</a></td></tr>
-  <tr><td>数据库安全</td><td>选择 17（端口）</td><td class="c">1</td><td><a href="知识点/数据库安全/数据库安全与备份.html">数据库安全与备份</a></td></tr>
-  <tr><td>入侵防御</td><td>简答 31（检测机制三类）</td><td class="c">5</td><td><a href="知识点/入侵防御/入侵防御系统.html">入侵防御系统</a></td></tr>
+  <tr><th>章 / 模块</th><th>2026.1 出处（约分）</th><th>2026.10 出处（约分）</th><th>速记卡</th></tr>
+  <tr><td><b>密码技术</b></td><td>选 8/9/18 · 名解 23 · 简答 28 · 计算 33（32）</td><td>选 8/9 · 简答 28 · 计算 33（27）</td><td><a href="知识点/密码技术/对称与公钥密码体制.html">对称与公钥密码体制</a></td></tr>
+  <tr><td><b>黑客入侵 / 远程控制</b></td><td>选 4/5/6/7/16 · 案例 32（20）</td><td>选 3/7/16/19 · 案例 32（19）</td><td><a href="知识点/黑客入侵/远程控制与黑客入侵.html">远程控制与黑客入侵</a></td></tr>
+  <tr><td><b>无线网络（含 RFID）</b></td><td>选 13/14/20 · 简答 30（9）</td><td>选 13/14 · 名解 21 · 简答 27（10）</td><td><a href="知识点/无线网络/无线网络安全机制.html">无线网络安全机制</a></td></tr>
+  <tr><td><b>安全协议（IPSec / SET）</b></td><td>选 11/12 · 简答 29（9）</td><td>选 11/12 · 简答 29（7）</td><td><a href="知识点/安全协议/IPSec与SSL-TLS.html">IPSec与SSL-TLS</a></td></tr>
+  <tr><td><b>访问控制与防火墙</b></td><td>选 15/19 · 名解 25（7）</td><td>选 15 · 简答 30（6）</td><td><a href="知识点/访问控制/访问控制与防火墙.html">访问控制与防火墙</a></td></tr>
+  <tr><td><b>病毒防范 / 恶意代码</b></td><td>选 2/3 · 名解 22 · 简答 27（11）</td><td>选 1/2 · 名解 22（5，案例 32 同涉）</td><td><a href="知识点/病毒防范/计算机病毒与恶意代码.html">计算机病毒与恶意代码</a></td></tr>
+  <tr><td><b>数字签名 / PKI</b></td><td>选 10 · 名解 21/24（9）</td><td>选 10 · 名解 24（4）</td><td><a href="知识点/数字签名/数字签名与PKI验证.html">数字签名与PKI验证</a></td></tr>
+  <tr><td><b>网络协议 / 端口 / IP</b></td><td>选 6 · 选 17（3）</td><td>选 5/6/18 · 简答 26（8）</td><td><a href="知识点/概论/网络空间信息安全概论.html">网络空间信息安全概论</a></td></tr>
+  <tr><td><b>数据库安全</b></td><td>—</td><td>选 17/20 · 简答 31（7）</td><td><a href="知识点/数据库安全/数据库安全与备份.html">数据库安全与备份</a></td></tr>
+  <tr><td><b>概论 / 信息保障</b></td><td>选 1 · 简答 26（7）</td><td>选 4 · 名解 23（4）</td><td><a href="知识点/概论/网络空间信息安全概论.html">网络空间信息安全概论</a></td></tr>
+  <tr><td><b>入侵防御</b></td><td>简答 31（检测机制三类）（5）</td><td>名解 25（入侵防御系统）（3）</td><td><a href="知识点/入侵防御/入侵防御系统.html">入侵防御系统</a></td></tr>
 </table></div>
-<div class="note"><b>密码技术复习要点：</b>信源与信宿、端到端加密、对称与非对称密码、RSA 因子分解基础，以及秘密性、鉴别性、完整性、不可否认性。</div>
+<div class="note"><b>两条复习结论：</b>① 「密码技术 + 黑客入侵」两年合计都接近 50 分，是过线基本盘；② 2026.10 新增了<b>数据库安全（冷备份 / 逻辑恢复 / 数据库安全问题）</b>与<b>网络协议基础（UDP / 私网地址 / IP 欺骗）</b>两块，2026.1 没考不代表下次不考，速记卡要过一遍。</div>
 
-<h2 class="sec" id="rsa">三、RSA 计算：四步推导</h2>
-<div class="sub">本卷给出公钥 (n,e) 和素数 p，要求求出 q 与私钥 d。写清每一步的计算依据。</div>
-<div class="card"><h3><span class="n">33</span>本卷：公钥 (n,e)=(77,13)，p=7，求 q 与私钥</h3>
+<h2 class="sec" id="rsa">三、RSA 计算：两套题四步推导</h2>
+<div class="sub">两卷都给公钥 (n, e) 加一个素因子，求另一个素因子与私钥 d。数字不同、步骤完全一样：<b>n ÷ 已知素数 → φ=(p−1)(q−1) → 解 e·d ≡ 1 (mod φ) → 写 (d, n) 并验算</b>。</div>
+<div class="card"><h3><span class="n">33</span>2026.1 卷：公钥 (n,e)=(77,13)，p=7，求 q 与私钥<span class="yr">2026.1</span></h3>
 <pre class="code">① 求 q：      n = p × q  →  q = n / p = 77 / 7 = <b>11</b>
 ② 求 φ(n)：   φ(n) = (p−1)(q−1) = (7−1)(11−1) = 6 × 10 = <b>60</b>
 ③ 求私钥 d：  <b>e·d ≡ 1 (mod φ(n))</b>   即 13·d ≡ 1 (mod 60)
               试算 13 × 37 = 481 = 8×60 + 1   →  <b>d = 37</b>
 ④ 结论：      私钥 (d, n) = <b>(37, 77)</b>；公钥 (e, n) = (13, 77)</pre>
-<div class="tpl"><b>四步口诀：q=n÷p → φ=(p−1)(q−1) → 解 ed≡1 mod φ → 写 (d,n)。</b>换数字照套：先除出 q，再算欧拉函数，再找"乘 e 除 φ 余 1"的那个 d（本卷 37），最后成对写私钥。⚠️ φ(n) 是 (p−1)(q−1) 不是 n；d 步骤要写同余式才拿过程分。</div>
-<a href="知识点/密码技术/对称与公钥密码体制.html#s5">▶ 去密码技术页看 RSA 推导</a></div>
+</div>
+<div class="card"><h3><span class="n">33</span>2026.10 卷：公钥 (n,e)=(51,5)，q=3，求 p 与私钥<span class="yr">2026.10</span></h3>
+<pre class="code">① 求 p：      p = n / q = 51 / 3 = <b>17</b>
+② 求 φ(n)：   φ(n) = (p−1)(q−1) = (17−1) × (3−1) = 16 × 2 = <b>32</b>
+③ 求私钥 d：  5·d ≡ 1 (mod 32)
+              扩展欧几里得：32 = 5×6 + 2；5 = 2×2 + 1
+              1 = 5 − 2×2 = 5 − (32 − 5×6)×2 = 5×13 − 32×2
+              → 5×13 ≡ 1 (mod 32)   →  <b>d = 13</b>
+              验算：5 × 13 = 65 = 2×32 + 1 ≡ 1 (mod 32) ✓
+④ 结论：      私钥 (d, n) = <b>(13, 51)</b>；公钥 (e, n) = (5, 51)</pre>
+<div class="tpl"><b>四步口诀：另一个素数 = n ÷ 已知素数 → φ=(p−1)(q−1) → 扩欧解 ed≡1 mod φ → 写 (d,n) 并代回验算。</b>⚠️ φ(n) 是 (p−1)(q−1) 不是 n；d 步骤要写同余式才拿过程分；算完一定验算 e×d mod φ = 1。φ 小时（如 32、60）也可试算/口算，但写「扩展欧几里得」过程更稳。</div>
+<a href="知识点/密码技术/对称与公钥密码体制.html#s5">▶ 去密码技术页看 RSA 推导</a> · <a href="知识点/密码技术/扩展欧几里得算法.html">▶ 扩展欧几里得算法（表格手算法 + 动画）</a></div>
 
-<h2 class="sec" id="cases">四、案例分析：服务端与维护终端</h2>
-<div class="sub">本卷 32 题：企业网站，分"服务端"与"网站维护终端"两侧，各答"防黑客篡改"与"防病毒木马"。按四格分点写，采分点密集。</div>
+<h2 class="sec" id="cases">四、案例分析：两套模板</h2>
+<div class="sub">2026.1 是「企业网站 · 服务端与维护终端」四格题；2026.10 是「短信木马链接」四问。两套都按小问编号分点，每问先给判断再列措施。</div>
+<div class="card"><h3>2026.1 · 服务端与维护终端（按四格写）<span class="yr">2026.1</span></h3></div>
 <div class="grid2">
   <div class="card"><h3><span class="n">(1)</span>服务端 · 防黑客与篡改</h3>
     <div class="tpl">及时<b>打补丁、关多余服务与端口</b>、删默认账号；部署<b>防火墙/WAF</b>，输入<b>白名单校验＋参数化查询</b>防 SQL 注入、输出转义防 XSS；<b>身份认证＋最小权限</b>、后台限 IP；全站 <b>HTTPS</b>；<b>网页防篡改系统</b>＋日志审计/入侵检测；定期<b>备份</b>。</div></div>
@@ -145,33 +160,56 @@
   <div class="card"><h3><span class="n">(4)</span>维护终端 · 防病毒木马</h3>
     <div class="tpl">装并实时更新<b>防病毒与木马查杀</b>＋实时监控；不随意下载运行来历软件/附件、<b>禁止自动播放</b>；及时补系统/浏览器漏洞、关可疑端口；U 盘介质<b>先查毒再用</b>；定期备份＋完整性检查。</div></div>
 </div>
-<a href="知识点/黑客入侵/远程控制与黑客入侵.html#s5">▶ 服务器端防范</a> <a href="知识点/黑客入侵/远程控制与黑客入侵.html#s6">▶ 维护终端防范</a>
+<div class="card"><h3>2026.10 · 家长点开「成绩单」短信链接（4 问：3+3+6+3 分）<span class="yr">2026.10</span></h3>
+  <div class="tpl"><b>(1) 异常原因（3 分）：</b>链接伪装成「成绩单」，实为<b>手机木马下载/安装</b>；木马在后台自动运行、执行恶意操作（窃取信息、操控手机），故手机频繁异常；根因是轻信陌生短信、未核实就点链接。</div>
+  <div class="tpl"><b>(2) 可能的安全风险（3 分）：</b>①<b>个人信息泄露</b>（通讯录、短信、身份信息、账号密码）；②<b>财产损失</b>（网银/第三方支付密码、验证码被窃取盗转）；③<b>被远程控制</b>（通话窃听、短信拦截、账户冒用）；④<b>二次传播</b>（自动向联系人发带毒信息）。</div>
+  <div class="tpl"><b>(3) 中了木马怎么清除（6 分）：</b>①<b>立即断网</b>（关移动数据、Wi-Fi、蓝牙）；②用正规安全软件<b>全面扫描查杀</b>，卸载可疑应用；③在安全设备上<b>改重要账号密码</b>，必要时冻结银行卡/挂失支付账户；④备份必要资料后<b>恢复出厂设置或刷机</b>；⑤<b>通知联系人</b>别信以本人名义发的借款/链接；⑥无效则<b>送正规售后</b>处理。</div>
+  <div class="tpl"><b>(4) 日常怎么防（3 分）：</b>①不轻信陌生号码短信，<b>不点短信链接</b>、不装来历不明文件；②接到「老师/公检法」名义信息，<b>通过已知渠道核实</b>（如直接打班主任电话）；③装正规安全软件、及时更新系统、开垃圾短信拦截；④遇诈骗信息<b>向运营商举报/向公安报案</b>。</div>
+</div>
+<a href="知识点/黑客入侵/远程控制与黑客入侵.html#s5">▶ 服务器端防范</a> <a href="知识点/黑客入侵/远程控制与黑客入侵.html#s6">▶ 维护终端防范</a> <a href="知识点/病毒防范/计算机病毒与恶意代码.html">▶ 计算机病毒与恶意代码</a>
 
 <h2 class="sec" id="answers">五、名词解释与简答关键词</h2>
+<div class="sub">两卷各 5 个名解、6 道简答，全部是教材条目题。背「关键词 + 条数」，考场上按编号把句子补完。</div>
 <div class="grid2">
-  <div class="card"><h3>名解 21–25</h3><div class="tpl"><b>21 数字签名</b>：附加在数据单元上的数据/密码变换，供接收者确认<b>来源与完整性</b>、防伪造（不可否认）。<br><b>22 逻辑炸弹</b>：故意嵌入程序的恶意代码，平时潜伏、<b>满足触发条件</b>才激活破坏。<br><b>23 对称密码体系</b>：<b>加解密密钥相同</b>（私钥/传统体制），如 DES/AES/IDEA。<br><b>24 数字证书</b>：<b>CA 签发</b>、绑定<b>公钥与持有者身份</b>的电子文件，PKI 信任基础。<br><b>25 包过滤防火墙</b>：工作在<b>网络层</b>，按规则逐包查 <b>IP/端口/协议</b>头放行或丢弃，不维护状态。</div></div>
-  <div class="card"><h3>简答 26 · E-mail 安全漏洞（六条）</h3><div class="tpl">①窃取 Email ②伪造指令攻击 ③Email 轰炸 ④Email 欺骗 ⑤虚构某人名义发 Email ⑥电子邮件病毒。</div></div>
-  <div class="card"><h3>简答 27 · 蠕虫分类（通用参考整理）</h3><div class="tpl"><b>传播途径举例：</b>电子邮件、网络服务漏洞、P2P、即时消息等。<br><b>目标平台：</b>另如移动设备，与传播途径分开说明。<br><span style="color:var(--warn)">⚠️ 不认定为教材固定分类或数量；教材分类原文待核。</span></div></div>
-  <div class="card"><h3>简答 28 · 密码技术定义＋四目的</h3><div class="tpl">定义：通过<b>编码变换(加密)与还原(解密)</b>＋密钥管理保障信息安全，是信息安全核心。目的：<b>秘密性、鉴别性(认证)、完整性、不可否认性</b>。</div></div>
-  <div class="card"><h3>简答 29 · 网络安全协议按功能分五类</h3><div class="tpl">①密钥建立(交换) ②认证协议 ③认证和密钥交换 ④电子商务协议(SET) ⑤安全通信协议(IPSec/SSL-TLS/SSH)。</div></div>
-  <div class="card"><h3>简答 30 · 无线网络分类（六类）</h3><div class="tpl">①无线广域网 WWAN(4G/5G) ②无线城域网 WMAN(WiMAX) ③无线局域网 WLAN(Wi-Fi) ④无线个人区域网 WPAN(蓝牙) ⑤低速 LR-WPAN(ZigBee) ⑥无线 LAN-to-LAN 网桥。</div></div>
-  <div class="card"><h3>简答 31 · 入侵检测机制三类</h3><div class="tpl">①<b>攻击特征检测(误用/模式匹配)</b>：比对已知攻击库，准但只识已知；②<b>协议译码(协议分析)</b>：逐层解析查违规报文；③<b>异常检测</b>：建正常行为基线，偏离即报，可识未知但误报高。</div></div>
+  <div class="card"><h3>名解 21–25<span class="yr">2026.10</span></h3><div class="tpl"><b>21 无线网络</b>：用<b>无线电波/红外/激光</b>等无线介质传输数据的网络；要点：电磁波、不依赖线缆、支持移动联网与资源共享。<br><b>22 良性病毒</b>：不直接破坏数据与硬件、<b>危害较小</b>的病毒；表现：占资源、降速、扰屏、发声；与恶性病毒相对。<br><b>23 协议</b>：对等实体共同遵守的<b>规则与约定</b>；三要素＝<b>语法、语义、时序</b>。<br><b>24 信息验证技术</b>：验证信息<b>完整性、真实性、有效性</b>；手段：消息摘要、数字签名、MAC、数字信封；防篡改/假冒/抵赖/重放。<br><b>25 入侵防御系统</b>：<b>串接</b>在网络中、深度检测、对入侵<b>实时阻断响应</b>的主动防御系统，是 IDS 的发展与延伸。</div></div>
+  <div class="card"><h3>名解 21–25<span class="yr">2026.1</span></h3><div class="tpl"><b>21 数字签名</b>：附加在数据单元上的数据/密码变换，供接收者确认<b>来源与完整性</b>、防伪造（不可否认）。<br><b>22 逻辑炸弹</b>：故意嵌入程序的恶意代码，平时潜伏、<b>满足触发条件</b>才激活破坏。<br><b>23 对称密码体系</b>：<b>加解密密钥相同</b>（私钥/传统体制），如 DES/AES/IDEA。<br><b>24 数字证书</b>：<b>CA 签发</b>、绑定<b>公钥与持有者身份</b>的电子文件，PKI 信任基础。<br><b>25 包过滤防火墙</b>：工作在<b>网络层</b>，按规则逐包查 <b>IP/端口/协议</b>头放行或丢弃，不维护状态。</div></div>
+
+  <div class="card"><h3>简答 26 · IP 地址威胁 + IP 欺骗防备<span class="yr">2026.10</span></h3><div class="tpl"><b>威胁：</b>①IP 地址欺骗（伪造源 IP 冒充合法主机）；②源路由攻击（利用源路由选项绕过检查）；③IP 碎片攻击（分片重组漏洞逃避检测/致崩溃）。<br><b>防备：</b>①路由器<b>入口/出口过滤</b>（禁外部源地址为内部地址的包进入、禁内部源地址为外部地址的包发出）；②<b>禁用源路由</b>；③建立合理信任关系，少依赖 IP 认证；④<b>加密认证</b>（如 IPSec）。</div></div>
+  <div class="card"><h3>简答 26 · E-mail 安全漏洞（六条）<span class="yr">2026.1</span></h3><div class="tpl">①窃取 Email ②伪造指令攻击 ③Email 轰炸 ④Email 欺骗 ⑤虚构某人名义发 Email ⑥电子邮件病毒。</div></div>
+
+  <div class="card"><h3>简答 27 · RFID 组成 + 产品类型<span class="yr">2026.10</span></h3><div class="tpl"><b>组成（三部分＋后台）：</b>①电子标签（应答器，芯片＋标签天线，存编码）；②读写器（读/写标签数据）；③天线（收发射频信号）；另加后台应用系统（中间件/应用软件/数据库）。<br><b>类型：</b>按频率＝<b>低频 LF</b>（125kHz）、<b>高频 HF</b>（13.56MHz）、<b>超高频 UHF</b>（915MHz）、<b>微波</b>（2.45GHz/5.8GHz）；按供电＝<b>有源、无源、半无源</b>。</div></div>
+  <div class="card"><h3>简答 27 · 蠕虫分类（通用参考整理）<span class="yr">2026.1</span></h3><div class="tpl"><b>传播途径举例：</b>电子邮件、网络服务漏洞、P2P、即时消息等。<br><b>目标平台：</b>另如移动设备，与传播途径分开说明。<br><span style="color:var(--warn)">⚠️ 不认定为教材固定分类或数量；教材分类原文待核。</span></div></div>
+
+  <div class="card"><h3>简答 28 · 破译层次（由弱到强四种）<span class="yr">2026.10</span></h3><div class="tpl">①<b>唯密文攻击</b>：只有密文和算法，据密文恢复明文或推密钥；②<b>已知明文攻击</b>：另有若干明文—密文对，据以推密钥；③<b>选择明文攻击</b>：可选择任意明文并取得对应密文；④<b>选择密文攻击</b>：可选择密文并获得对应明文，能力最强。</div></div>
+  <div class="card"><h3>简答 28 · 密码技术定义＋四目的<span class="yr">2026.1</span></h3><div class="tpl">定义：通过<b>编码变换(加密)与还原(解密)</b>＋密钥管理保障信息安全，是信息安全核心。目的：<b>秘密性、鉴别性(认证)、完整性、不可否认性</b>。</div></div>
+
+  <div class="card"><h3>简答 29 · SET 协议参与实体（六个）<span class="yr">2026.10</span></h3><div class="tpl">①<b>持卡人</b>（消费者）；②<b>商家</b>；③<b>发卡银行</b>（发卡机构，为持卡人开户发卡）；④<b>收单银行</b>（为商家处理支付授权与结算）；⑤<b>支付网关</b>（连接收单行与金融专用网、转换处理支付信息）；⑥<b>认证机构 CA</b>（签发管理数字证书的可信第三方）。</div></div>
+  <div class="card"><h3>简答 29 · 网络安全协议按功能分五类<span class="yr">2026.1</span></h3><div class="tpl">①密钥建立(交换) ②认证协议 ③认证和密钥交换 ④电子商务协议(SET) ⑤安全通信协议(IPSec/SSL-TLS/SSH)。</div></div>
+
+  <div class="card"><h3>简答 30 · 访问控制涉及的内容（五要素）<span class="yr">2026.10</span></h3><div class="tpl">①<b>主体</b>（访问发起者：用户/进程/服务）；②<b>客体</b>（被访问资源：文件/目录/数据库/设备/网络资源）；③<b>访问方式</b>（读、写、执行、删除、修改等）；④<b>访问控制策略/规则</b>（授权依据；模型 DAC / MAC / RBAC）；⑤<b>认证与授权</b>（先鉴别身份再授权，并对访问行为审计）。</div></div>
+  <div class="card"><h3>简答 30 · 无线网络分类（六类）<span class="yr">2026.1</span></h3><div class="tpl">①无线广域网 WWAN(4G/5G) ②无线城域网 WMAN(WiMAX) ③无线局域网 WLAN(Wi-Fi) ④无线个人区域网 WPAN(蓝牙) ⑤低速 LR-WPAN(ZigBee) ⑥无线 LAN-to-LAN 网桥。</div></div>
+
+  <div class="card"><h3>简答 31 · 网络数据库安全问题包含内容<span class="yr">2026.10</span></h3><div class="tpl">①<b>完整性</b>（不受非授权修改破坏，保持一致正确）；②<b>保密性</b>（防非授权访问泄露）；③<b>可用性</b>（授权用户及时可靠使用）；④<b>存取控制</b>（权限控制与鉴别，防非法存取）；⑤<b>安全审计与恢复</b>（记录审查访问行为，故障/破坏后恢复数据）。</div></div>
+  <div class="card"><h3>简答 31 · 入侵检测机制三类<span class="yr">2026.1</span></h3><div class="tpl">①<b>攻击特征检测(误用/模式匹配)</b>：比对已知攻击库，准但只识已知；②<b>协议译码(协议分析)</b>：逐层解析查违规报文；③<b>异常检测</b>：建正常行为基线，偏离即报，可识未知但误报高。</div></div>
 </div>
 
 <h2 class="sec" id="choices">六、选择题：端口与易混概念</h2>
 <div class="grid2">
-  <div class="card"><h3>🔌 端口 / 标准号 必背表</h3><div class="tpl"><b>HTTP—80</b>（5）· FTP—21 · Telnet—23 · SMTP—25 · HTTPS—443 · <b>SQL Server—1433</b>（17）· MySQL—3306 · Oracle—1521 · DNS—53。<br>无线：<b>ZigBee—802.15.4</b>（13）· 蓝牙—802.15.1 · WiMAX—802.16 · 以太网—802.3 · <b>802.11b 频段 2.4GHz</b>（20）· 802.11a—5GHz。</div></div>
-  <div class="card"><h3>🎁 概念送分 + ⚡ 陷阱</h3><div class="tpl">载体＝<b>通信信息系统</b>（1）· 触发条件破坏＝<b>逻辑炸弹</b>（2）· U 盘病毒＝<b>autorun.inf</b>（3）· Win7 远控＝<b>远程桌面</b>（4）· 控制消息协议＝<b>ICMP</b>（6）· 恶意代码攻击＝<b>欺骗术</b>（7）· 发送者＝<b>信源</b>（8）· 网络层以上/脱线加密＝<b>端到端</b>（9）· 旧式 DSA 参数口径 <b>1024 位</b>（10，非所有版本固定长度）· 网络验证协议＝<b>Kerberos</b>（11）· ESP 头＝SPI＋<b>序列号</b>（12）· 严格口令与验证防入侵＝<b>第三级，选 C</b>（14，按参考解析截图口径）· 看历史关联＝<b>状态检测防火墙</b>（15）· 探测在线＝<b>PING</b>（16）· RSA 基于<b>因子分解</b>（18）· Windows 审核达 <b>C2</b>（19）。</div></div>
+  <div class="card"><h3>🔌 端口 / 标准号 必背表</h3><div class="tpl"><b>HTTP—80</b> · FTP—21 · Telnet—23 · SMTP—25 · POP3—110 · HTTPS—443 · DNS—53 · <b>SQL Server—1433</b> · MySQL—3306 · Oracle—1521。<br>无线/IEEE：<b>Wi-Fi—802.11</b> · 以太网—802.3 · 令牌总线—802.4 · WiMAX—802.16 · 蓝牙—802.15.1 · ZigBee—802.15.4；<b>802.11b 2.4GHz</b> · 802.11a 5GHz。<br>蓝牙核心协议＝<b>基带 + 链路管理(LMP) + 服务搜索(SDP)</b>（+L2CAP）——<b>跳频不是协议</b>；<b>IKE</b> 负责密钥交换管理（SA 是安全参数集合，不是交换协议）。</div></div>
+  <div class="card"><h3>🎁 2026.10 送分 + 陷阱</h3><div class="tpl">蠕虫＝<b>扫描/攻击/传播</b>（1）· 冰河＝<b>远程控制型</b>木马（2）· 发起控制＝<b>主控端</b>（3）· 围绕本地计算环境的边界＝<b>飞地边界</b>（4，IATF 四区：本地计算环境/飞地边界/网络及其基础设施/基础设施的支撑）· 80＝<b>HTTP</b>（5）· 用户数据报＝<b>UDP</b>（6）· 肉鸡攻击＝<b>拒绝服务</b>（7）· 被隐藏的原始消息＝<b>明文</b>（8）· DES＝<b>分组密码</b>（9）· 椭圆曲线签名＝<b>ECDSA</b>（10）· 网络层安全协议＝<b>IPSec</b>（11）· 密钥交换管理＝<b>IKE</b>（12）· <b>跳频协议不属于蓝牙核心</b>（13）· Wi-Fi＝<b>802.11</b>（14）· 网络层逐包检查＝<b>包过滤防火墙</b>（15）· SYN 泛洪＝<b>拒绝服务</b>（16）· 正常关闭下备份＝<b>冷备份/脱机备份</b>（17）· 私网＝<b>192.168.0.1</b>（18）· 植入木马＝<b>渗透阶段</b>（19）· 逻辑恢复＝<b>导入</b>（20）。</div></div>
+  <div class="card"><h3>🎁 2026.1 送分 + 陷阱</h3><div class="tpl">载体＝<b>通信信息系统</b>（1）· 触发条件破坏＝<b>逻辑炸弹</b>（2）· U 盘病毒＝<b>autorun.inf</b>（3）· Win7 远控＝<b>远程桌面</b>（4）· 控制消息协议＝<b>ICMP</b>（6）· 恶意代码攻击＝<b>欺骗术</b>（7）· 发送者＝<b>信源</b>（8）· 网络层以上/脱线加密＝<b>端到端</b>（9）· 旧式 DSA 参数口径 <b>1024 位</b>（10，非所有版本固定长度）· 网络验证协议＝<b>Kerberos</b>（11）· ESP 头＝SPI＋<b>序列号</b>（12）· 严格口令与验证防入侵＝<b>第三级，选 C</b>（14，按参考解析截图口径）· 看历史关联＝<b>状态检测防火墙</b>（15）· 探测在线＝<b>PING</b>（16）· RSA 基于<b>因子分解</b>（18）· Windows 审核达 <b>C2</b>（19）。</div></div>
+  <div class="card"><h3>🔁 两卷重合的必背点</h3><div class="tpl"><b>80 端口→HTTP</b>（两卷都考）· <b>包过滤防火墙 = 网络层逐包检查放行/丢弃</b>（两卷都考）· <b>IPSec = 网络层安全协议</b>、<b>IKE 管密钥交换 / SA 是参数集合</b>（两卷都考）· <b>无线标准 802.11 / 蓝牙协议</b>（两卷都考）· <b>DES 分组密码、ECDSA 椭圆曲线、RSA 因子分解</b>（两卷都考）· <b>拒绝服务 / SYN 泛洪 / 肉鸡</b>（2026.1 选 7/16，2026.10 选 7/16）· <b>逻辑炸弹 / 良性病毒 / 木马类型</b>。这些是下一卷最可能继续出的送分题，必须秒选。</div></div>
 </div>
-<div class="note">📌 <b>本卷无官方答案</b>，依考纲与教材逐题推定复核（第 14 题按参考解析截图口径取 C，第 27 题教材分类待核）。完整逐题详解见 <a href="广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html">2026.1 真题详解</a>，底部有答案速查表。</div>
+<div class="note">📌 <b>两卷均无官方答案</b>：2026.1 卷依考纲与教材逐题推定复核（第 14 题按参考解析截图口径取 C，第 27 题教材分类待核）；2026.10 卷按原卷解析整理（卷源公众号「私塾学苑」，经核实为广东卷）。完整逐题详解见 <a href="广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html">2026.1 卷</a> 与 <a href="2026年10月自考03344《信息与网络安全管理》真题/真题详解.html">2026.10 卷</a>，两页底部都有答案速查表。</div>
 
 <h2 class="sec" id="strategy">七、答题顺序与时间分配</h2>
 <ul class="tips">
-  <li><b>RSA 检查</b>：φ(n) 应写成 (p−1)(q−1)，求 d 时写出同余式和验证过程。</li>
-  <li><b>参考时间</b>：RSA（20 分钟）→ 简答（40 分钟）→ 案例（25 分钟）→ 名解（20 分钟）→ 选择（25 分钟）→ 检查（20 分钟），按实际卷面调整。</li>
-  <li><b>案例题分四格作答</b>：按"服务端/维护终端 × 防黑客/防病毒木马"四小问分别标 (1)(2)(3)(4) 列点，别混成一坨，阅卷按小问给分。</li>
-  <li><b>简答多写教材编号条目</b>：E-mail 六漏洞、协议五类、无线六类、检测三机制——按教材条目用 ①②③ 标注。</li>
-  <li><b>选择题</b>：先完成有把握的题，存疑题做标记后回看，并检查答题卡填涂。</li>
+  <li><b>RSA 检查</b>：φ(n) 写成 (p−1)(q−1)；先写 ed≡1 (mod φ) 同余式再求解；算完代回验算 e×d mod φ = 1。两卷数字不同（(77,13)/p=7 → d=37；(51,5)/q=3 → d=13），方法一模一样。</li>
+  <li><b>参考时间（150 分钟）</b>：选择 15′ → 名解 20′ → 简答 45′ → 案例 25′ → RSA 20′ → 检查 25′，可按卷面微调。</li>
+  <li><b>案例题按小问编号</b>：2026.1 按「服务端/维护终端 × 防黑客/防病毒木马」四格；2026.10 按「原因/风险/清除/防范」四问，每问先定性再列点，阅卷按小问给分。</li>
+  <li><b>简答按条目编号 ①②③</b>：两卷的简答都是教材条目——邮件六漏洞、蠕虫、密码四目的、协议五类、无线六类、检测三机制 / IP 三威胁四防备、RFID 三组成两分类、四种破译、SET 六实体、访问控制五要素、数据库安全五条。</li>
+  <li><b>名解不要只写一句话</b>：定义句 + 要点（作用/组成/相对概念/举例）各占分。</li>
+  <li><b>选择题</b>：先做有把握的，存疑标记后回看，最后检查答题卡填涂。</li>
 </ul>
 
 <footer>
@@ -179,9 +217,10 @@
     <a href="../index.html">🏠 返回首页</a>
     <a href="知识点/index.html">📚 知识点导航</a>
     <a href="广东2026年1月自考03344《信息与网络安全管理》真题/真题详解.html">📝 2026.1 详解</a>
+    <a href="2026年10月自考03344《信息与网络安全管理》真题/真题详解.html">📝 2026.10 详解</a>
     <a href="考纲.html">📋 考纲</a>
   </div>
-  <div>统计基于 <b>2026.1 广东真题卷</b>逐题考点归位 · RSA 推导与主观关键词对照真题详解复核 · 打印或 ⌘/Ctrl+P 存 PDF 带走</div>
+  <div>统计基于 <b>2026.1 与 2026.10 两套广东真题卷</b>逐题考点归位 · RSA 推导与主观关键词对照两卷详解复核 · 打印或 ⌘/Ctrl+P 存 PDF 带走</div>
 </footer>
 
 </div>
