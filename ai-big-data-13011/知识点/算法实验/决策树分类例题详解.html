@@ -19,7 +19,6 @@
   .calc th{background:var(--brand-soft);color:var(--brand)}
   .step{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;padding:0 10px;font-size:13px;font-weight:700;margin-right:6px}
   .win{background:#ecfdf5;border-left:4px solid #059669;border-radius:8px;padding:10px 14px;margin:10px 0}
-  .tree{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.9;background:#faf5ff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-x:auto;white-space:pre;color:#3b0764}
 </style>
 </head>
 <body>
@@ -180,9 +179,46 @@
     </svg>
     <div class="cap">图 15.22 数据分布示意（紫色＝打球，灰色＝不打球；条形长度＝打球占比）</div>
   </div>
-  <div class="tree">根节点：性别（Gain = 0.14）
-├─ 女（10 人，2 人打球 20%）→ 判为「不打球」（多数类）
-└─ 男（20 人，13 人打球 65%）→ 判为「打球」（多数类）</div>
+  <div class="fig">
+    <svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="决策树第一层：根节点为性别（Gain=0.14 最大），女分支 10 人按多数类判为不打球，男分支 20 人按多数类判为打球，两子节点仍不纯">
+      <!-- 连线：根 → 两个叶 -->
+      <g stroke="#94a3b8" stroke-width="2" fill="none">
+        <line x1="310" y1="80" x2="155" y2="150"/>
+        <line x1="310" y1="80" x2="465" y2="150"/>
+      </g>
+      <!-- 分支标签：属性值 -->
+      <g font-size="13" fill="#334155" text-anchor="middle">
+        <rect x="215" y="102" width="40" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="235" y="118">女</text>
+        <rect x="365" y="102" width="40" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="385" y="118">男</text>
+      </g>
+      <!-- 内部节点（属性判断，紫） -->
+      <g text-anchor="middle">
+        <rect x="245" y="28" width="130" height="52" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="310" y="51" font-size="16" font-weight="700" fill="#581c87">性别</text>
+        <text x="310" y="70" font-size="11" fill="#7c3aed">Gain = 0.14 最大</text>
+      </g>
+      <!-- 叶节点（按多数类判定，绿） -->
+      <g text-anchor="middle">
+        <rect x="35" y="150" width="240" height="106" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="155" y="177" font-size="15" font-weight="700" fill="#14532d">判为「不打球」</text>
+        <text x="155" y="200" font-size="12" fill="#166534">多数类 · 女 10 人</text>
+        <text x="155" y="220" font-size="12" fill="#374151">2 打球 / 8 不打球（20%）</text>
+        <text x="155" y="240" font-size="11.5" fill="#6b7280">H(女) = 0.72</text>
+        <rect x="345" y="150" width="240" height="106" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="465" y="177" font-size="15" font-weight="700" fill="#14532d">判为「打球」</text>
+        <text x="465" y="200" font-size="12" fill="#166534">多数类 · 男 20 人</text>
+        <text x="465" y="220" font-size="12" fill="#374151">13 打球 / 7 不打球（65%）</text>
+        <text x="465" y="240" font-size="11.5" fill="#6b7280">H(男) = 0.93</text>
+      </g>
+      <!-- 严谨说明条 -->
+      <rect x="35" y="276" width="550" height="46" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+      <text x="310" y="295" text-anchor="middle" font-size="12" fill="#92400e">两子节点熵 0.72 / 0.93，仍不纯——这里按多数类给出判定</text>
+      <text x="310" y="312" text-anchor="middle" font-size="12" fill="#92400e">理论上应拿剩余属性继续递归划分（现有汇总数据不足以计算）</text>
+    </svg>
+    <div class="cap">决策树第一层（ID3 信息增益）· 紫框＝属性判断节点，绿框＝按多数类判定的叶，连线标注＝属性值</div>
+  </div>
   <div class="note">⚠️ <b>严谨一点的说法：</b>两个子节点熵分别是 0.72 和 0.93，<b>仍然不纯</b>，理论上要拿剩余属性继续递归划分。父节点上班级增益较低，<b>不代表它在子节点上的条件增益也低</b>。现有汇总数据没有性别与班级、身高和标签的联合分布，无法计算后续划分；本图仅演示第一层，不应凭此声称剩余属性无用。</div>
 </div>
 

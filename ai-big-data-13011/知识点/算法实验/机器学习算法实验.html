@@ -23,7 +23,6 @@
   .calc th,.calc td{border:1px solid var(--line);padding:3px 9px;text-align:center}
   .calc th{background:#f3e8ff}
   .calc p{margin:5px 0}
-  .tree{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:13.5px;line-height:1.9;background:#faf5ff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;overflow-x:auto;white-space:pre;color:#3b0764}
 </style>
 </head>
 <body>
@@ -286,13 +285,61 @@
     <p><b>第 2 步·定根节点 = 颜色</b>（Gain 1.922 最大）。黄→香蕉、绿→西瓜、橘→橘子 都是<b>纯叶</b>；红分支含 {苹果(一般)、樱桃(轻)} <b>不纯</b>，进入第 3 步。</p>
     <p><b>第 3 步·红子集（2 样本，H=1）递归：</b>先看形状——苹果球、樱桃球<b>同形无法区分</b>（条件熵仍为 1、增益 0）；改看大小——一般(苹果)、轻(樱桃) 各 1 且都纯 ⇒ H(红|大小)=0、<b>Gain=1</b>。⇒ 红分支下选<b>大小</b>节点：轻→樱桃、一般→苹果。</p>
   </div>
-  <div class="tree">水果类别？　（根节点＝颜色，Gain=1.922 最大）
-├─ 颜色=黄 → 香蕉
-├─ 颜色=绿 → 西瓜
-├─ 颜色=橘 → 橘子
-└─ 颜色=红 → 大小？（红子集 Gain=1，形状无法区分苹果/樱桃）
-         ├─ 大小=轻   → 樱桃
-         └─ 大小=一般 → 苹果</div>
+  <div class="fig">
+    <svg viewBox="0 0 620 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="水果分类决策树：根节点为颜色（Gain=1.922 最大），黄→香蕉、绿→西瓜、橘→橘子为纯叶；红分支再用大小划分，轻→樱桃、一般→苹果">
+      <!-- 连线：根 → 第二层 -->
+      <g stroke="#94a3b8" stroke-width="2" fill="none">
+        <line x1="310" y1="80" x2="85"  y2="148"/>
+        <line x1="310" y1="80" x2="225" y2="148"/>
+        <line x1="310" y1="80" x2="365" y2="148"/>
+        <line x1="310" y1="80" x2="505" y2="144"/>
+        <line x1="505" y1="202" x2="450" y2="288"/>
+        <line x1="505" y1="202" x2="560" y2="288"/>
+      </g>
+      <!-- 分支标签：属性值 -->
+      <g font-size="13" fill="#334155" text-anchor="middle">
+        <rect x="177.5" y="103" width="40" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="197.5" y="119">黄</text>
+        <rect x="247.5" y="103" width="40" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="267.5" y="119">绿</text>
+        <rect x="317.5" y="103" width="40" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="337.5" y="119">橘</text>
+        <rect x="387.5" y="103" width="40" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="407.5" y="119">红</text>
+        <rect x="459" y="235" width="37" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="477.5" y="251">轻</text>
+        <rect x="509" y="235" width="47" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0"/>
+        <text x="532.5" y="251">一般</text>
+      </g>
+      <!-- 内部节点（属性判断，紫） -->
+      <g text-anchor="middle">
+        <rect x="245" y="28" width="130" height="52" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="310" y="51" font-size="16" font-weight="700" fill="#581c87">颜色</text>
+        <text x="310" y="70" font-size="11" fill="#7c3aed">Gain=1.922 最大</text>
+        <rect x="450" y="144" width="110" height="58" rx="10" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="505" y="168" font-size="16" font-weight="700" fill="#581c87">大小</text>
+        <text x="505" y="187" font-size="11" fill="#7c3aed">Gain=1</text>
+      </g>
+      <!-- 叶节点（类别结论，绿） -->
+      <g text-anchor="middle" font-size="16" font-weight="700" fill="#14532d">
+        <rect x="35"  y="148" width="100" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="85"  y="178">香蕉</text>
+        <rect x="175" y="148" width="100" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="225" y="178">西瓜</text>
+        <rect x="315" y="148" width="100" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="365" y="178">橘子</text>
+        <rect x="400" y="288" width="100" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="450" y="318">樱桃</text>
+        <rect x="510" y="288" width="100" height="48" rx="9" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+        <text x="560" y="318">苹果</text>
+      </g>
+      <!-- 关键一步提示 -->
+      <rect x="35" y="358" width="550" height="46" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+      <text x="310" y="377" text-anchor="middle" font-size="12" fill="#92400e">红子集 {苹果, 樱桃} 同为「球」形，形状增益 = 0 分不开</text>
+      <text x="310" y="394" text-anchor="middle" font-size="12" fill="#92400e">→ 改用「大小」：轻 → 樱桃，一般 → 苹果（Gain = 1，纯叶）</text>
+    </svg>
+    <div class="cap">水果分类决策树（ID3 信息增益）· 紫框＝属性判断节点，绿框＝类别叶节点，连线标注＝属性值</div>
+  </div>
   <div class="th"><b>把树翻译回规则（综合应用题加分收尾）：</b>IF 颜色=黄 THEN 香蕉；IF 颜色=绿 THEN 西瓜；IF 颜色=橘 THEN 橘子；IF 颜色=红 AND 大小=轻 THEN 樱桃；IF 颜色=红 AND 大小=一般 THEN 苹果。</div>
   <div class="note">🎯 <b>本题真正考到的三件事：</b>①<b>每个属性都要算一遍增益再比较</b>；②<b>不纯子集递归处理</b>；③<b>发现苹果与樱桃"同形"、形状分不开→改用大小</b>（数据本身决定可分性）。写得出第③点的思考，是"综合应用"与"死套公式"的分水岭。</div>
 </div>
