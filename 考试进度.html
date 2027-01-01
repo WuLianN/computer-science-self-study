@@ -39,6 +39,10 @@
   .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:.8rem;font-weight:700}
   .chip .dot{width:7px;height:7px;border-radius:50%;background:#a7f3d0;box-shadow:0 0 0 3px rgba(167,243,208,.25);animation:pulse 1.8s infinite}
   .chip.cd{background:rgba(255,255,255,.94);color:#991b1b;border-color:#fff}
+  button.chip.music{cursor:pointer;font:inherit;font-size:.78rem;font-weight:700;color:#fff;transition:.15s}
+  .chip.music:hover{background:rgba(255,255,255,.28)}
+  .chip.music.on{background:#fff;color:#0f766e;border-color:#fff}
+  .chip.music:focus-visible{outline:2px solid #fff;outline-offset:2px}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 2px rgba(167,243,208,.35)}50%{box-shadow:0 0 0 6px rgba(167,243,208,.05)}}
   .ringbox{position:relative;width:172px;height:172px;flex-shrink:0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.18))}
   .ringbox svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -223,6 +227,7 @@
         <div class="chips">
           <span class="chip cd" id="stCount">⏰ 计算中…</span>
           <span class="chip" id="stRemind">📌 1 月 9 日开考</span>
+          <button class="chip music" id="musicBtn" type="button" aria-pressed="false" title="轻八音盒，点一下开/关">🔇 八音盒 · 关</button>
         </div>
       </div>
       <div class="ringbox" aria-hidden="true">
@@ -475,10 +480,14 @@ function renderTimeline(s){
     '<div class="tt">' + (t === "2026.03" ? "免考落地" : "统考通过") + '</div><ul>' +
     groups[t].map(n => '<li>' + n + '</li>').join("") + '</ul></div>'
   ).join("");
-  const future = s.list.filter(c => c.jan), doneJan = future.filter(c => c.done).length;
-  html += '<div class="tl future"><span class="cnt">' + (dream ? doneJan + "/" + future.length : "已报考") + '</span>' +
-    '<div class="tm">2027.01</div><div class="tt">' + (dream ? "四门全过的话 🎉" : "1 月 9–10 日开考") + '</div><ul>' +
-    future.map(c => '<li>' + (c.done ? "✅ " : "🔥 ") + c.name + (c.done ? "" : "（" + c.when + "）") + '</li>').join("") + '</ul></div>';
+  // 未来段只列「还没真正通过」的 1 月课程；考完录入 passed 后它们自动归入上面的考期分组
+  const future = s.list.filter(c => c.jan && !c.passed);
+  if (future.length){
+    const doneJan = future.filter(c => c.done).length;
+    html += '<div class="tl future"><span class="cnt">' + (dream ? doneJan + "/" + future.length : "已报考") + '</span>' +
+      '<div class="tm">2027.01</div><div class="tt">' + (dream ? "四门全过的话 🎉" : "1 月 9–10 日开考") + '</div><ul>' +
+      future.map(c => '<li>' + (c.done ? "✅ " : "🔥 ") + c.name + (c.done ? "" : "（" + c.when + "）") + '</li>').join("") + '</ul></div>';
+  }
   $("timeline").innerHTML = html;
 }
 
@@ -589,6 +598,116 @@ function toast(icon, text){
   box.appendChild(t);
   setTimeout(() => t.remove(), 2700);
 }
+
+/* ================== 轻八音盒（Web Audio 合成，默认关闭，无音频文件） ================== */
+const Music = (() => {
+  let ctx = null, master = null, timer = null, step = 0, nextT = 0, playing = false;
+  const STEP = 0.36; // 秒 / 音符
+  // C 大调五声音阶旋律（MIDI 音高），null 为休止
+  const MELODY = [76,79,84,79, 81,79,76,74, 72,74,76,79, 81,null,79,null,
+                  76,79,84,88, 86,84,81,79, 76,74,72,74, 76,null,null,null];
+  const BASS = {0:48, 8:45, 16:53, 24:48}; // 每小节根音：C3 A2 F3 C3
+  const freq = m => 440 * Math.pow(2, (m - 69) / 12);
+
+  function pluck(t, midi, vol){
+    // 八音盒音色：三角波基音 + 高八度正弦泛音 + 指数衰减
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+    const o1 = ctx.createOscillator(); o1.type = "triangle"; o1.frequency.value = freq(midi);
+    const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = freq(midi + 12);
+    const g2 = ctx.createGain(); g2.gain.value = 0.22;
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+    o1.start(t); o2.start(t); o1.stop(t + 1.6); o2.stop(t + 1.6);
+  }
+  function pad(t, midi){
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.05, t + 0.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 3.4);
+    const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = freq(midi);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.6);
+  }
+  function schedule(){
+    while (nextT < ctx.currentTime + 0.25){
+      const i = step % MELODY.length, m = MELODY[i];
+      if (m) pluck(nextT, m, 0.16);
+      if (BASS[i] !== undefined) pad(nextT, BASS[i]);
+      nextT += STEP;
+      step = (step + 1) % MELODY.length;
+    }
+  }
+  function start(){
+    if (playing) return;
+    if (!ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = 0;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
+      master.connect(lp); lp.connect(ctx.destination);
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.linearRampToValueAtTime(0.42, now + 0.8);
+    nextT = now + 0.08; step = 0;
+    if (timer) clearInterval(timer);
+    timer = setInterval(schedule, 80);
+    playing = true;
+  }
+  function stop(){
+    if (!playing) return;
+    playing = false;
+    if (timer){ clearInterval(timer); timer = null; }
+    if (ctx && master){
+      const now = ctx.currentTime;
+      master.gain.cancelScheduledValues(now);
+      master.gain.setValueAtTime(master.gain.value, now);
+      master.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+    }
+    setTimeout(() => { if (!playing && ctx && ctx.state === "running") ctx.suspend(); }, 450);
+  }
+  return { start, stop };
+})();
+
+const MUSIC_KEY = "exam-progress-music";
+let musicWanted = false, musicPending = false;
+const musicBtn = $("musicBtn");
+function setMusicUI(on){
+  musicBtn.textContent = on ? "🎵 八音盒 · 开" : "🔇 八音盒 · 关";
+  musicBtn.classList.toggle("on", on);
+  musicBtn.setAttribute("aria-pressed", String(on));
+}
+try { musicPending = localStorage.getItem(MUSIC_KEY) === "1"; } catch(e){}
+musicWanted = musicPending;
+setMusicUI(musicWanted);
+
+// 记住的选择：浏览器禁止自动出声，等用户第一次点页面/按键后再开始（点音乐按钮本身除外）
+function musicGesture(e){
+  if (e && e.target && e.target.closest && e.target.closest("#musicBtn")) return;
+  document.removeEventListener("pointerdown", musicGesture, true);
+  document.removeEventListener("keydown", musicGesture, true);
+  if (musicPending){ musicPending = false; musicWanted = true; Music.start(); setMusicUI(true); }
+}
+if (musicPending){
+  document.addEventListener("pointerdown", musicGesture, true);
+  document.addEventListener("keydown", musicGesture, true);
+}
+musicBtn.addEventListener("click", () => {
+  const wasPending = musicPending;
+  musicPending = false;
+  musicWanted = wasPending ? true : !musicWanted;
+  try { localStorage.setItem(MUSIC_KEY, musicWanted ? "1" : "0"); } catch(e){}
+  if (musicWanted) Music.start(); else Music.stop();
+  setMusicUI(musicWanted);
+});
+document.addEventListener("visibilitychange", () => {
+  if (!musicWanted) return;
+  if (document.hidden) Music.stop(); else Music.start();
+});
 
 /* 初始化 */
 paint(false);
