@@ -42,6 +42,9 @@
   .practice-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0;min-height:32px;padding:5px 12px;border:1px solid rgba(255,255,255,.34);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:.78rem;font-weight:600;line-height:1.4;white-space:nowrap;transition:background .16s,border-color .16s}
   .practice-btn:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.65)}
   .practice-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .hero-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+  .practice-btn.exam-btn{background:#fff;color:var(--primary-deep);border-color:#fff}
+  .practice-btn.exam-btn:hover{background:rgba(255,255,255,.9);border-color:#fff}
   .reading-home{max-width:960px;margin:12px auto 0}
   .reading-home[hidden]{display:none}
   .reading-home h2{font-size:1rem;margin-bottom:8px}
@@ -143,7 +146,7 @@
     .hero .stats .chip{min-height:44px;padding:7px 9px;min-width:0;overflow-wrap:anywhere}
     .hero .stats .chip b{font-size:.82rem}
     .hero .stats .chip span{display:none}
-    .hero-tools{margin-top:8px}
+    .hero-tools{flex-wrap:wrap;gap:8px;margin-top:8px}
     .entries{grid-template-columns:1fr;gap:12px}
     .subject{padding:16px 14px}
     .subject h2{font-size:1.15rem}
@@ -183,7 +186,10 @@
     <nav class="stats" id="subj-nav" aria-label="科目快捷入口"></nav>
     <div class="hero-tools">
       <p class="stats-sum" id="stats-sum"></p>
-      <a class="practice-btn" href="programming-practice/index.html" aria-label="C / Python 上机练习导航"><span aria-hidden="true">💻</span> 上机练习 <span aria-hidden="true">→</span></a>
+      <div class="hero-actions">
+        <a class="practice-btn exam-btn" href="冲刺计划-2027年1月.html" aria-label="2027 年 1 月自考 7 天冲刺计划（1.1–1.10）"><span aria-hidden="true">🗓️</span> 1 月冲刺计划 <span aria-hidden="true">→</span></a>
+        <a class="practice-btn" href="programming-practice/index.html" aria-label="C / Python 上机练习导航"><span aria-hidden="true">💻</span> 上机练习 <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -202,7 +208,7 @@
   <div class="fl">
     <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">↑ 回到顶部</a>
   </div>
-  <div class="copy">Last updated · 2026-11-26 &nbsp;</div>
+  <div class="copy">Last updated · 2027-01-01 &nbsp;</div>
 </footer>
 
 <!-- 科目显示设置弹窗：每个科目一个按钮，右侧 × 隐藏 / ＋ 显示 -->
