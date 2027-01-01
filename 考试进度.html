@@ -444,7 +444,13 @@ function renderCourses(s){
   const badge = c => {
     const cls = ["course", c.done ? "passed" : "", c.jan ? "jan" : ""].join(" ").trim();
     const tag = c.done ? (c.jan && !c.passed ? "🎉 如果过了" : "已通过") : (c.jan ? "🔥 " + c.when : "待考");
-    const meta = (c.code ? "代码 " + c.code + " · " : "") + (c.type === "B" ? "笔试" : "实践/论文") + (c.passed && c.term ? " · " + c.term + (c.note ? " " + c.note : "") : "");
+    // 分组视图下类目已在组标题里（笔试 / 实践·论文），卡片不再重复；筛选平铺时保留类型
+    const typeTxt = c.type === "B" ? "笔试" : "实践/论文";
+    const meta = [
+      c.code ? "代码 " + c.code : "",
+      filter === "all" ? "" : typeTxt,
+      c.passed && c.term ? c.term + (c.note ? " " + c.note : "") : ""
+    ].filter(Boolean).join(" · ");
     const inner = '<span class="num">' + String(c.idx).padStart(2,"0") + '</span>' +
       '<span class="ic" aria-hidden="true">' + c.icon + '</span>' +
       '<span class="body"><span class="nm">' + c.name + '</span>' +
